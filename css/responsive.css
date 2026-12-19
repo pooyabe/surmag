@@ -1,0 +1,41 @@
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1024px) {
+    :root {
+        --font-size-5xl: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --font-size-4xl: 2.2rem;
+        --font-size-5xl: 2.6rem;
+    }
+
+    .section-header {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --font-size-3xl: 1.65rem;
+        --font-size-4xl: 1.9rem;
+        --font-size-5xl: 2.2rem;
+    }
+
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .btn {
+        padding: 11px 18px;
+    }
+
+    .article-content {
+        padding: 18px;
+    }
+}
