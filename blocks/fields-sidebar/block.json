@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/fields-sidebar",
+	"version": "2.0.0",
+	"title": "فهرست سریع گرایش‌ها در سایدبار (سورمگ)",
+	"category": "surmag",
+	"icon": "networking",
+	"description": "نمایش پیوند سریع به برگه‌های پنج‌گانه گرایش‌های نقشه‌برداری در ستون کناری.",
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "شاخه‌های علم نقشه‌برداری"
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

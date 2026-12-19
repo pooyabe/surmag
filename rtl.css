@@ -1,0 +1,29 @@
+/*
+ * RTL Support Stylesheet for SurMag WordPress Theme
+ */
+
+html[dir="rtl"],
+body.rtl {
+	direction: rtl;
+	unicode-bidi: embed;
+}
+
+body.rtl .wp-block-navigation ul {
+	padding-right: 0;
+	margin-right: 0;
+}
+
+body.rtl .wp-block-table table {
+	text-align: right;
+}
+
+body.rtl .wp-block-quote {
+	border-left: 0;
+	border-right: 4px solid var(--color-accent, #c5a46d);
+	padding-left: 0;
+	padding-right: 20px;
+}
+
+body.rtl .wp-block-search .wp-block-search__inside-wrapper {
+	flex-direction: row;
+}

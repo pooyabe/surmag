@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/breadcrumbs",
+	"version": "2.0.0",
+	"title": "مسیر راهنمای صفحه / Breadcrumbs (سورمگ)",
+	"category": "surmag",
+	"icon": "admin-links",
+	"description": "نمایش خودکار مسیر سلسله‌مراتبی صفحه، دسته‌بندی یا برگه جاری.",
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"tone": {
+			"type": "string",
+			"default": "dark"
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,442 @@
+<?php
+/**
+ * Helper utilities for SurMag theme: Jalali dates, Persian digits, reading time,
+ * view counters, breadcrumbs, and safe default asset fallbacks.
+ *
+ * @package SurMag
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Convert Western/Arabic-Indic numerals to Persian digits.
+ *
+ * @param string|int|float $input Value to convert.
+ * @return string
+ */
+function surmag_fa_digits( $input ) {
+	$western = array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' );
+	$arabic  = array( '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩' );
+	$persian = array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' );
+
+	$str = str_replace( $western, $persian, (string) $input );
+	return str_replace( $arabic, $persian, $str );
+}
+
+/**
+ * Pure-PHP Gregorian to Jalali (Shamsi) conversion.
+ *
+ * @param int $g_y Gregorian year.
+ * @param int $g_m Gregorian month.
+ * @param int $g_d Gregorian day.
+ * @return array{0:int,1:int,2:int} [jy, jm, jd]
+ */
+function surmag_gregorian_to_jalali( $g_y, $g_m, $g_d ) {
+	$g_days_in_month = array( 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 );
+	$j_days_in_month = array( 31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29 );
+
+	$gy = (int) $g_y - 1600;
+	$gm = (int) $g_m - 1;
+	$gd = (int) $g_d - 1;
+
+	$g_day_no = 365 * $gy + (int) floor( ( $gy + 3 ) / 4 ) - (int) floor( ( $gy + 99 ) / 100 ) + (int) floor( ( $gy + 399 ) / 400 );
+
+	for ( $i = 0; $i < $gm; ++$i ) {
+		$g_day_no += $g_days_in_month[ $i ];
+	}
+
+	if ( $gm > 1 && ( ( $gy % 4 === 0 && $gy % 100 !== 0 ) || ( $gy % 400 === 0 ) ) ) {
+		++$g_day_no;
+	}
+
+	$g_day_no += $gd;
+	$j_day_no  = $g_day_no - 79;
+	$j_np      = (int) floor( $j_day_no / 12053 );
+	$j_day_no %= 12053;
+
+	$jy        = 979 + 33 * $j_np + 4 * (int) floor( $j_day_no / 1461 );
+	$j_day_no %= 1461;
+
+	if ( $j_day_no >= 366 ) {
+		$jy       += (int) floor( ( $j_day_no - 1 ) / 365 );
+		$j_day_no  = ( $j_day_no - 1 ) % 365;
+	}
+
+	for ( $i = 0; $i < 11 && $j_day_no >= $j_days_in_month[ $i ]; ++$i ) {
+		$j_day_no -= $j_days_in_month[ $i ];
+	}
+
+	$jm = $i + 1;
+	$jd = $j_day_no + 1;
+
+	return array( $jy, $jm, $jd );
+}
+
+/**
+ * Format a post date or timestamp in Jalali (Shamsi) with Persian month names.
+ *
+ * @param int|null $post_id Optional post ID.
+ * @param string   $style   'full' (۲۹ آذر ۱۴۰۵) or 'numeric' (۱۴۰۵/۰۹/۲۹) or 'year' (۱۴۰۵).
+ * @return string
+ */
+function surmag_format_jalali_date( $post_id = null, $style = 'full' ) {
+	$timestamp = $post_id ? get_post_timestamp( $post_id ) : current_time( 'timestamp' );
+	if ( ! $timestamp ) {
+		$timestamp = time();
+	}
+
+	$g_y = (int) gmdate( 'Y', $timestamp );
+	$g_m = (int) gmdate( 'm', $timestamp );
+	$g_d = (int) gmdate( 'd', $timestamp );
+
+	list( $j_y, $j_m, $j_d ) = surmag_gregorian_to_jalali( $g_y, $g_m, $g_d );
+
+	$months = array(
+		1  => 'فروردین',
+		2  => 'اردیبهشت',
+		3  => 'خرداد',
+		4  => 'تیر',
+		5  => 'مرداد',
+		6  => 'شهریور',
+		7  => 'مهر',
+		8  => 'آبان',
+		9  => 'آذر',
+		10 => 'دی',
+		11 => 'بهمن',
+		12 => 'اسفند',
+	);
+
+	if ( 'year' === $style ) {
+		return surmag_fa_digits( $j_y );
+	}
+
+	if ( 'numeric' === $style ) {
+		return surmag_fa_digits( sprintf( '%04d/%02d/%02d', $j_y, $j_m, $j_d ) );
+	}
+
+	$month_name = isset( $months[ $j_m ] ) ? $months[ $j_m ] : '';
+	return surmag_fa_digits( $j_d ) . ' ' . $month_name . ' ' . surmag_fa_digits( $j_y );
+}
+
+/**
+ * Estimate or fetch post reading time in Persian.
+ *
+ * @param int|null $post_id Post ID.
+ * @return string
+ */
+function surmag_get_reading_time( $post_id = null ) {
+	$post_id = $post_id ? $post_id : get_the_ID();
+	if ( ! $post_id ) {
+		return '۳ دقیقه مطالعه';
+	}
+
+	$custom = get_post_meta( $post_id, '_surmag_reading_time', true );
+	if ( ! empty( $custom ) ) {
+		if ( is_numeric( $custom ) ) {
+			return surmag_fa_digits( (int) $custom ) . ' دقیقه مطالعه';
+		}
+		return surmag_fa_digits( $custom );
+	}
+
+	$content    = wp_strip_all_tags( get_post_field( 'post_content', $post_id ) );
+	$word_count = count( preg_split( '/\s+/u', trim( $content ), -1, PREG_SPLIT_NO_EMPTY ) );
+	$minutes    = max( 1, (int) ceil( $word_count / 190 ) );
+
+	return surmag_fa_digits( $minutes ) . ' دقیقه مطالعه';
+}
+
+/**
+ * Retrieve post view count.
+ *
+ * @param int|null $post_id Post ID.
+ * @return int
+ */
+function surmag_get_post_views( $post_id = null ) {
+	$post_id = $post_id ? $post_id : get_the_ID();
+	$views   = (int) get_post_meta( $post_id, '_surmag_views', true );
+	return max( 0, $views );
+}
+
+/**
+ * Increment post views on singular post requests (skipping admins/bots).
+ */
+function surmag_track_post_views() {
+	if ( ! is_singular( 'post' ) || is_preview() || current_user_can( 'edit_posts' ) ) {
+		return;
+	}
+
+	$user_agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
+	if ( preg_match( '/bot|crawl|slurp|spider|mediapartners/i', $user_agent ) ) {
+		return;
+	}
+
+	$post_id = get_queried_object_id();
+	if ( ! $post_id ) {
+		return;
+	}
+
+	$views = (int) get_post_meta( $post_id, '_surmag_views', true );
+	update_post_meta( $post_id, '_surmag_views', $views + 1 );
+}
+add_action( 'wp', 'surmag_track_post_views' );
+
+/**
+ * Get the primary category term for a post.
+ *
+ * @param int|null $post_id Post ID.
+ * @return WP_Term|null
+ */
+function surmag_get_primary_category( $post_id = null ) {
+	$post_id    = $post_id ? $post_id : get_the_ID();
+	$categories = get_the_category( $post_id );
+
+	if ( empty( $categories ) || is_wp_error( $categories ) ) {
+		return null;
+	}
+
+	foreach ( $categories as $cat ) {
+		if ( 'uncategorized' !== $cat->slug ) {
+			return $cat;
+		}
+	}
+
+	return $categories[0];
+}
+
+/**
+ * Resolve a post thumbnail URL with smart category-aware fallback to SurMag assets.
+ *
+ * @param int|null $post_id  Post ID.
+ * @param string   $size     WordPress image size.
+ * @return string
+ */
+function surmag_get_post_image_url( $post_id = null, $size = 'large' ) {
+	$post_id = $post_id ? $post_id : get_the_ID();
+
+	if ( $post_id && has_post_thumbnail( $post_id ) ) {
+		$url = get_the_post_thumbnail_url( $post_id, $size );
+		if ( $url ) {
+			return $url;
+		}
+	}
+
+	$cat = surmag_get_primary_category( $post_id );
+	$map = array(
+		'geodesy'        => 'assets/images/articles/geodesy.jpg',
+		'hydrography'    => 'assets/images/articles/hydrography.jpg',
+		'photogrammetry' => 'assets/images/articles/photogrammetry.jpg',
+		'remote-sensing' => 'assets/images/articles/remote-sensing.jpg',
+		'gis'            => 'assets/images/articles/gis.jpg',
+		'organization'   => 'assets/images/articles/organization.jpg',
+	);
+
+	if ( $cat && isset( $map[ $cat->slug ] ) ) {
+		return SURMAG_URI . '/' . $map[ $cat->slug ];
+	}
+
+	return SURMAG_URI . '/assets/images/hero/hero-main.jpg';
+}
+
+/**
+ * Resolve a theme icon SVG URL safely.
+ *
+ * @param string $slug Icon slug.
+ * @return string
+ */
+function surmag_get_icon_url( $slug ) {
+	$allowed = array(
+		'clock',
+		'email',
+		'geodesy',
+		'gis',
+		'hydrography',
+		'location',
+		'organization',
+		'phone',
+		'photogrammetry',
+		'remote-sensing',
+	);
+
+	$clean = sanitize_key( $slug );
+	if ( ! in_array( $clean, $allowed, true ) ) {
+		$clean = 'organization';
+	}
+
+	return SURMAG_URI . '/assets/icons/' . $clean . '.svg';
+}
+
+/**
+ * Resolve default image URL from theme assets or attachment ID.
+ *
+ * @param int    $media_id      Optional WordPress attachment ID.
+ * @param string $fallback_path Relative path inside theme directory.
+ * @return string
+ */
+function surmag_resolve_media_url( $media_id = 0, $fallback_path = 'assets/images/hero/hero-main.jpg' ) {
+	if ( $media_id ) {
+		$url = wp_get_attachment_image_url( (int) $media_id, 'full' );
+		if ( $url ) {
+			return $url;
+		}
+	}
+
+	return SURMAG_URI . '/' . ltrim( $fallback_path, '/' );
+}
+
+/**
+ * Find permalink for a starter page by slug (supports nested child paths like 'fields/geodesy').
+ *
+ * @param string $path     Page path.
+ * @param string $fallback Fallback URL.
+ * @return string
+ */
+function surmag_get_page_url( $path, $fallback = '' ) {
+	$page = get_page_by_path( $path );
+	if ( $page instanceof WP_Post ) {
+		return get_permalink( $page );
+	}
+
+	return $fallback ? $fallback : home_url( '/' );
+}
+
+/**
+ * Get site logo URL (custom uploaded logo or default SurMag SVG logo).
+ *
+ * @return string
+ */
+function surmag_get_logo_url() {
+	$custom_logo_id = get_theme_mod( 'custom_logo' );
+	if ( $custom_logo_id ) {
+		$url = wp_get_attachment_image_url( (int) $custom_logo_id, 'full' );
+		if ( $url ) {
+			return $url;
+		}
+	}
+
+	return SURMAG_URI . '/assets/images/logo/logo.svg';
+}
+
+/**
+ * Generate structured breadcrumb items for current WordPress request.
+ *
+ * @return array<int, array{label:string, url:string}>
+ */
+function surmag_get_breadcrumb_items() {
+	$items = array(
+		array(
+			'label' => 'صفحه اصلی',
+			'url'   => home_url( '/' ),
+		),
+	);
+
+	if ( is_front_page() ) {
+		return $items;
+	}
+
+	if ( is_home() ) {
+		$items[] = array(
+			'label' => 'مجله و تازه‌ها',
+			'url'   => '',
+		);
+		return $items;
+	}
+
+	if ( is_singular( 'post' ) ) {
+		$cat = surmag_get_primary_category( get_the_ID() );
+		if ( $cat ) {
+			$items[] = array(
+				'label' => $cat->name,
+				'url'   => get_category_link( $cat->term_id ),
+			);
+		}
+		$items[] = array(
+			'label' => get_the_title(),
+			'url'   => '',
+		);
+		return $items;
+	}
+
+	if ( is_page() ) {
+		$ancestors = array_reverse( get_post_ancestors( get_the_ID() ) );
+		foreach ( $ancestors as $ancestor_id ) {
+			$items[] = array(
+				'label' => get_the_title( $ancestor_id ),
+				'url'   => get_permalink( $ancestor_id ),
+			);
+		}
+		$items[] = array(
+			'label' => get_the_title(),
+			'url'   => '',
+		);
+		return $items;
+	}
+
+	if ( is_category() || is_tag() || is_tax() ) {
+		$term = get_queried_object();
+		if ( $term && isset( $term->name ) ) {
+			$items[] = array(
+				'label' => $term->name,
+				'url'   => '',
+			);
+		}
+		return $items;
+	}
+
+	if ( is_author() ) {
+		$items[] = array(
+			'label' => 'نویسنده: ' . get_the_author(),
+			'url'   => '',
+		);
+		return $items;
+	}
+
+	if ( is_search() ) {
+		$items[] = array(
+			'label' => 'جستجو: ' . get_search_query(),
+			'url'   => '',
+		);
+		return $items;
+	}
+
+	if ( is_404() ) {
+		$items[] = array(
+			'label' => 'صفحه یافت نشد (۴۰۴)',
+			'url'   => '',
+		);
+		return $items;
+	}
+
+	$items[] = array(
+		'label' => wp_get_document_title(),
+		'url'   => '',
+	);
+
+	return $items;
+}
+
+/**
+ * Get theme options with sensible defaults.
+ *
+ * @return array
+ */
+function surmag_get_options() {
+	$defaults = array(
+		'contact_email' => get_option( 'admin_email' ),
+		'telegram_url'  => '#',
+		'linkedin_url'  => '#',
+		'instagram_url' => '#',
+		'aparat_url'    => '#',
+		'address_text'  => 'تهران، میدان آزادی، بزرگراه شهید لشگری، خیابان معراج، ساختمان مرکزی',
+		'phone_text'    => '+98 21 6607 1000 — داخلی تحریریه: ۲۴۵',
+		'hours_text'    => 'شنبه تا چهارشنبه، ساعت ۰۸:۰۰ الی ۱۶:۰۰',
+	);
+
+	$saved = get_option( 'surmag_options', array() );
+	if ( ! is_array( $saved ) ) {
+		$saved = array();
+	}
+
+	return wp_parse_args( $saved, $defaults );
+}

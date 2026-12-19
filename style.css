@@ -1,0 +1,50 @@
+/*
+Theme Name: SurMag (سورمگ)
+Theme URI: https://surmag.ir
+Author: SurMag Editorial & Engineering Team
+Author URI: https://surmag.ir
+Description: پوسته وردپرسی پیشرفته (Full Site Editing) ویژه مجله تخصصی نقشه‌برداری و علوم مکانی سورمگ؛ دارای چیدمان دوستونه الهام‌گرفته از مجلات فناوری، بلوک‌های اختصاصی گوتنبرگ، فونت محلی وزیر، تاریخ شمسی، برگه‌های قابل ویرایش گرایش‌ها و سازمان، خبرنامه و فرم تماس یکپارچه.
+Version: 2.0.0
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: surmag
+Tags: block-themes, full-site-editing, rtl-language-support, news, magazine, education, two-columns, custom-logo, custom-menu, editor-style, featured-images
+*/
+
+/* Base WordPress block alignment & skip-link helpers; main design system lives in assets/css/main.css */
+
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute !important;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+.screen-reader-text:focus {
+	background-color: var(--color-surface, #ffffff);
+	border-radius: var(--radius-sm, 6px);
+	box-shadow: var(--shadow-md, 0 8px 24px rgba(23, 44, 53, 0.12));
+	clip: auto !important;
+	clip-path: none;
+	color: var(--color-primary, #172c35);
+	display: block;
+	font-size: 0.875rem;
+	font-weight: 700;
+	height: auto;
+	right: 16px;
+	line-height: normal;
+	padding: 12px 18px;
+	text-decoration: none;
+	top: 16px;
+	width: auto;
+	z-index: 100000;
+}

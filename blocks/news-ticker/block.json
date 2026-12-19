@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/news-ticker",
+	"version": "2.0.0",
+	"title": "نوار سرخط خبرها (سورمگ)",
+	"category": "surmag",
+	"icon": "megaphone",
+	"description": "نمایش تازه‌ترین خبرها و مطالب منتشرشده در یک نوار باریک بالای صفحه.",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": "تازه‌های سورمگ"
+		},
+		"categorySlug": {
+			"type": "string",
+			"default": ""
+		},
+		"count": {
+			"type": "number",
+			"default": 5
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

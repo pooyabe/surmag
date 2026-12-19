@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/editorial-banner",
+	"version": "2.0.0",
+	"title": "بنر فراخوان و معرفی ویژه (سورمگ)",
+	"category": "surmag",
+	"icon": "awards",
+	"description": "بنر سرمه‌ای ویژه معرفی سازمان نقشه‌برداری یا فراخوان ارسال مقاله با دکمه و متن قابل ویرایش.",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "مرجع ملی اطلاعات مکانی"
+		},
+		"title": {
+			"type": "string",
+			"default": "سازمان نقشه‌برداری کشور"
+		},
+		"description": {
+			"type": "string",
+			"default": "آشنایی با مأموریت‌ها، وظایف، فعالیت‌ها و نقش سازمان نقشه‌برداری کشور در تولید و مدیریت اطلاعات مکانی."
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "آشنایی با سازمان ←"
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

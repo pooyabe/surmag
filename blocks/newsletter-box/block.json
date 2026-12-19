@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/newsletter-box",
+	"version": "2.0.0",
+	"title": "فرم عضویت در خبرنامه مجله (سورمگ)",
+	"category": "surmag",
+	"icon": "email-alt",
+	"description": "فرم عضویت در خبرنامه تخصصی سورمگ برای استفاده در سایدبار یا فوتر.",
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "خبرنامه تخصصی سورمگ"
+		},
+		"description": {
+			"type": "string",
+			"default": "خلاصه هفتگی اخبار ژئوماتیک، آموزش‌های جدید و پرونده‌های ویژه در ایمیل شما."
+		},
+		"buttonLabel": {
+			"type": "string",
+			"default": "عضویت"
+		},
+		"variant": {
+			"type": "string",
+			"default": "sidebar"
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

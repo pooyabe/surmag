@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/fields-grid",
+	"version": "2.0.0",
+	"title": "کارت‌های گرایش‌های نقشه‌برداری (سورمگ)",
+	"category": "surmag",
+	"icon": "grid-view",
+	"description": "نمایش کارت‌های تصویری گرایش‌های تخصصی نقشه‌برداری با تصویر پیش‌فرض قابل تعویض و لینک به برگه‌های وردپرس.",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"items": {
+			"type": "array",
+			"default": []
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

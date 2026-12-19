@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/contact-form",
+	"version": "2.0.0",
+	"title": "فرم ارتباط با تحریریه و سازمان (سورمگ)",
+	"category": "surmag",
+	"icon": "email",
+	"description": "فرم تماس عملی متصل به وردپرس (AJAX + ایمیل + ذخیره پیام‌ها در پیشخوان).",
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "ارسال پیام"
+		},
+		"heading": {
+			"type": "string",
+			"default": "فرم ارتباط مستقیم"
+		},
+		"description": {
+			"type": "string",
+			"default": "پیام شما مستقیماً در سامانه تحریریه ثبت و به ایمیل مدیریت ارسال می‌شود."
+		},
+		"recipientEmail": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

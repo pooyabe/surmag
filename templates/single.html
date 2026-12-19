@@ -1,0 +1,78 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group" id="top">
+	<!-- wp:group {"className":"surmag-single-header","layout":{"type":"default"}} -->
+	<div class="wp-block-group surmag-single-header">
+		<!-- wp:group {"className":"container","layout":{"type":"default"}} -->
+		<div class="wp-block-group container">
+			<!-- wp:surmag/breadcrumbs {"tone":"dark"} /-->
+			<!-- wp:post-title {"level":1,"className":"surmag-single-title"} /-->
+			<!-- wp:surmag/single-meta /-->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"className":"surmag-two-col-section","layout":{"type":"default"}} -->
+	<div class="wp-block-group surmag-two-col-section">
+		<!-- wp:group {"className":"container","layout":{"type":"default"}} -->
+		<div class="wp-block-group container">
+			<!-- wp:columns {"className":"surmag-magazine-columns"} -->
+			<div class="wp-block-columns surmag-magazine-columns">
+				<!-- wp:column {"className":"surmag-main-column"} -->
+				<div class="wp-block-column surmag-main-column">
+					<!-- wp:group {"className":"surmag-article-prose","layout":{"type":"default"}} -->
+					<div class="wp-block-group surmag-article-prose">
+						<!-- wp:post-featured-image {"className":"surmag-single-featured"} /-->
+						<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+						<!-- wp:separator {"className":"divider"} --><hr class="wp-block-separator has-alpha-channel-opacity divider"/><!-- /wp:separator -->
+						<!-- wp:post-terms {"term":"post_tag","className":"tag-list"} /-->
+					</div>
+					<!-- /wp:group -->
+
+					<!-- wp:group {"className":"surmag-author-card","layout":{"type":"default"}} -->
+					<div class="wp-block-group surmag-author-card">
+						<!-- wp:post-author {"showBio":true,"avatarSize":56} /-->
+					</div>
+					<!-- /wp:group -->
+
+					<!-- wp:surmag/related-posts /-->
+
+					<!-- wp:group {"className":"surmag-comments-box","layout":{"type":"default"}} -->
+					<div class="wp-block-group surmag-comments-box">
+						<!-- wp:comments -->
+						<div class="wp-block-comments">
+							<!-- wp:comments-title /-->
+							<!-- wp:comment-template -->
+								<!-- wp:columns -->
+								<div class="wp-block-columns">
+									<!-- wp:column {"width":"48px"} --><div class="wp-block-column" style="flex-basis:48px"><!-- wp:avatar {"size":40} /--></div><!-- /wp:column -->
+									<!-- wp:column --><div class="wp-block-column"><!-- wp:comment-author-name /--><!-- wp:comment-date /--><!-- wp:comment-content /--><!-- wp:comment-reply-link /--></div><!-- /wp:column -->
+								</div>
+								<!-- /wp:columns -->
+							<!-- /wp:comment-template -->
+							<!-- wp:comments-pagination /-->
+							<!-- wp:post-comments-form /-->
+						</div>
+						<!-- /wp:comments -->
+					</div>
+					<!-- /wp:group -->
+				</div>
+				<!-- /wp:column -->
+
+				<!-- wp:column {"className":"surmag-sidebar-column"} -->
+				<div class="wp-block-column surmag-sidebar-column">
+					<!-- wp:template-part {"slug":"sidebar"} /-->
+				</div>
+				<!-- /wp:column -->
+			</div>
+			<!-- /wp:columns -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

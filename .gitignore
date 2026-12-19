@@ -1,0 +1,5 @@
+# WordPress packaging artifacts & OS noise
+dist/
+*.zip
+.DS_Store
+Thumbs.db

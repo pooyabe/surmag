@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/stat-cards",
+	"version": "2.0.0",
+	"title": "کارت‌های آمار و شاخص‌ها (سورمگ)",
+	"category": "surmag",
+	"icon": "chart-bar",
+	"description": "نمایش کارت‌های آمار کلیدی (مانند مقیاس نقشه‌ها، شبکه‌های GNSS و شاخص‌ها) به‌صورت قابل ویرایش.",
+	"supports": {
+		"html": false,
+		"align": [ "wide" ]
+	},
+	"attributes": {
+		"items": {
+			"type": "array",
+			"default": [
+				{ "value": "۱:۲۵۰۰۰", "label": "پوشش نقشه توپوگرافی پایه ملی" },
+				{ "value": "NSDI", "label": "زیرساخت یکپارچه داده مکانی" },
+				{ "value": "GNSS", "label": "شبکه ایستگاه‌های دائمی تعیین موقعیت" },
+				{ "value": "۵+", "label": "حوزه تخصصی علم ژئوماتیک" }
+			]
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

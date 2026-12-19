@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/page-hero",
+	"version": "2.0.0",
+	"title": "هدر سرمه‌ای برگه‌های داخلی (سورمگ)",
+	"category": "surmag",
+	"icon": "cover-image",
+	"description": "بخش بالای برگه‌های داخلی با مسیر راهنما (Breadcrumb)، بج آیکون‌دار، تیتر و توضیح قابل ویرایش.",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"badgeIcon": {
+			"type": "string",
+			"default": "organization"
+		},
+		"badgeLabel": {
+			"type": "string",
+			"default": "مجله تخصصی سورمگ"
+		},
+		"title": {
+			"type": "string",
+			"default": "عنوان صفحه"
+		},
+		"subtitle": {
+			"type": "string",
+			"default": "توضیح کوتاه معرفی این برگه در مجله تخصصی نقشه‌برداری سورمگ."
+		},
+		"showBreadcrumbs": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/magazine-feed",
+	"version": "2.0.0",
+	"title": "جریان مطالب مجله با فیلتر (سورمگ)",
+	"category": "surmag",
+	"icon": "list-view",
+	"description": "فهرست تازه‌ترین مقالات، اخبار و آموزش‌ها در چیدمان مجله‌ای یا شبکه‌ای به همراه تب‌های فیلتر دسته‌بندی.",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "تازه‌ترین مطالب و مقالات"
+		},
+		"categorySlug": {
+			"type": "string",
+			"default": ""
+		},
+		"perPage": {
+			"type": "number",
+			"default": 6
+		},
+		"layout": {
+			"type": "string",
+			"default": "list"
+		},
+		"showFilter": {
+			"type": "boolean",
+			"default": true
+		},
+		"showArchiveButton": {
+			"type": "boolean",
+			"default": true
+		},
+		"archiveUrl": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

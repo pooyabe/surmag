@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/featured-bento",
+	"version": "2.0.0",
+	"title": "ویترین سردبیری بالای صفحه (بنتو مجله)",
+	"category": "surmag",
+	"icon": "layout",
+	"description": "نمایش ۱ مقاله ویژه بزرگ و ۳ مطلب برگزیده در کنار آن با الهام از چیدمان مجلات فناوری.",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"onlyFeatured": {
+			"type": "boolean",
+			"default": true
+		},
+		"categorySlug": {
+			"type": "string",
+			"default": ""
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

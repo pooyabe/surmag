@@ -1,0 +1,1791 @@
+/* ========================================
+   SURMAG (سورمگ) - DESIGN SYSTEM & MAGAZINE UI
+   ======================================== */
+
+:root {
+	--color-primary: #172c35;
+	--color-primary-light: #263f46;
+	--color-primary-dark: #102129;
+
+	--color-accent: #c5a46d;
+	--color-accent-light: #dfc79e;
+	--color-accent-dark: #9c7842;
+
+	--color-background: #f3f0e9;
+	--color-surface: #ffffff;
+	--color-surface-alt: #eae7df;
+
+	--color-text: #263238;
+	--color-text-light: #66716e;
+	--color-text-white: #f3f0e9;
+
+	--color-border: #dedbd2;
+
+	--font-main: "Vazir", Tahoma, sans-serif;
+
+	--font-size-xs: 0.75rem;
+	--font-size-sm: 0.875rem;
+	--font-size-base: 1rem;
+	--font-size-lg: 1.125rem;
+	--font-size-xl: 1.25rem;
+	--font-size-2xl: 1.5rem;
+	--font-size-3xl: 2rem;
+	--font-size-4xl: 2.65rem;
+
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-6: 1.5rem;
+	--space-8: 2rem;
+	--space-10: 2.5rem;
+	--space-12: 3rem;
+	--space-16: 4rem;
+	--space-20: 5rem;
+
+	--container-width: 1260px;
+	--container-padding: 24px;
+
+	--radius-sm: 6px;
+	--radius-md: 12px;
+	--radius-lg: 18px;
+	--radius-xl: 24px;
+	--radius-full: 999px;
+
+	--shadow-sm: 0 2px 10px rgba(23, 44, 53, 0.05);
+	--shadow-md: 0 10px 28px rgba(23, 44, 53, 0.09);
+	--shadow-lg: 0 18px 44px rgba(23, 44, 53, 0.14);
+
+	--transition-fast: 0.2s ease;
+	--transition-normal: 0.3s ease;
+	--z-header: 100;
+}
+
+/* Base Reset & Typography */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 100px;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: var(--font-main);
+	background: var(--color-background);
+	color: var(--color-text);
+	font-size: var(--font-size-base);
+	line-height: 1.85;
+	direction: rtl;
+	text-align: right;
+	-webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+	max-width: 100%;
+}
+
+img {
+	height: auto;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+	font-family: var(--font-main);
+}
+
+button {
+	cursor: pointer;
+}
+
+::selection {
+	background: var(--color-accent);
+	color: var(--color-primary);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+.container,
+.surmag-page-container {
+	width: min(100% - (var(--container-padding) * 2), var(--container-width));
+	margin-inline: auto;
+}
+
+.surmag-page-container {
+	padding-block: var(--space-12);
+}
+
+.section {
+	padding-block: var(--space-16);
+}
+
+.intro-section {
+	background: var(--color-surface);
+}
+
+.section-header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--space-6);
+	margin-bottom: var(--space-8);
+	flex-wrap: wrap;
+}
+
+.section-title {
+	color: var(--color-primary);
+	font-size: clamp(1.45rem, 2.6vw, 2rem);
+	font-weight: 800;
+	margin: 0;
+}
+
+.section-description {
+	color: var(--color-text-light);
+	margin-top: var(--space-2);
+	max-width: 620px;
+}
+
+.eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--color-accent-dark);
+	font-size: var(--font-size-xs);
+	font-weight: 700;
+	margin-bottom: var(--space-2);
+}
+
+.eyebrow::before {
+	content: "";
+	width: 22px;
+	height: 2px;
+	background: var(--color-accent);
+}
+
+.divider {
+	height: 1px;
+	background: var(--color-border);
+	border: 0;
+	margin-block: var(--space-8);
+}
+
+.surmag-rounded-xl {
+	border-radius: var(--radius-xl);
+	overflow: hidden;
+}
+
+.surmag-rounded-xl img {
+	border-radius: var(--radius-xl);
+	width: 100%;
+	object-fit: cover;
+}
+
+.grid {
+	display: grid;
+	gap: var(--space-6);
+}
+
+.grid-2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn,
+.wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 11px 22px;
+	border-radius: var(--radius-full);
+	font-size: var(--font-size-sm);
+	font-weight: 700;
+	border: 1px solid transparent;
+	transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn:hover,
+.wp-block-button__link:hover {
+	transform: translateY(-2px);
+}
+
+.btn-primary {
+	background: var(--color-primary);
+	color: #ffffff;
+}
+
+.btn-primary:hover {
+	background: var(--color-accent);
+	color: var(--color-primary);
+}
+
+.btn-accent {
+	background: var(--color-accent);
+	color: var(--color-primary-dark);
+}
+
+.btn-accent:hover {
+	background: var(--color-accent-light);
+}
+
+.btn-outline {
+	background: transparent;
+	border-color: var(--color-border);
+	color: var(--color-primary);
+}
+
+.btn-outline:hover {
+	border-color: var(--color-accent);
+	color: var(--color-accent-dark);
+}
+
+/* ========================================
+   HEADER (FSE TEMPLATE PART)
+   ======================================== */
+
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: var(--z-header);
+	background: rgba(243, 240, 233, 0.94);
+	backdrop-filter: blur(14px);
+	border-bottom: 1px solid rgba(23, 44, 53, 0.09);
+}
+
+.admin-bar .site-header {
+	top: 32px;
+}
+
+.header-inner {
+	min-height: 76px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+.surmag-header-brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-shrink: 0;
+}
+
+.surmag-header-brand .wp-block-site-logo img {
+	width: 44px;
+	height: 44px;
+	object-fit: contain;
+	display: block;
+}
+
+.surmag-brand-titles {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.surmag-brand-titles .wp-block-site-title {
+	margin: 0;
+	font-size: 1.3rem;
+	font-weight: 800;
+	line-height: 1.25;
+	color: var(--color-primary);
+}
+
+.surmag-brand-titles .wp-block-site-tagline {
+	margin: 0;
+	font-size: 0.7rem;
+	color: var(--color-text-light);
+	line-height: 1.3;
+}
+
+.surmag-header-nav {
+	flex: 1 1 auto;
+	display: flex;
+	justify-content: center;
+}
+
+.surmag-header-nav .wp-block-navigation {
+	font-size: var(--font-size-sm);
+	font-weight: 500;
+}
+
+.surmag-header-nav .wp-block-navigation__container {
+	gap: 22px;
+}
+
+.surmag-header-nav .wp-block-navigation-item__content {
+	padding-block: 6px;
+	transition: color var(--transition-fast);
+}
+
+.surmag-header-nav .wp-block-navigation-item__content:hover,
+.surmag-header-nav .current-menu-item > .wp-block-navigation-item__content {
+	color: var(--color-accent-dark);
+	font-weight: 700;
+}
+
+.surmag-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+.surmag-header-search .wp-block-search__inside-wrapper {
+	border: 1px solid var(--color-border);
+	background: var(--color-surface);
+	border-radius: var(--radius-full);
+	padding: 2px 12px 2px 4px;
+	align-items: center;
+}
+
+.surmag-header-search .wp-block-search__input {
+	border: 0;
+	background: transparent;
+	font-size: 0.8rem;
+	padding: 5px 6px;
+	width: 155px;
+	color: var(--color-text);
+}
+
+.surmag-header-search .wp-block-search__input:focus {
+	outline: none;
+}
+
+.surmag-header-search .wp-block-search__button {
+	background: var(--color-primary);
+	color: #fff;
+	border: 0;
+	border-radius: var(--radius-full);
+	padding: 6px 12px;
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.surmag-header-cta .wp-block-button__link {
+	padding: 9px 18px;
+	font-size: 0.8rem;
+	background: var(--color-primary);
+	color: #fff;
+}
+
+.surmag-header-cta .wp-block-button__link:hover {
+	background: var(--color-accent);
+	color: var(--color-primary);
+}
+
+/* ========================================
+   BREAKING NEWS TICKER
+   ======================================== */
+
+.surmag-ticker-wrap {
+	background: var(--color-primary-dark);
+	color: var(--color-text-white);
+	border-bottom: 1px solid rgba(197, 164, 109, 0.25);
+	font-size: 0.82rem;
+}
+
+.surmag-ticker-inner {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	min-height: 44px;
+	padding-block: 6px;
+	overflow: hidden;
+}
+
+.surmag-ticker-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	background: var(--color-accent);
+	color: var(--color-primary-dark);
+	padding: 3px 12px;
+	border-radius: var(--radius-full);
+	font-size: 0.74rem;
+	font-weight: 800;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.surmag-ticker-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--color-primary-dark);
+	animation: surmagPulse 1.8s infinite;
+}
+
+@keyframes surmagPulse {
+	0%, 100% { opacity: 1; transform: scale(1); }
+	50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+.surmag-ticker-list {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	overflow-x: auto;
+	scrollbar-width: none;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.surmag-ticker-list::-webkit-scrollbar {
+	display: none;
+}
+
+.surmag-ticker-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	white-space: nowrap;
+	color: rgba(243, 240, 233, 0.88);
+}
+
+.surmag-ticker-item a:hover {
+	color: var(--color-accent-light);
+}
+
+.surmag-ticker-cat {
+	color: var(--color-accent-light);
+	font-size: 0.72rem;
+	font-weight: 700;
+}
+
+/* ========================================
+   FEATURED EDITORIAL BENTO (ZOOMIT-INSPIRED TOP)
+   ======================================== */
+
+.surmag-bento-section {
+	padding-block: 28px 18px;
+}
+
+.surmag-bento-grid {
+	display: grid;
+	grid-template-columns: 1.45fr 1fr;
+	gap: 20px;
+	align-items: stretch;
+}
+
+.surmag-bento-lead {
+	position: relative;
+	min-height: 430px;
+	border-radius: var(--radius-xl);
+	overflow: hidden;
+	background: var(--color-primary);
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	isolation: isolate;
+	box-shadow: var(--shadow-md);
+}
+
+.surmag-bento-lead-img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: -2;
+	transition: transform 0.6s ease;
+}
+
+.surmag-bento-lead:hover .surmag-bento-lead-img {
+	transform: scale(1.04);
+}
+
+.surmag-bento-lead::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(0deg, rgba(16, 33, 41, 0.96) 0%, rgba(16, 33, 41, 0.58) 48%, rgba(16, 33, 41, 0.14) 100%);
+	z-index: -1;
+}
+
+.surmag-bento-lead-content {
+	padding: 32px;
+	color: #ffffff;
+}
+
+.surmag-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px;
+	border-radius: var(--radius-full);
+	background: var(--color-accent);
+	color: var(--color-primary-dark);
+	font-size: 0.72rem;
+	font-weight: 800;
+	margin-bottom: 12px;
+}
+
+.surmag-bento-lead-title {
+	font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+	font-weight: 800;
+	line-height: 1.45;
+	margin: 0 0 10px;
+	color: #ffffff;
+}
+
+.surmag-bento-lead-title a:hover {
+	color: var(--color-accent-light);
+}
+
+.surmag-bento-lead-excerpt {
+	color: rgba(243, 240, 233, 0.84);
+	font-size: 0.92rem;
+	margin: 0 0 16px;
+	max-width: 620px;
+}
+
+.surmag-meta-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+	font-size: 0.78rem;
+	color: rgba(243, 240, 233, 0.78);
+}
+
+.surmag-bento-side {
+	display: grid;
+	grid-template-rows: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.surmag-bento-side-card {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	padding: 14px;
+	display: grid;
+	grid-template-columns: 120px minmax(0, 1fr);
+	gap: 14px;
+	align-items: center;
+	box-shadow: var(--shadow-sm);
+	transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.surmag-bento-side-card:hover {
+	transform: translateY(-3px);
+	border-color: var(--color-accent);
+	box-shadow: var(--shadow-md);
+}
+
+.surmag-bento-side-thumb {
+	width: 120px;
+	height: 92px;
+	object-fit: cover;
+	border-radius: var(--radius-md);
+}
+
+.surmag-bento-side-title {
+	font-size: 0.94rem;
+	font-weight: 700;
+	line-height: 1.55;
+	color: var(--color-primary);
+	margin: 4px 0 6px;
+}
+
+.surmag-bento-side-title a:hover {
+	color: var(--color-accent-dark);
+}
+
+.surmag-bento-side-meta {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 0.72rem;
+	color: var(--color-text-light);
+}
+
+/* ========================================
+   TWO-COLUMN MAGAZINE LAYOUT (ZOOMIT STYLE)
+   ======================================== */
+
+.surmag-two-col-section {
+	padding-block: 24px 48px;
+}
+
+.surmag-magazine-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: 30px;
+	align-items: start;
+}
+
+.surmag-main-column {
+	min-width: 0;
+}
+
+.surmag-sidebar-column {
+	position: sticky;
+	top: 98px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+/* Category Filter Bar */
+
+.surmag-feed-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 14px;
+	margin-bottom: 18px;
+	padding-bottom: 14px;
+	border-bottom: 2px solid var(--color-border);
+}
+
+.surmag-feed-heading {
+	font-size: 1.35rem;
+	font-weight: 800;
+	color: var(--color-primary);
+	margin: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.surmag-feed-heading::before {
+	content: "";
+	width: 5px;
+	height: 22px;
+	border-radius: 4px;
+	background: var(--color-accent);
+}
+
+.surmag-filter-tabs {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.surmag-filter-tab {
+	padding: 6px 14px;
+	border-radius: var(--radius-full);
+	border: 1px solid var(--color-border);
+	background: var(--color-surface);
+	color: var(--color-text);
+	font-size: 0.78rem;
+	font-weight: 600;
+	transition: all var(--transition-fast);
+}
+
+.surmag-filter-tab:hover,
+.surmag-filter-tab.is-active {
+	background: var(--color-primary);
+	border-color: var(--color-primary);
+	color: #ffffff;
+}
+
+/* Editorial Horizontal Feed Item */
+
+.surmag-feed-list {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.surmag-feed-list.is-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.surmag-feed-list.is-loading {
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+.surmag-feed-item {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	padding: 16px;
+	display: grid;
+	grid-template-columns: 235px minmax(0, 1fr);
+	gap: 20px;
+	align-items: center;
+	box-shadow: var(--shadow-sm);
+	transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.surmag-feed-item:hover {
+	transform: translateY(-3px);
+	border-color: var(--color-accent);
+	box-shadow: var(--shadow-md);
+}
+
+.surmag-feed-thumb-wrap {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border-radius: var(--radius-md);
+}
+
+.surmag-feed-thumb {
+	width: 100%;
+	height: 152px;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.5s ease;
+}
+
+.surmag-feed-item:hover .surmag-feed-thumb,
+.surmag-feed-card:hover .surmag-feed-thumb {
+	transform: scale(1.04);
+}
+
+.surmag-badge-level {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	background: rgba(16, 33, 41, 0.86);
+	color: var(--color-accent-light);
+	font-size: 0.7rem;
+	font-weight: 700;
+	padding: 3px 10px;
+	border-radius: var(--radius-full);
+}
+
+.surmag-feed-kicker {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.76rem;
+	margin-bottom: 6px;
+}
+
+.article-category {
+	display: inline-block;
+	color: var(--color-accent-dark);
+	font-size: var(--font-size-xs);
+	font-weight: 800;
+}
+
+.surmag-feed-dot {
+	color: var(--color-border);
+}
+
+.surmag-feed-reading {
+	color: var(--color-text-light);
+}
+
+.surmag-feed-title {
+	color: var(--color-primary);
+	font-size: 1.08rem;
+	font-weight: 800;
+	line-height: 1.5;
+	margin: 0 0 8px;
+}
+
+.surmag-feed-title a:hover {
+	color: var(--color-accent-dark);
+}
+
+.surmag-feed-excerpt {
+	color: var(--color-text-light);
+	font-size: 0.87rem;
+	line-height: 1.75;
+	margin: 0 0 12px;
+}
+
+.surmag-feed-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 0.76rem;
+	color: var(--color-text-light);
+	border-top: 1px solid var(--color-surface-alt);
+	padding-top: 10px;
+}
+
+/* Grid Card variant */
+
+.article-card.surmag-feed-card {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	box-shadow: var(--shadow-sm);
+	display: flex;
+	flex-direction: column;
+	transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.article-card.surmag-feed-card:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--shadow-md);
+}
+
+.article-card.surmag-feed-card .surmag-feed-thumb {
+	height: 190px;
+}
+
+.article-card.surmag-feed-card .surmag-feed-body {
+	padding: 18px;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+.article-card.surmag-feed-card .surmag-feed-meta {
+	margin-top: auto;
+}
+
+.surmag-feed-footer {
+	margin-top: 22px;
+	display: flex;
+	justify-content: center;
+}
+
+/* ========================================
+   SIDEBAR WIDGETS
+   ======================================== */
+
+.surmag-sidebar-box {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	padding: 20px;
+	box-shadow: var(--shadow-sm);
+}
+
+.surmag-sidebar-title {
+	font-size: 1rem;
+	font-weight: 800;
+	color: var(--color-primary);
+	margin: 0 0 14px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--color-surface-alt);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.surmag-sidebar-title::before {
+	content: "";
+	width: 4px;
+	height: 16px;
+	border-radius: 3px;
+	background: var(--color-accent);
+}
+
+.surmag-popular-list {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.surmag-popular-item {
+	display: grid;
+	grid-template-columns: 28px 66px minmax(0, 1fr);
+	gap: 10px;
+	align-items: center;
+}
+
+.surmag-popular-rank {
+	font-size: 1.05rem;
+	font-weight: 800;
+	color: var(--color-accent-dark);
+	text-align: center;
+}
+
+.surmag-popular-thumb {
+	width: 66px;
+	height: 52px;
+	object-fit: cover;
+	border-radius: var(--radius-sm);
+}
+
+.surmag-popular-item h4 {
+	margin: 0 0 4px;
+	font-size: 0.84rem;
+	font-weight: 700;
+	line-height: 1.45;
+	color: var(--color-primary);
+}
+
+.surmag-popular-item h4 a:hover {
+	color: var(--color-accent-dark);
+}
+
+.surmag-popular-meta {
+	font-size: 0.7rem;
+	color: var(--color-text-light);
+}
+
+.surmag-fields-mini {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.surmag-fields-mini-link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 10px 12px;
+	border-radius: var(--radius-md);
+	background: var(--color-background);
+	border: 1px solid transparent;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--color-primary);
+	transition: all var(--transition-fast);
+}
+
+.surmag-fields-mini-link:hover {
+	border-color: var(--color-accent);
+	background: var(--color-surface);
+}
+
+.surmag-fields-mini-left {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.surmag-fields-mini-left img {
+	width: 22px;
+	height: 22px;
+	padding: 3px;
+	border-radius: 6px;
+	background: var(--color-primary);
+}
+
+/* ========================================
+   SURVEYING FIELDS CARDS & SHOWCASE
+   ======================================== */
+
+.field-card {
+	position: relative;
+	min-height: 290px;
+	overflow: hidden;
+	border-radius: var(--radius-lg);
+	background: var(--color-primary);
+	color: #ffffff;
+	isolation: isolate;
+	display: block;
+	transition: transform var(--transition-normal);
+}
+
+.field-card:hover {
+	transform: translateY(-6px);
+}
+
+.field-card img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: -2;
+	transition: transform 0.65s ease;
+}
+
+.field-card:hover img {
+	transform: scale(1.06);
+}
+
+.field-card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(0deg, rgba(16, 33, 41, 0.96) 0%, rgba(16, 33, 41, 0.16) 100%);
+	z-index: -1;
+}
+
+.field-card-content {
+	position: absolute;
+	inset-inline: 22px;
+	bottom: 22px;
+}
+
+.field-card-number {
+	color: var(--color-accent-light);
+	font-size: var(--font-size-xs);
+	font-weight: 700;
+	margin-bottom: 6px;
+}
+
+.field-card h3 {
+	font-size: var(--font-size-xl);
+	font-weight: 800;
+	margin: 0;
+	color: #ffffff;
+}
+
+.field-card p {
+	color: rgba(255, 255, 255, 0.78);
+	font-size: var(--font-size-sm);
+	margin: 6px 0 0;
+}
+
+/* Organization / Editorial Banner */
+
+.organization-banner {
+	background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+	color: #ffffff;
+	border-radius: var(--radius-xl);
+	padding: 42px 46px;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	gap: 30px;
+	border: 1px solid rgba(197, 164, 109, 0.25);
+}
+
+.organization-banner .eyebrow {
+	color: var(--color-accent-light);
+}
+
+.organization-banner .section-title {
+	color: #ffffff;
+}
+
+.organization-banner p {
+	color: rgba(243, 240, 233, 0.78);
+	max-width: 650px;
+	margin: 10px 0 0;
+}
+
+/* ========================================
+   INNER PAGES & CUSTOM BLOCKS
+   ======================================== */
+
+.page-hero {
+	background: var(--color-primary);
+	color: #ffffff;
+	padding-block: 68px;
+	border-bottom: 3px solid rgba(197, 164, 109, 0.35);
+}
+
+.breadcrumb {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	font-size: var(--font-size-xs);
+	color: rgba(243, 240, 233, 0.7);
+	margin-bottom: 18px;
+}
+
+.breadcrumb a:hover {
+	color: var(--color-accent-light);
+}
+
+.breadcrumb-dark {
+	color: var(--color-text-light);
+	margin-bottom: 16px;
+}
+
+.breadcrumb-dark a:hover {
+	color: var(--color-primary);
+}
+
+.page-hero-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 14px;
+	border-radius: var(--radius-full);
+	background: rgba(197, 164, 109, 0.14);
+	border: 1px solid rgba(197, 164, 109, 0.35);
+	color: var(--color-accent-light);
+	font-size: var(--font-size-xs);
+	font-weight: 700;
+	margin-bottom: 16px;
+}
+
+.page-hero-badge img {
+	width: 18px;
+	height: 18px;
+}
+
+.page-title {
+	font-size: clamp(1.8rem, 3.6vw, 2.9rem);
+	font-weight: 800;
+	margin: 0 0 14px;
+	color: #ffffff;
+}
+
+.page-subtitle {
+	max-width: 720px;
+	color: rgba(243, 240, 233, 0.76);
+	font-size: var(--font-size-lg);
+	margin: 0;
+}
+
+.stat-card {
+	background: var(--color-primary);
+	color: var(--color-text-white);
+	padding: 26px 20px;
+	border-radius: var(--radius-lg);
+	text-align: center;
+}
+
+.stat-value {
+	font-size: var(--font-size-3xl);
+	font-weight: 800;
+	color: var(--color-accent);
+	line-height: 1.3;
+	margin-bottom: 6px;
+}
+
+.stat-label {
+	font-size: var(--font-size-sm);
+	color: rgba(243, 240, 233, 0.82);
+}
+
+.info-card {
+	background: var(--color-surface);
+	padding: 24px;
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+	border: 1px solid var(--color-border);
+	transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.info-card:hover {
+	transform: translateY(-3px);
+	box-shadow: var(--shadow-md);
+}
+
+.info-card-icon {
+	width: 46px;
+	height: 46px;
+	border-radius: var(--radius-md);
+	background: var(--color-primary);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 14px;
+}
+
+.info-card-icon img {
+	width: 24px;
+	height: 24px;
+}
+
+.info-card h3 {
+	color: var(--color-primary);
+	font-size: var(--font-size-lg);
+	font-weight: 800;
+	margin: 0 0 8px;
+}
+
+.info-card p {
+	color: var(--color-text-light);
+	font-size: var(--font-size-sm);
+	line-height: 1.85;
+	margin: 0;
+}
+
+.callout-box {
+	background: var(--color-surface-alt);
+	border-right: 4px solid var(--color-accent);
+	padding: 22px 26px;
+	border-radius: var(--radius-md);
+	margin-block: 24px;
+}
+
+.callout-box.is-warning {
+	background: rgba(197, 164, 109, 0.14);
+	border-right-color: var(--color-accent-dark);
+}
+
+.callout-box.is-primary {
+	background: var(--color-primary);
+	color: var(--color-text-white);
+}
+
+.callout-box.is-primary h3 {
+	color: var(--color-accent-light);
+}
+
+.callout-box.is-primary p {
+	color: rgba(243, 240, 233, 0.88);
+}
+
+.callout-box h3 {
+	color: var(--color-primary);
+	font-size: var(--font-size-lg);
+	font-weight: 800;
+	margin: 0 0 8px;
+}
+
+.callout-box p:last-child {
+	margin-bottom: 0;
+}
+
+.tag-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.tag {
+	display: inline-block;
+	padding: 5px 13px;
+	border-radius: var(--radius-full);
+	background: var(--color-surface-alt);
+	color: var(--color-primary);
+	font-size: var(--font-size-xs);
+	font-weight: 700;
+}
+
+.content-image img {
+	width: 100%;
+	max-height: 440px;
+	object-fit: cover;
+	border-radius: var(--radius-lg);
+}
+
+/* Tables */
+
+.surmag-data-table,
+.wp-block-table.surmag-data-table {
+	overflow-x: auto;
+	background: var(--color-surface);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+	border: 1px solid var(--color-border);
+}
+
+.surmag-data-table table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 600px;
+	font-size: var(--font-size-sm);
+}
+
+.surmag-data-table th,
+.surmag-data-table td {
+	padding: 15px 18px;
+	text-align: right;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.surmag-data-table th {
+	background: var(--color-primary);
+	color: var(--color-text-white);
+	font-weight: 700;
+}
+
+.surmag-data-table tbody tr:hover {
+	background: rgba(197, 164, 109, 0.08);
+}
+
+/* Contact & Newsletter Forms */
+
+.contact-form-box {
+	background: var(--color-surface);
+	padding: 32px;
+	border-radius: var(--radius-xl);
+	box-shadow: var(--shadow-sm);
+	border: 1px solid var(--color-border);
+}
+
+.contact-form-box h2 {
+	color: var(--color-primary);
+	font-size: var(--font-size-2xl);
+	font-weight: 800;
+	margin: 0 0 8px;
+}
+
+.form-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	margin-top: 20px;
+}
+
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+}
+
+.form-group.full-width {
+	grid-column: 1 / -1;
+}
+
+.form-group label {
+	font-size: var(--font-size-sm);
+	font-weight: 700;
+	color: var(--color-primary);
+}
+
+.form-control {
+	width: 100%;
+	padding: 11px 15px;
+	border-radius: var(--radius-md);
+	border: 1px solid var(--color-border);
+	background: var(--color-background);
+	color: var(--color-text);
+	font-size: var(--font-size-sm);
+	transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.form-control:focus {
+	outline: none;
+	border-color: var(--color-accent);
+	background: var(--color-surface);
+}
+
+textarea.form-control {
+	min-height: 130px;
+	resize: vertical;
+}
+
+.form-feedback {
+	margin-top: 14px;
+	padding: 12px 16px;
+	border-radius: var(--radius-md);
+	font-size: var(--font-size-sm);
+	display: none;
+}
+
+.form-feedback.is-success {
+	display: block;
+	background: rgba(23, 44, 53, 0.08);
+	border-right: 4px solid var(--color-primary);
+	color: var(--color-primary);
+}
+
+.form-feedback.is-error {
+	display: block;
+	background: rgba(180, 60, 60, 0.1);
+	border-right: 4px solid #b43c3c;
+	color: #8b2626;
+}
+
+.surmag-newsletter-form {
+	display: flex;
+	gap: 10px;
+	margin-top: 12px;
+}
+
+.surmag-newsletter-form .form-control {
+	flex: 1;
+	min-width: 0;
+}
+
+/* ========================================
+   SINGLE POST & ARCHIVE TEMPLATES
+   ======================================== */
+
+.surmag-single-header {
+	padding-block: 36px 24px;
+	border-bottom: 1px solid var(--color-border);
+	background: var(--color-surface);
+}
+
+.surmag-single-title {
+	font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+	font-weight: 800;
+	color: var(--color-primary);
+	line-height: 1.45;
+	margin: 10px 0 14px;
+}
+
+.surmag-single-meta-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	font-size: 0.82rem;
+	color: var(--color-text-light);
+}
+
+.surmag-single-featured img {
+	width: 100%;
+	max-height: 480px;
+	object-fit: cover;
+	border-radius: var(--radius-xl);
+}
+
+.surmag-article-prose {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-xl);
+	padding: 32px;
+	box-shadow: var(--shadow-sm);
+}
+
+.surmag-article-prose .wp-block-post-content p {
+	line-height: 2.1;
+	margin-bottom: 1.3em;
+}
+
+.surmag-article-prose .wp-block-post-content h2 {
+	color: var(--color-primary);
+	font-size: 1.45rem;
+	font-weight: 800;
+	margin-block: 1.8em 0.7em;
+}
+
+.surmag-article-prose .wp-block-post-content h3 {
+	color: var(--color-primary-light);
+	font-size: 1.2rem;
+	font-weight: 700;
+	margin-block: 1.4em 0.6em;
+}
+
+.surmag-tutorial-meta-box {
+	background: linear-gradient(135deg, rgba(23, 44, 53, 0.05) 0%, rgba(197, 164, 109, 0.12) 100%);
+	border: 1px solid var(--color-accent);
+	border-radius: var(--radius-lg);
+	padding: 20px 24px;
+	margin-bottom: 26px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: 16px;
+}
+
+.surmag-tutorial-meta-item strong {
+	display: block;
+	font-size: 0.74rem;
+	color: var(--color-accent-dark);
+	margin-bottom: 4px;
+}
+
+.surmag-tutorial-meta-item span {
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: var(--color-primary);
+}
+
+.surmag-author-card {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	padding: 22px;
+	margin-top: 28px;
+}
+
+.surmag-comments-box {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-xl);
+	padding: 28px;
+	margin-top: 28px;
+}
+
+/* ========================================
+   MAGAZINE FOOTER (4-COLUMN EDITORIAL)
+   ======================================== */
+
+.site-footer {
+	background: var(--color-primary);
+	color: var(--color-text-white);
+	margin-top: var(--space-12);
+}
+
+.surmag-footer-newsletter-band {
+	background: var(--color-primary-dark);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	padding-block: 30px;
+}
+
+.surmag-footer-newsletter-grid {
+	display: grid;
+	grid-template-columns: 1.2fr 1fr;
+	gap: 28px;
+	align-items: center;
+}
+
+.surmag-footer-newsletter-grid h3 {
+	color: #ffffff;
+	font-size: 1.2rem;
+	font-weight: 800;
+	margin: 0 0 6px;
+}
+
+.surmag-footer-newsletter-grid p {
+	color: rgba(243, 240, 233, 0.74);
+	font-size: 0.88rem;
+	margin: 0;
+}
+
+.surmag-footer-newsletter-band .form-control {
+	background: rgba(255, 255, 255, 0.08);
+	border-color: rgba(255, 255, 255, 0.18);
+	color: #ffffff;
+}
+
+.surmag-footer-newsletter-band .form-control::placeholder {
+	color: rgba(243, 240, 233, 0.55);
+}
+
+.surmag-footer-main {
+	padding-block: 48px 34px;
+}
+
+.surmag-footer-columns {
+	display: grid;
+	grid-template-columns: 1.5fr 1fr 1fr 1fr;
+	gap: 36px;
+}
+
+.surmag-footer-brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.surmag-footer-brand .wp-block-site-title {
+	color: #ffffff;
+	font-size: 1.35rem;
+	margin: 0;
+}
+
+.surmag-footer-brand .wp-block-site-tagline {
+	color: var(--color-accent-light);
+	margin: 0;
+}
+
+.footer-description {
+	color: rgba(243, 240, 233, 0.74);
+	font-size: 0.88rem;
+	line-height: 1.85;
+	margin: 0 0 18px;
+}
+
+.footer-title {
+	color: var(--color-accent-light);
+	font-size: 0.98rem;
+	font-weight: 800;
+	margin: 0 0 14px;
+}
+
+.site-footer .wp-block-navigation__container,
+.site-footer .footer-links {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	align-items: flex-start;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-footer .wp-block-navigation-item__content,
+.site-footer .footer-links a {
+	color: rgba(243, 240, 233, 0.76);
+	font-size: 0.86rem;
+	transition: color var(--transition-fast);
+}
+
+.site-footer .wp-block-navigation-item__content:hover,
+.site-footer .footer-links a:hover {
+	color: var(--color-accent-light);
+}
+
+.surmag-social-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.surmag-social-pill {
+	padding: 5px 12px;
+	border-radius: var(--radius-full);
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	color: rgba(243, 240, 233, 0.86);
+	font-size: 0.75rem;
+	transition: all var(--transition-fast);
+}
+
+.surmag-social-pill:hover {
+	background: var(--color-accent);
+	border-color: var(--color-accent);
+	color: var(--color-primary-dark);
+}
+
+.footer-bottom {
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	padding-block: 20px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	color: rgba(243, 240, 233, 0.62);
+	font-size: var(--font-size-xs);
+}
+
+.surmag-back-to-top {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 12px;
+	border-radius: var(--radius-full);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	color: var(--color-accent-light);
+	font-size: 0.75rem;
+}
+
+.surmag-back-to-top:hover {
+	background: var(--color-accent);
+	color: var(--color-primary-dark);
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+.reveal {
+	opacity: 1;
+	transform: translateY(0);
+	transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.js-enabled .reveal:not(.is-visible) {
+	opacity: 0;
+	transform: translateY(18px);
+}
+
+.js-enabled .reveal.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* ========================================
+   RESPONSIVE BREAKPOINTS
+   ======================================== */
+
+@media (max-width: 1080px) {
+	.surmag-magazine-columns {
+		grid-template-columns: minmax(0, 1fr) 290px;
+		gap: 22px;
+	}
+
+	.surmag-header-search {
+		display: none;
+	}
+
+	.surmag-footer-columns {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 900px) {
+	.surmag-bento-grid,
+	.surmag-magazine-columns,
+	.surmag-footer-newsletter-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.surmag-sidebar-column {
+		position: static;
+	}
+
+	.grid-3,
+	.grid-4,
+	.surmag-feed-list.is-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.organization-banner {
+		grid-template-columns: 1fr;
+		padding: 30px;
+	}
+
+	.surmag-header-cta {
+		display: none;
+	}
+}
+
+@media (max-width: 640px) {
+	:root {
+		--container-padding: 16px;
+	}
+
+	.surmag-feed-item {
+		grid-template-columns: 1fr;
+		gap: 14px;
+	}
+
+	.surmag-feed-thumb {
+		height: 190px;
+	}
+
+	.surmag-bento-lead {
+		min-height: 330px;
+	}
+
+	.surmag-bento-lead-content {
+		padding: 20px;
+	}
+
+	.surmag-bento-side-card {
+		grid-template-columns: 96px minmax(0, 1fr);
+	}
+
+	.surmag-bento-side-thumb {
+		width: 96px;
+		height: 78px;
+	}
+
+	.grid-2,
+	.grid-3,
+	.grid-4,
+	.surmag-feed-list.is-grid,
+	.surmag-footer-columns,
+	.form-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.surmag-newsletter-form {
+		flex-direction: column;
+	}
+
+	.surmag-article-prose,
+	.contact-form-box {
+		padding: 20px;
+	}
+}

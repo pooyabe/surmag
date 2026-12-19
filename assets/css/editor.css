@@ -1,0 +1,43 @@
+/* ========================================
+   GUTENBERG & SITE EDITOR VISUAL ALIGNMENT
+   ======================================== */
+
+.editor-styles-wrapper {
+	font-family: "Vazir", Tahoma, sans-serif !important;
+	background-color: #f3f0e9;
+	color: #263238;
+	direction: rtl;
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4 {
+	font-family: "Vazir", Tahoma, sans-serif;
+	color: #172c35;
+}
+
+.editor-styles-wrapper .wp-block-surmag-callout-box {
+	background: #eae7df;
+	border-right: 4px solid #c5a46d;
+	padding: 20px 24px;
+	border-radius: 12px;
+}
+
+.editor-styles-wrapper .surmag-sidebar-column {
+	position: static;
+}
+
+.surmag-editor-repeater-card {
+	border: 1px solid #dedbd2;
+	border-radius: 8px;
+	padding: 10px;
+	margin-bottom: 10px;
+	background: #fafafa;
+}
+
+.surmag-editor-repeater-actions {
+	display: flex;
+	gap: 6px;
+	margin-top: 6px;
+}

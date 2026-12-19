@@ -1,0 +1,77 @@
+<?php
+/**
+ * Enqueue front-end and editor stylesheets and scripts.
+ *
+ * @package SurMag
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Enqueue front-end CSS and JS.
+ */
+function surmag_enqueue_frontend_assets() {
+	wp_enqueue_style(
+		'surmag-fonts',
+		SURMAG_URI . '/assets/css/fonts.css',
+		array(),
+		SURMAG_VERSION
+	);
+
+	wp_enqueue_style(
+		'surmag-main',
+		SURMAG_URI . '/assets/css/main.css',
+		array( 'surmag-fonts' ),
+		SURMAG_VERSION
+	);
+
+	wp_enqueue_style(
+		'surmag-style',
+		get_stylesheet_uri(),
+		array( 'surmag-main' ),
+		SURMAG_VERSION
+	);
+
+	if ( is_rtl() ) {
+		wp_enqueue_style(
+			'surmag-rtl',
+			SURMAG_URI . '/rtl.css',
+			array( 'surmag-style' ),
+			SURMAG_VERSION
+		);
+	}
+
+	wp_enqueue_script(
+		'surmag-main-js',
+		SURMAG_URI . '/assets/js/main.js',
+		array(),
+		SURMAG_VERSION,
+		true
+	);
+
+	wp_localize_script(
+		'surmag-main-js',
+		'surmagData',
+		array(
+			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+			'nonce'   => wp_create_nonce( 'surmag_ajax_nonce' ),
+			'homeUrl' => home_url( '/' ),
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'surmag_enqueue_frontend_assets' );
+
+/**
+ * Ensure block editor canvas and Site Editor always load Vazir fonts cleanly.
+ */
+function surmag_enqueue_editor_assets() {
+	wp_enqueue_style(
+		'surmag-fonts-editor',
+		SURMAG_URI . '/assets/css/fonts.css',
+		array(),
+		SURMAG_VERSION
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'surmag_enqueue_editor_assets' );

@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/tutorial-meta",
+	"version": "2.0.0",
+	"title": "کارت مشخصات آموزش فنی (سورمگ)",
+	"category": "surmag",
+	"icon": "welcome-learn-more",
+	"description": "نمایش سطح آموزش، زمان مطالعه، نرم‌افزار و ابزارهای موردنیاز در بالای مقالات آموزشی.",
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"difficulty": {
+			"type": "string",
+			"default": "متوسط"
+		},
+		"duration": {
+			"type": "string",
+			"default": "۸ دقیقه مطالعه"
+		},
+		"tools": {
+			"type": "string",
+			"default": "QGIS، GNSS RTK"
+		},
+		"prerequisite": {
+			"type": "string",
+			"default": "آشنایی با مبانی نقشه‌برداری"
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

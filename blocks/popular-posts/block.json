@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/popular-posts",
+	"version": "2.0.0",
+	"title": "مطالب پربازدید و برگزیده سایدبار (سورمگ)",
+	"category": "surmag",
+	"icon": "star-filled",
+	"description": "فهرست شماره‌دار پربازدیدترین یا برگزیده‌ترین مطالب مجله برای ستون کناری.",
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "پربازدیدترین‌های سورمگ"
+		},
+		"count": {
+			"type": "number",
+			"default": 5
+		},
+		"orderBy": {
+			"type": "string",
+			"default": "views"
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

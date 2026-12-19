@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/info-cards",
+	"version": "2.0.0",
+	"title": "کارت‌های ویژگی و مأموریت آیکون‌دار (سورمگ)",
+	"category": "surmag",
+	"icon": "screenoptions",
+	"description": "نمایش کارت‌های اطلاعات، کاربردها، مأموریت‌ها یا راه‌های تماس با آیکون اختصاصی.",
+	"supports": {
+		"html": false,
+		"align": [ "wide" ]
+	},
+	"attributes": {
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{
+					"icon": "geodesy",
+					"title": "عنوان کارت اول",
+					"description": "توضیح کوتاه درباره این بخش یا کاربرد تخصصی در علم نقشه‌برداری."
+				},
+				{
+					"icon": "gis",
+					"title": "عنوان کارت دوم",
+					"description": "توضیح کوتاه درباره این بخش یا کاربرد تخصصی در سیستم‌های اطلاعات مکانی."
+				},
+				{
+					"icon": "remote-sensing",
+					"title": "عنوان کارت سوم",
+					"description": "توضیح کوتاه درباره این بخش یا فناوری‌های سنجش از دور و پایش زمین."
+				}
+			]
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

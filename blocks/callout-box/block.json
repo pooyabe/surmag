@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/callout-box",
+	"version": "2.0.0",
+	"title": "باکس نکته و تأکید تخصصی (سورمگ)",
+	"category": "surmag",
+	"icon": "info-outline",
+	"description": "جعبه برجسته برای نمایش نکات فنی، تعاریف و هشدارهای مهندسی با قابلیت درج هر نوع بلوک داخلی.",
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "نکته تخصصی"
+		},
+		"tone": {
+			"type": "string",
+			"default": "default"
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

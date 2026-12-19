@@ -1,0 +1,50 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group" id="top">
+	<!-- wp:group {"className":"page-hero","layout":{"type":"default"}} -->
+	<div class="wp-block-group page-hero">
+		<!-- wp:group {"className":"container","layout":{"type":"default"}} -->
+		<div class="wp-block-group container">
+			<!-- wp:surmag/breadcrumbs {"tone":"light"} /-->
+			<!-- wp:paragraph {"className":"page-hero-badge"} -->
+			<p class="page-hero-badge">پرونده ویژه و مقاله تحلیلی</p>
+			<!-- /wp:paragraph -->
+			<!-- wp:post-title {"level":1,"className":"page-title"} /-->
+			<!-- wp:post-excerpt {"moreText":"","className":"page-subtitle"} /-->
+			<!-- wp:surmag/single-meta /-->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"className":"surmag-page-container","layout":{"type":"constrained","contentSize":"900px"}} -->
+	<div class="wp-block-group surmag-page-container">
+		<!-- wp:group {"className":"surmag-article-prose","layout":{"type":"default"}} -->
+		<div class="wp-block-group surmag-article-prose">
+			<!-- wp:post-featured-image {"className":"surmag-single-featured"} /-->
+			<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+			<!-- wp:separator {"className":"divider"} --><hr class="wp-block-separator has-alpha-channel-opacity divider"/><!-- /wp:separator -->
+			<!-- wp:post-terms {"term":"post_tag","className":"tag-list"} /-->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:group {"className":"surmag-author-card","layout":{"type":"default"}} -->
+		<div class="wp-block-group surmag-author-card">
+			<!-- wp:post-author {"showBio":true,"avatarSize":64} /-->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:surmag/related-posts {"title":"مطالب تحلیلی مرتبط"} /-->
+
+		<!-- wp:group {"className":"surmag-comments-box","layout":{"type":"default"}} -->
+		<div class="wp-block-group surmag-comments-box">
+			<!-- wp:comments /-->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
