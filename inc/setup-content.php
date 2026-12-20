@@ -940,6 +940,153 @@ function surmag_create_starter_pages( $media ) {
 }
 
 /**
+ * Helper to create one classic WordPress nav menu if missing, populate items, and attach to a theme location.
+ *
+ * @param string $location  Theme menu location slug.
+ * @param string $menu_name Human-readable menu name in WP Admin -> Appearance -> Menus.
+ * @param array  $items     List of menu item specs (supports 'children' array for 1-level submenus).
+ */
+function surmag_ensure_classic_menu( $location, $menu_name, $items ) {
+	$locations = get_theme_mod( 'nav_menu_locations', array() );
+	if ( ! is_array( $locations ) ) {
+		$locations = array();
+	}
+
+	if ( ! empty( $locations[ $location ] ) && is_nav_menu( (int) $locations[ $location ] ) ) {
+		return;
+	}
+
+	$existing = wp_get_nav_menu_object( $menu_name );
+	if ( $existing && ! is_wp_error( $existing ) ) {
+		$menu_id = (int) $existing->term_id;
+	} else {
+		$menu_id = wp_create_nav_menu( $menu_name );
+		if ( is_wp_error( $menu_id ) || ! $menu_id ) {
+			return;
+		}
+
+		foreach ( $items as $item ) {
+			$parent_item_id = wp_update_nav_menu_item(
+				$menu_id,
+				0,
+				array(
+					'menu-item-title'  => $item['title'],
+					'menu-item-url'    => $item['url'],
+					'menu-item-status' => 'publish',
+					'menu-item-type'   => 'custom',
+				)
+			);
+
+			if ( ! empty( $item['children'] ) && ! is_wp_error( $parent_item_id ) && $parent_item_id ) {
+				foreach ( $item['children'] as $child ) {
+					wp_update_nav_menu_item(
+						$menu_id,
+						0,
+						array(
+							'menu-item-title'     => $child['title'],
+							'menu-item-url'       => $child['url'],
+							'menu-item-parent-id' => (int) $parent_item_id,
+							'menu-item-status'    => 'publish',
+							'menu-item-type'      => 'custom',
+						)
+					);
+				}
+			}
+		}
+	}
+
+	$locations[ $location ] = (int) $menu_id;
+	set_theme_mod( 'nav_menu_locations', $locations );
+}
+
+/**
+ * Create all 4 editable WordPress classic menus (Header + 3 Footer columns).
+ *
+ * @param array<string, int> $pages Optional page IDs.
+ * @param array<string, int> $terms Optional category IDs.
+ */
+function surmag_create_classic_menus( $pages = array(), $terms = array() ) {
+	$news_term      = ! empty( $terms['news'] ) ? get_term( $terms['news'], 'category' ) : get_category_by_slug( 'news' );
+	$tutorials_term = ! empty( $terms['tutorials'] ) ? get_term( $terms['tutorials'], 'category' ) : get_category_by_slug( 'tutorials' );
+	$reports_term   = ! empty( $terms['special-report'] ) ? get_term( $terms['special-report'], 'category' ) : get_category_by_slug( 'special-report' );
+
+	$news_url      = ( $news_term && ! is_wp_error( $news_term ) ) ? get_category_link( $news_term->term_id ) : home_url( '/category/news/' );
+	$tutorials_url = ( $tutorials_term && ! is_wp_error( $tutorials_term ) ) ? get_category_link( $tutorials_term->term_id ) : home_url( '/category/tutorials/' );
+	$reports_url   = ( $reports_term && ! is_wp_error( $reports_term ) ) ? get_category_link( $reports_term->term_id ) : home_url( '/category/special-report/' );
+
+	$fields_url      = ! empty( $pages['fields'] ) ? get_permalink( $pages['fields'] ) : surmag_get_page_url( 'fields', home_url( '/fields/' ) );
+	$hydrography_url = ! empty( $pages['hydrography'] ) ? get_permalink( $pages['hydrography'] ) : surmag_get_page_url( 'fields/hydrography', home_url( '/fields/hydrography/' ) );
+	$geodesy_url     = ! empty( $pages['geodesy'] ) ? get_permalink( $pages['geodesy'] ) : surmag_get_page_url( 'fields/geodesy', home_url( '/fields/geodesy/' ) );
+	$photo_url       = ! empty( $pages['photogrammetry'] ) ? get_permalink( $pages['photogrammetry'] ) : surmag_get_page_url( 'fields/photogrammetry', home_url( '/fields/photogrammetry/' ) );
+	$rs_url          = ! empty( $pages['remote-sensing'] ) ? get_permalink( $pages['remote-sensing'] ) : surmag_get_page_url( 'fields/remote-sensing', home_url( '/fields/remote-sensing/' ) );
+	$gis_url         = ! empty( $pages['gis'] ) ? get_permalink( $pages['gis'] ) : surmag_get_page_url( 'fields/gis', home_url( '/fields/gis/' ) );
+	$org_url         = ! empty( $pages['organization'] ) ? get_permalink( $pages['organization'] ) : surmag_get_page_url( 'organization', home_url( '/organization/' ) );
+	$about_url       = ! empty( $pages['about'] ) ? get_permalink( $pages['about'] ) : surmag_get_page_url( 'about', home_url( '/about/' ) );
+	$submit_url      = ! empty( $pages['submit-article'] ) ? get_permalink( $pages['submit-article'] ) : surmag_get_page_url( 'submit-article', home_url( '/submit-article/' ) );
+	$contact_url     = ! empty( $pages['contact'] ) ? get_permalink( $pages['contact'] ) : surmag_get_page_url( 'contact', home_url( '/contact/' ) );
+
+	surmag_ensure_classic_menu(
+		'primary',
+		'منوی اصلی سورمگ',
+		array(
+			array( 'title' => 'صفحه اصلی', 'url' => home_url( '/' ) ),
+			array( 'title' => 'اخبار و رویدادها', 'url' => $news_url ),
+			array( 'title' => 'آموزش و راهنما', 'url' => $tutorials_url ),
+			array(
+				'title'    => 'گرایش‌ها',
+				'url'      => $fields_url,
+				'children' => array(
+					array( 'title' => 'هیدروگرافی', 'url' => $hydrography_url ),
+					array( 'title' => 'ژئودزی', 'url' => $geodesy_url ),
+					array( 'title' => 'فتوگرامتری', 'url' => $photo_url ),
+					array( 'title' => 'سنجش از دور', 'url' => $rs_url ),
+					array( 'title' => 'سیستم اطلاعات مکانی (GIS)', 'url' => $gis_url ),
+				),
+			),
+			array( 'title' => 'معرفی سازمان', 'url' => $org_url ),
+			array( 'title' => 'درباره سورمگ', 'url' => $about_url ),
+			array( 'title' => 'ارتباط با ما', 'url' => $contact_url ),
+		)
+	);
+
+	surmag_ensure_classic_menu(
+		'footer-sections',
+		'فوتر: بخش‌های مجله',
+		array(
+			array( 'title' => 'صفحه اول مجله', 'url' => home_url( '/' ) ),
+			array( 'title' => 'اخبار و رویدادها', 'url' => $news_url ),
+			array( 'title' => 'آموزش و راهنمای فنی', 'url' => $tutorials_url ),
+			array( 'title' => 'تحلیل و پرونده ویژه', 'url' => $reports_url ),
+			array( 'title' => 'جستجو در آرشیو', 'url' => home_url( '/?s=' ) ),
+		)
+	);
+
+	surmag_ensure_classic_menu(
+		'footer-fields',
+		'فوتر: گرایش‌های تخصصی',
+		array(
+			array( 'title' => 'هیدروگرافی', 'url' => $hydrography_url ),
+			array( 'title' => 'ژئودزی', 'url' => $geodesy_url ),
+			array( 'title' => 'فتوگرامتری', 'url' => $photo_url ),
+			array( 'title' => 'سنجش از دور', 'url' => $rs_url ),
+			array( 'title' => 'سیستم اطلاعات مکانی (GIS)', 'url' => $gis_url ),
+			array( 'title' => 'مقایسه همه گرایش‌ها', 'url' => $fields_url ),
+		)
+	);
+
+	surmag_ensure_classic_menu(
+		'footer-editorial',
+		'فوتر: تحریریه و همکاری',
+		array(
+			array( 'title' => 'معرفی سازمان نقشه‌برداری', 'url' => $org_url ),
+			array( 'title' => 'درباره تحریریه سورمگ', 'url' => $about_url ),
+			array( 'title' => 'ارسال مقاله و یادداشت', 'url' => $submit_url ),
+			array( 'title' => 'ارتباط با ما', 'url' => $contact_url ),
+		)
+	);
+}
+
+/**
  * Create a default FSE wp_navigation post so the header navigation works out of the box
  * and remains editable in WordPress Site Editor.
  *
@@ -947,6 +1094,8 @@ function surmag_create_starter_pages( $media ) {
  * @param array<string, int> $terms Category IDs.
  */
 function surmag_create_starter_navigation( $pages, $terms ) {
+	surmag_create_classic_menus( $pages, $terms );
+
 	$existing_nav = get_posts(
 		array(
 			'post_type'      => 'wp_navigation',
@@ -1012,6 +1161,19 @@ function surmag_create_starter_navigation( $pages, $terms ) {
 		)
 	);
 }
+
+/**
+ * Ensure classic menus are seeded once on already-activated sites as well.
+ */
+function surmag_maybe_seed_classic_menus() {
+	if ( get_option( 'surmag_classic_menus_v1' ) ) {
+		return;
+	}
+
+	surmag_create_classic_menus();
+	update_option( 'surmag_classic_menus_v1', '1' );
+}
+add_action( 'init', 'surmag_maybe_seed_classic_menus', 20 );
 
 /**
  * Run complete idempotent starter setup (site identity, media, categories, posts, pages, nav).

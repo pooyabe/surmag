@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "surmag/nav-menu",
+	"version": "2.0.0",
+	"title": "فهرست ناوبری کلاسیک (سورمگ)",
+	"category": "surmag",
+	"icon": "menu",
+	"description": "نمایش فهرست‌های مدیریت‌شده از بخش «نمایش ← فهرست‌ها» در سربرگ یا پاورقی سایت.",
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"location": {
+			"type": "string",
+			"default": "primary"
+		}
+	},
+	"editorScript": "surmag-blocks-editor",
+	"render": "file:./render.php"
+}

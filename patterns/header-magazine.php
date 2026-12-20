@@ -28,7 +28,7 @@ $submit_url = function_exists( 'surmag_get_page_url' )
 
 		<!-- wp:group {"className":"surmag-header-nav","layout":{"type":"default"}} -->
 		<div class="wp-block-group surmag-header-nav">
-			<!-- wp:navigation {"overlayMenu":"mobile","layout":{"type":"flex","justifyContent":"center","flexWrap":"wrap"}} /-->
+			<!-- wp:surmag/nav-menu {"location":"primary"} /-->
 		</div>
 		<!-- /wp:group -->
 

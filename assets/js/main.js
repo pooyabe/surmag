@@ -163,4 +163,34 @@ document.addEventListener("DOMContentLoaded", () => {
 			window.scrollTo({ top: 0, behavior: "smooth" });
 		});
 	});
+
+	// 6. Classic WordPress Header Menu Mobile Toggle
+	document.querySelectorAll(".surmag-classic-nav").forEach((nav) => {
+		const toggle = nav.querySelector(".menu-toggle");
+		const drawer = nav.querySelector(".surmag-nav-drawer");
+		if (!toggle || !drawer) return;
+
+		function closeDrawer() {
+			drawer.classList.remove("is-open");
+			toggle.setAttribute("aria-expanded", "false");
+		}
+
+		toggle.addEventListener("click", () => {
+			const isOpen = toggle.getAttribute("aria-expanded") === "true";
+			toggle.setAttribute("aria-expanded", String(!isOpen));
+			drawer.classList.toggle("is-open", !isOpen);
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape") {
+				closeDrawer();
+			}
+		});
+
+		window.addEventListener("resize", () => {
+			if (window.innerWidth > 900) {
+				closeDrawer();
+			}
+		});
+	});
 });

@@ -708,4 +708,25 @@
 			);
 		}),
 	});
+
+	// 18. surmag/nav-menu
+	registerBlockType("surmag/nav-menu", {
+		edit: ssrEdit("surmag/nav-menu", function (props) {
+			return el(
+				PanelBody,
+				{ title: "تنظیمات جایگاه فهرست وردپرس", initialOpen: true },
+				el(SelectControl, {
+					label: "جایگاه فهرست (نمایش ← فهرست‌ها)",
+					value: props.attributes.location || "primary",
+					options: [
+						{ label: "منوی اصلی بالای صفحه (primary)", value: "primary" },
+						{ label: "فوتر: بخش‌های مجله (footer-sections)", value: "footer-sections" },
+						{ label: "فوتر: گرایش‌های تخصصی (footer-fields)", value: "footer-fields" },
+						{ label: "فوتر: تحریریه و ارتباط (footer-editorial)", value: "footer-editorial" },
+					],
+					onChange: function (val) { props.setAttributes({ location: val }); },
+				})
+			);
+		}),
+	});
 })(window.wp);
