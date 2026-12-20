@@ -34,7 +34,7 @@ $author_url   = get_author_posts_url( $author_id );
 	<span><?php echo esc_html( $date ); ?></span>
 	<span>•</span>
 	<span><?php echo esc_html( $reading_time ); ?></span>
-	<?php if ( $views > 0 ) : ?>
+	<?php if ( null !== $views ) : ?>
 		<span>•</span>
 		<span><?php echo esc_html( surmag_fa_digits( $views ) ); ?> بازدید</span>
 	<?php endif; ?>

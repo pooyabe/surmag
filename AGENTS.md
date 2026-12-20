@@ -41,7 +41,7 @@ surmag/
 │       └── blocks-editor.js        # ثبت و کنترل‌های ادیتور برای ۱۸ بلوک اختصاصی گوتنبرگ (Zero-Build ES5)
 │
 ├── inc/
-│   ├── helpers.php                 # تبدیل ارقام فارسی، مبدل تاریخ شمسی بدون وابستگی، زمان مطالعه، شمارنده بازدید، Breadcrumbs، فال‌بک تصویر
+│   ├── helpers.php                 # تبدیل ارقام فارسی، مبدل تاریخ شمسی، زمان مطالعه، اتصال به WP Statistics، و Breadcrumbs
 │   ├── setup.php                   # ثبت قابلیت‌های پوسته، فهرست‌ها، متای نوشته‌ها (REST)، متاباکس تحریریه و فال‌بک SVG برای core/site-logo
 │   ├── enqueue.php                 # بارگذاری CSS/JS در فرانت‌اند و ادیتور و تزریق آبجکت surmagData برای AJAX
 │   ├── blocks.php                  # ثبت دسته‌بندی بلوک «بلوک‌های مجله سورمگ»، اسکریپت ادیتور و اسکن خودکار blocks/*/block.json
@@ -159,7 +159,7 @@ surmag/
 هنگام فعال‌سازی پوسته (`after_switch_theme`) یا کلیک روی دکمه بازیابی در صفحه **پیشخوان -> مجله سورمگ (`inc/admin-page.php`)**، تابع `surmag_run_starter_setup()` موارد زیر را به‌صورت غیرمخرب (بدون بازنویسی موارد موجود) ایجاد می‌کند:
 
 - **دسته‌بندی‌ها:** `news`, `tutorials`, `geodesy`, `hydrography`, `photogrammetry`, `remote-sensing`, `gis`, `special-report`
-- **نوشته‌های نمونه:** ۸ نوشته تخصصی شامل خبر، آموزش فنی و گزارش تحلیلی با متادیتای کامل (`_surmag_featured`, `_surmag_views`, `_surmag_reading_time`, `_surmag_difficulty`, `_surmag_tools`)
+- **نوشته‌های نمونه:** ۸ نوشته تخصصی شامل خبر، آموزش فنی و گزارش تحلیلی با متادیتای کامل (`_surmag_featured`, `_surmag_reading_time`, `_surmag_difficulty`, `_surmag_tools`) و آمار بازدید متصل به افزونه `WP Statistics` (`wp_statistics_pages`)
 - **برگه‌های واقعی وردپرس (`post_type = page`):**
   - `organization` (معرفی سازمان نقشه‌برداری)
   - `fields` (صفحه جامع گرایش‌ها + جدول مقایسه) و ۵ زیربرگه فرزند: `hydrography`, `geodesy`, `photogrammetry`, `remote-sensing`, `gis`

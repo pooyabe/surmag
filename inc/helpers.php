@@ -26,6 +26,21 @@ function surmag_fa_digits( $input ) {
 }
 
 /**
+ * Convert Persian/Arabic numerals to Western ASCII digits.
+ *
+ * @param string|int|float $input Value to normalize.
+ * @return string
+ */
+function surmag_en_digits( $input ) {
+	$persian = array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' );
+	$arabic  = array( '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩' );
+	$western = array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' );
+
+	$str = str_replace( $persian, $western, (string) $input );
+	return str_replace( $arabic, $western, $str );
+}
+
+/**
  * Pure-PHP Gregorian to Jalali (Shamsi) conversion.
  *
  * @param int $g_y Gregorian year.
@@ -121,7 +136,7 @@ function surmag_format_jalali_date( $post_id = null, $style = 'full' ) {
 }
 
 /**
- * Estimate or fetch post reading time in Persian.
+ * Estimate or fetch post reading time in Persian ("زمان مطالعه: n دقیقه").
  *
  * @param int|null $post_id Post ID.
  * @return string
@@ -129,58 +144,47 @@ function surmag_format_jalali_date( $post_id = null, $style = 'full' ) {
 function surmag_get_reading_time( $post_id = null ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
 	if ( ! $post_id ) {
-		return '۳ دقیقه مطالعه';
+		return 'زمان مطالعه: ۳ دقیقه';
 	}
 
-	$custom = get_post_meta( $post_id, '_surmag_reading_time', true );
-	if ( ! empty( $custom ) ) {
-		if ( is_numeric( $custom ) ) {
-			return surmag_fa_digits( (int) $custom ) . ' دقیقه مطالعه';
+	$custom = trim( (string) get_post_meta( $post_id, '_surmag_reading_time', true ) );
+	if ( '' !== $custom ) {
+		$normalized = trim( surmag_en_digits( $custom ) );
+		if ( is_numeric( $normalized ) || preg_match( '/^(\d+)/', $normalized, $matches ) ) {
+			$minutes = is_numeric( $normalized ) ? (int) $normalized : (int) $matches[1];
+			return 'زمان مطالعه: ' . surmag_fa_digits( max( 1, $minutes ) ) . ' دقیقه';
 		}
-		return surmag_fa_digits( $custom );
+
+		$formatted = surmag_fa_digits( $custom );
+		return ( false !== strpos( $formatted, 'زمان مطالعه' ) ) ? $formatted : 'زمان مطالعه: ' . $formatted;
 	}
 
 	$content    = wp_strip_all_tags( get_post_field( 'post_content', $post_id ) );
 	$word_count = count( preg_split( '/\s+/u', trim( $content ), -1, PREG_SPLIT_NO_EMPTY ) );
 	$minutes    = max( 1, (int) ceil( $word_count / 190 ) );
 
-	return surmag_fa_digits( $minutes ) . ' دقیقه مطالعه';
+	return 'زمان مطالعه: ' . surmag_fa_digits( $minutes ) . ' دقیقه';
 }
 
 /**
- * Retrieve post view count.
+ * Retrieve real post view count from WP Statistics plugin when active.
+ * Returns null if WP Statistics is not installed/active so callers can omit view count.
  *
  * @param int|null $post_id Post ID.
- * @return int
+ * @return int|null
  */
 function surmag_get_post_views( $post_id = null ) {
-	$post_id = $post_id ? $post_id : get_the_ID();
-	$views   = (int) get_post_meta( $post_id, '_surmag_views', true );
-	return max( 0, $views );
+	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+	if ( ! $post_id || ! function_exists( 'wp_statistics_pages' ) ) {
+		return null;
+	}
+
+	$permalink = get_permalink( $post_id );
+	$uri       = $permalink ? wp_make_link_relative( $permalink ) : '';
+	$views     = wp_statistics_pages( 'total', $uri, $post_id );
+
+	return max( 0, (int) $views );
 }
-
-/**
- * Increment post views on singular post requests (skipping admins/bots).
- */
-function surmag_track_post_views() {
-	if ( ! is_singular( 'post' ) || is_preview() || current_user_can( 'edit_posts' ) ) {
-		return;
-	}
-
-	$user_agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
-	if ( preg_match( '/bot|crawl|slurp|spider|mediapartners/i', $user_agent ) ) {
-		return;
-	}
-
-	$post_id = get_queried_object_id();
-	if ( ! $post_id ) {
-		return;
-	}
-
-	$views = (int) get_post_meta( $post_id, '_surmag_views', true );
-	update_post_meta( $post_id, '_surmag_views', $views + 1 );
-}
-add_action( 'wp', 'surmag_track_post_views' );
 
 /**
  * Get the primary category term for a post.

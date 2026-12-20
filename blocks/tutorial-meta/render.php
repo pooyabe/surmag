@@ -10,7 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $difficulty   = ! empty( $attributes['difficulty'] ) ? $attributes['difficulty'] : ( get_post_meta( get_the_ID(), '_surmag_difficulty', true ) ?: 'عمومی' );
-$duration     = ! empty( $attributes['duration'] ) ? $attributes['duration'] : surmag_get_reading_time( get_the_ID() );
+$raw_duration = ! empty( $attributes['duration'] ) ? $attributes['duration'] : surmag_get_reading_time( get_the_ID() );
+$duration     = trim( preg_replace( '/^زمان مطالعه:\s*/u', '', $raw_duration ) );
 $tools        = ! empty( $attributes['tools'] ) ? $attributes['tools'] : ( get_post_meta( get_the_ID(), '_surmag_tools', true ) ?: '—' );
 $prerequisite = ! empty( $attributes['prerequisite'] ) ? $attributes['prerequisite'] : 'ندارد';
 ?>

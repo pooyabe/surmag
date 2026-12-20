@@ -86,10 +86,6 @@ function surmag_register_post_meta() {
 			'type'    => 'boolean',
 			'default' => false,
 		),
-		'_surmag_views'        => array(
-			'type'    => 'integer',
-			'default' => 0,
-		),
 	);
 
 	foreach ( $meta_fields as $key => $config ) {
