@@ -38,7 +38,7 @@ surmag/
 │   │   └── editor.css              # همسان‌سازی ظاهر ویرایشگر گوتنبرگ و Site Editor با فرانت‌اند
 │   └── js/
 │       ├── main.js                 # اسکریپت فرانت‌اند: انیمیشن اسکرول، فیلتر AJAX دسته‌بندی، فرم تماس، خبرنامه، اسکرول بالا
-│       └── blocks-editor.js        # ثبت و کنترل‌های ادیتور برای ۱۷ بلوک اختصاصی گوتنبرگ (Zero-Build ES5)
+│       └── blocks-editor.js        # ثبت و کنترل‌های ادیتور برای ۱۸ بلوک اختصاصی گوتنبرگ (Zero-Build ES5)
 │
 ├── inc/
 │   ├── helpers.php                 # تبدیل ارقام فارسی، مبدل تاریخ شمسی بدون وابستگی، زمان مطالعه، شمارنده بازدید، Breadcrumbs، فال‌بک تصویر
@@ -50,7 +50,7 @@ surmag/
 │   ├── setup-content.php           # ایمپورتر Idempotent در فعال‌سازی پوسته: رسانه پیش‌فرض، نام سایت، دسته‌ها، نوشته‌های نمونه، برگه‌های وردپرس و منو
 │   └── admin-page.php              # صفحه «مجله سورمگ» در پیشخوان برای مدیریت تنظیمات، بازیابی برگه‌های پیش‌فرض و مشاهده پیام‌ها/خبرنامه
 │
-├── blocks/                         # ۱۷ بلوک اختصاصی گوتنبرگ (هرکدام دارای block.json و render.php)
+├── blocks/                         # ۱۸ بلوک اختصاصی گوتنبرگ (هرکدام دارای block.json و render.php)
 │   ├── news-ticker/                # surmag/news-ticker
 │   ├── featured-bento/             # surmag/featured-bento
 │   ├── magazine-feed/              # surmag/magazine-feed
@@ -67,6 +67,7 @@ surmag/
 │   ├── contact-form/               # surmag/contact-form
 │   ├── newsletter-box/             # surmag/newsletter-box
 │   ├── single-meta/                # surmag/single-meta
+│   ├── nav-menu/                   # surmag/nav-menu (اتصال به فهرست‌های کلاسیک وردپرس در نمایش -> فهرست‌ها)
 │   └── related-posts/              # surmag/related-posts
 │
 ├── templates/                      # قالب‌های FSE وردپرس (HTML خالص بلوکی - بدون PHP)
@@ -165,7 +166,8 @@ surmag/
   - `about` (درباره سورمگ)
   - `submit-article` (ارسال مقاله)
   - `contact` (ارتباط با ما)
-- **فهرست ناوبری FSE:** یک `wp_navigation` پیش‌فرض شامل زیرمنوی گرایش‌ها.
+  - `magazine` (آرشیو کامل مطالب مجله)
+- **فهرست‌های ناوبری:** ۴ فهرست کلاسیک وردپرس (`primary`, `footer-sections`, `footer-fields`, `footer-editorial`) قابل ویرایش از «نمایش ← فهرست‌ها» و رندرشده از طریق بلوک `surmag/nav-menu`.
 
 ### قانون حیاتی قالب‌های FSE (`templates/*.html` و `parts/*.html`)
 در فایل‌های `.html` داخل `templates/` و `parts/` **هرگز کد PHP قرار ندهید**. هر بخش نیازمند منطق PHP یا لینک پویا باید در یک بلوک داینامیک (`blocks/*/render.php`) یا یک الگوی PHP (`patterns/*.php`) پیاده‌سازی و سپس با `<!-- wp:pattern {"slug":"..."} /-->` یا بلوک مربوطه در قالب فراخوانی شود.

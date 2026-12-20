@@ -91,7 +91,7 @@ $site_name     = get_bloginfo( 'name' ) ?: 'سورمگ';
 		<!-- wp:html -->
 		<div class="footer-bottom">
 			<span>© <?php echo esc_html( $year ); ?> مجله تخصصی <strong><?php echo esc_html( $site_name ); ?></strong> — تمامی حقوق برای تحریریه محفوظ است.</span>
-			<span>انتشار با هدف ترویج دانش نقشه‌برداری، ژئوماتیک و اطلاعات مکانی</span>
+			<span>انتشار با هدف ترویج دانش نقشه‌برداری، ژئوماتیک و اطلاعات مکانی — طراحی و توسعه : <a href="https://github.com/pooyabe" target="_blank" rel="noopener noreferrer" class="surmag-footer-credit-link">پویا بهروش</a></span>
 			<a href="#top" class="surmag-back-to-top">بازگشت به بالا ↑</a>
 		</div>
 		<!-- /wp:html -->
