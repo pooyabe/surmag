@@ -151,6 +151,11 @@
 					onChange: function (val) { props.setAttributes({ showArchiveButton: val }); },
 				}),
 				el(TextControl, {
+					label: "متن دکمه آرشیو (اختیاری)",
+					value: attrs.archiveButtonText,
+					onChange: function (val) { props.setAttributes({ archiveButtonText: val }); },
+				}),
+				el(TextControl, {
 					label: "نشانی آرشیو (اختیاری)",
 					value: attrs.archiveUrl,
 					onChange: function (val) { props.setAttributes({ archiveUrl: val }); },

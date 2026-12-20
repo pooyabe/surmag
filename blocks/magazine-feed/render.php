@@ -14,8 +14,38 @@ $cat_slug     = ! empty( $attributes['categorySlug'] ) ? sanitize_text_field( $a
 $per_page     = ! empty( $attributes['perPage'] ) ? min( 18, max( 2, absint( $attributes['perPage'] ) ) ) : 6;
 $layout       = ! empty( $attributes['layout'] ) && 'grid' === $attributes['layout'] ? 'grid' : 'list';
 $show_filter  = isset( $attributes['showFilter'] ) ? (bool) $attributes['showFilter'] : true;
-$show_archive = isset( $attributes['showArchiveButton'] ) ? (bool) $attributes['showArchiveButton'] : true;
-$archive_url  = ! empty( $attributes['archiveUrl'] ) ? $attributes['archiveUrl'] : ( get_permalink( get_option( 'page_for_posts' ) ) ?: home_url( '/?s=' ) );
+$show_archive  = isset( $attributes['showArchiveButton'] ) ? (bool) $attributes['showArchiveButton'] : true;
+$archive_label = ! empty( $attributes['archiveButtonText'] ) ? $attributes['archiveButtonText'] : '';
+$archive_url   = ! empty( $attributes['archiveUrl'] ) ? $attributes['archiveUrl'] : '';
+
+if ( empty( $archive_url ) ) {
+	if ( $cat_slug ) {
+		$cat_term = get_category_by_slug( $cat_slug );
+		if ( $cat_term && ! is_wp_error( $cat_term ) ) {
+			$archive_url = get_category_link( $cat_term->term_id );
+		}
+	}
+
+	if ( empty( $archive_url ) ) {
+		$posts_page_id = ( 'page' === get_option( 'show_on_front' ) ) ? absint( get_option( 'page_for_posts' ) ) : 0;
+		if ( $posts_page_id > 0 && get_post( $posts_page_id ) ) {
+			$archive_url = get_permalink( $posts_page_id );
+		} else {
+			$mag_page    = get_page_by_path( 'magazine' );
+			$archive_url = ( $mag_page instanceof WP_Post ) ? get_permalink( $mag_page->ID ) : home_url( '/?s=' );
+		}
+	}
+}
+
+if ( empty( $archive_label ) ) {
+	if ( 'tutorials' === $cat_slug ) {
+		$archive_label = 'مشاهده همه آموزش‌ها ←';
+	} elseif ( $cat_slug ) {
+		$archive_label = 'مشاهده همه مطالب این بخش ←';
+	} else {
+		$archive_label = 'مشاهده آرشیو کامل مطالب ←';
+	}
+}
 
 $args = array(
 	'post_type'           => 'post',
@@ -104,7 +134,7 @@ $filter_cats = get_categories(
 	<?php if ( $show_archive ) : ?>
 		<div class="surmag-feed-footer">
 			<a href="<?php echo esc_url( $archive_url ); ?>" class="btn btn-outline">
-				مشاهده آرشیو کامل مطالب ←
+				<?php echo esc_html( $archive_label ); ?>
 			</a>
 		</div>
 	<?php endif; ?>

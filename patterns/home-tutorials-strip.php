@@ -9,7 +9,7 @@
 <div class="wp-block-group section intro-section">
 	<!-- wp:group {"className":"container","layout":{"type":"default"}} -->
 	<div class="wp-block-group container">
-		<!-- wp:surmag/magazine-feed {"heading":"آموزش‌ها و راهنماهای فنی","categorySlug":"tutorials","perPage":3,"layout":"grid","showFilter":false,"showArchiveButton":true} /-->
+		<!-- wp:surmag/magazine-feed {"heading":"آموزش‌ها و راهنماهای فنی","categorySlug":"tutorials","perPage":3,"layout":"grid","showFilter":false,"showArchiveButton":true,"archiveButtonText":"مشاهده همه آموزش‌ها ←"} /-->
 	</div>
 	<!-- /wp:group -->
 </div>

@@ -936,6 +936,17 @@ function surmag_create_starter_pages( $media ) {
 		)
 	);
 
+	// 7. Full Magazine Archive Page.
+	$pages['magazine'] = surmag_ensure_page(
+		array(
+			'slug'       => 'magazine',
+			'title'      => 'آرشیو کامل مطالب مجله',
+			'template'   => 'page-sidebar',
+			'content'    => "<!-- wp:surmag/magazine-feed {\"heading\":\"تمامی مطالب، اخبار و آموزش‌های سورمگ\",\"perPage\":18,\"layout\":\"list\",\"showFilter\":true,\"showArchiveButton\":false} /-->",
+			'menu_order' => 60,
+		)
+	);
+
 	return $pages;
 }
 
@@ -1166,6 +1177,19 @@ function surmag_create_starter_navigation( $pages, $terms ) {
  * Ensure classic menus are seeded once on already-activated sites as well.
  */
 function surmag_maybe_seed_classic_menus() {
+	if ( ! get_option( 'surmag_magazine_page_v1' ) ) {
+		surmag_ensure_page(
+			array(
+				'slug'       => 'magazine',
+				'title'      => 'آرشیو کامل مطالب مجله',
+				'template'   => 'page-sidebar',
+				'content'    => "<!-- wp:surmag/magazine-feed {\"heading\":\"تمامی مطالب، اخبار و آموزش‌های سورمگ\",\"perPage\":18,\"layout\":\"list\",\"showFilter\":true,\"showArchiveButton\":false} /-->",
+				'menu_order' => 60,
+			)
+		);
+		update_option( 'surmag_magazine_page_v1', '1' );
+	}
+
 	if ( get_option( 'surmag_classic_menus_v1' ) ) {
 		return;
 	}

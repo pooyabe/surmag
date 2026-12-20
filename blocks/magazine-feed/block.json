@@ -36,6 +36,10 @@
 			"type": "boolean",
 			"default": true
 		},
+		"archiveButtonText": {
+			"type": "string",
+			"default": ""
+		},
 		"archiveUrl": {
 			"type": "string",
 			"default": ""
