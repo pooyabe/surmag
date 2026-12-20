@@ -756,11 +756,18 @@ button {
 	padding-block: 24px 48px;
 }
 
+.wp-block-columns.surmag-magazine-columns,
 .surmag-magazine-columns {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 340px;
+	display: grid !important;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
 	gap: 30px;
 	align-items: start;
+}
+
+.wp-block-columns.surmag-magazine-columns > .wp-block-column {
+	flex-basis: auto !important;
+	width: auto !important;
+	min-width: 0;
 }
 
 .surmag-main-column {
@@ -1828,8 +1835,9 @@ textarea.form-control {
    ======================================== */
 
 @media (max-width: 1080px) {
+	.wp-block-columns.surmag-magazine-columns,
 	.surmag-magazine-columns {
-		grid-template-columns: minmax(0, 1fr) 290px;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
 		gap: 22px;
 	}
 
@@ -1844,6 +1852,7 @@ textarea.form-control {
 
 @media (max-width: 900px) {
 	.surmag-bento-grid,
+	.wp-block-columns.surmag-magazine-columns,
 	.surmag-magazine-columns,
 	.surmag-footer-newsletter-grid {
 		grid-template-columns: 1fr;
