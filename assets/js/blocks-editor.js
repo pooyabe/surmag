@@ -688,9 +688,13 @@
 		}),
 	});
 
-	// 16. surmag/single-meta & 17. surmag/related-posts
+	// 16. surmag/single-meta, 17. surmag/post-source & 18. surmag/related-posts
 	registerBlockType("surmag/single-meta", {
 		edit: ssrEdit("surmag/single-meta", null),
+	});
+
+	registerBlockType("surmag/post-source", {
+		edit: ssrEdit("surmag/post-source", null),
 	});
 
 	registerBlockType("surmag/related-posts", {

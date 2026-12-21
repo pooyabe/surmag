@@ -18,7 +18,6 @@ $cat          = surmag_get_primary_category( $post_id );
 $date         = surmag_format_jalali_date( $post_id, 'full' );
 $reading_time = surmag_get_reading_time( $post_id );
 $views        = surmag_get_post_views( $post_id );
-$source       = get_post_meta( $post_id, '_surmag_source', true );
 $author_id    = get_post_field( 'post_author', $post_id );
 $author_name  = get_the_author_meta( 'display_name', $author_id );
 $author_url   = get_author_posts_url( $author_id );
@@ -37,9 +36,5 @@ $author_url   = get_author_posts_url( $author_id );
 	<?php if ( null !== $views ) : ?>
 		<span>•</span>
 		<span><?php echo esc_html( surmag_fa_digits( $views ) ); ?> بازدید</span>
-	<?php endif; ?>
-	<?php if ( $source ) : ?>
-		<span>•</span>
-		<span>منبع: <?php echo esc_html( $source ); ?></span>
 	<?php endif; ?>
 </div>

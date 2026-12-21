@@ -38,7 +38,7 @@ surmag/
 │   │   └── editor.css              # همسان‌سازی ظاهر ویرایشگر گوتنبرگ و Site Editor با فرانت‌اند
 │   └── js/
 │       ├── main.js                 # اسکریپت فرانت‌اند: انیمیشن اسکرول، فیلتر AJAX دسته‌بندی، فرم تماس، خبرنامه، اسکرول بالا
-│       └── blocks-editor.js        # ثبت و کنترل‌های ادیتور برای ۱۸ بلوک اختصاصی گوتنبرگ (Zero-Build ES5)
+│       └── blocks-editor.js        # ثبت و کنترل‌های ادیتور برای ۱۹ بلوک اختصاصی گوتنبرگ (Zero-Build ES5)
 │
 ├── inc/
 │   ├── helpers.php                 # تبدیل ارقام فارسی، مبدل تاریخ شمسی، زمان مطالعه، اتصال به WP Statistics، و Breadcrumbs
@@ -50,7 +50,7 @@ surmag/
 │   ├── setup-content.php           # ایمپورتر Idempotent در فعال‌سازی پوسته: رسانه پیش‌فرض، نام سایت، دسته‌ها، نوشته‌های نمونه، برگه‌های وردپرس و منو
 │   └── admin-page.php              # صفحه «مجله سورمگ» در پیشخوان برای مدیریت تنظیمات، بازیابی برگه‌های پیش‌فرض و مشاهده پیام‌ها/خبرنامه
 │
-├── blocks/                         # ۱۸ بلوک اختصاصی گوتنبرگ (هرکدام دارای block.json و render.php)
+├── blocks/                         # ۱۹ بلوک اختصاصی گوتنبرگ (هرکدام دارای block.json و render.php)
 │   ├── news-ticker/                # surmag/news-ticker
 │   ├── featured-bento/             # surmag/featured-bento
 │   ├── magazine-feed/              # surmag/magazine-feed
@@ -67,6 +67,7 @@ surmag/
 │   ├── contact-form/               # surmag/contact-form
 │   ├── newsletter-box/             # surmag/newsletter-box
 │   ├── single-meta/                # surmag/single-meta
+│   ├── post-source/                # surmag/post-source (نمایش عنوان و لینک منبع در انتهای نوشته)
 │   ├── nav-menu/                   # surmag/nav-menu (اتصال به فهرست‌های کلاسیک وردپرس در نمایش -> فهرست‌ها)
 │   └── related-posts/              # surmag/related-posts
 │

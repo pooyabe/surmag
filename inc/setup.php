@@ -82,6 +82,10 @@ function surmag_register_post_meta() {
 			'type'    => 'string',
 			'default' => '',
 		),
+		'_surmag_source_url'   => array(
+			'type'    => 'string',
+			'default' => '',
+		),
 		'_surmag_featured'     => array(
 			'type'    => 'boolean',
 			'default' => false,
@@ -99,7 +103,9 @@ function surmag_register_post_meta() {
 				'show_in_rest'      => true,
 				'sanitize_callback' => 'boolean' === $config['type']
 					? 'rest_sanitize_boolean'
-					: ( 'integer' === $config['type'] ? 'absint' : 'sanitize_text_field' ),
+					: ( '_surmag_source_url' === $key
+						? 'esc_url_raw'
+						: ( 'integer' === $config['type'] ? 'absint' : 'sanitize_text_field' ) ),
 				'auth_callback'     => function () {
 					return current_user_can( 'edit_posts' );
 				},
@@ -180,6 +186,7 @@ function surmag_render_editorial_metabox( $post ) {
 	$difficulty   = get_post_meta( $post->ID, '_surmag_difficulty', true );
 	$tools        = get_post_meta( $post->ID, '_surmag_tools', true );
 	$source       = get_post_meta( $post->ID, '_surmag_source', true );
+	$source_url   = get_post_meta( $post->ID, '_surmag_source_url', true );
 	$featured     = (bool) get_post_meta( $post->ID, '_surmag_featured', true );
 	?>
 	<p>
@@ -207,8 +214,12 @@ function surmag_render_editorial_metabox( $post ) {
 		<input type="text" id="surmag_tools" name="surmag_tools" class="widefat" value="<?php echo esc_attr( $tools ); ?>" placeholder="مثال: QGIS، Civil 3D، GNSS RTK" />
 	</p>
 	<p>
-		<label for="surmag_source"><strong>منبع / رویداد (برای اخبار):</strong></label>
+		<label for="surmag_source"><strong>عنوان منبع خبر یا نوشته:</strong></label>
 		<input type="text" id="surmag_source" name="surmag_source" class="widefat" value="<?php echo esc_attr( $source ); ?>" placeholder="مثال: سازمان نقشه‌برداری کشور" />
+	</p>
+	<p>
+		<label for="surmag_source_url"><strong>لینک منبع (اختیاری):</strong></label>
+		<input type="url" id="surmag_source_url" name="surmag_source_url" class="widefat" dir="ltr" value="<?php echo esc_attr( $source_url ); ?>" placeholder="https://example.com/article" />
 	</p>
 	<?php
 }
@@ -242,6 +253,9 @@ function surmag_save_editorial_metabox( $post_id ) {
 		$value = isset( $_POST[ $input_name ] ) ? sanitize_text_field( wp_unslash( $_POST[ $input_name ] ) ) : '';
 		update_post_meta( $post_id, $meta_key, $value );
 	}
+
+	$source_url = isset( $_POST['surmag_source_url'] ) ? esc_url_raw( wp_unslash( $_POST['surmag_source_url'] ) ) : '';
+	update_post_meta( $post_id, '_surmag_source_url', $source_url );
 
 	$featured = ! empty( $_POST['surmag_featured'] );
 	update_post_meta( $post_id, '_surmag_featured', $featured );
