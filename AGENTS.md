@@ -1,56 +1,85 @@
-# AGENTS.md — SurMag (سورمگ) WordPress Block Theme
+# AGENTS.md — راهنمای جامع توسعه و معماری پوسته وردپرسی سورمگ (SurMag)
 
-این سند مرجع فنی و معماری پروژه **پوسته وردپرسی سورمگ (`surmag`)** است و برای توسعه، نگهداری و افزودن قابلیت‌های آینده توسط توسعه‌دهندگان و ایجنت‌های هوش مصنوعی تهیه شده است.
-
----
-
-## ۱. معرفی و هدف پروژه
-
-**سورمگ (SurMag)** یک پوسته تمام‌ویرایش (Full Site Editing / Block Theme) برای وردپرس ۶.۴+ است که بر پایه هویت بصری و دارایی‌های وب‌سایت تخصصی نقشه‌برداری و علوم مکانی (ژئوماتیک) طراحی شده است.
-
-- **دامنه کاربرد:** مجله خبری، آموزشی و معرفی تخصصی مهندسی نقشه‌برداری (ژئودزی، هیدروگرافی، فتوگرامتری، سنجش از دور، GIS و سازمان نقشه‌برداری کشور).
-- **چیدمان اصلی:** فوکوس بالا روی مطالب منتشرشده، نوار سرخط خبرها، ویترین سردبیری بنتو (Bento) و جریان دوستونه مطالب + سایدبار چسبنده با الهام از ساختار مجلات فناوری (مانند `zoomit.ir`).
-- **زبان و تایپوگرافی:** تماماً راست‌به‌چپ (`RTL`) با فونت محلی `Vazir` (`400`, `500`, `700`, `800`) بدون وابستگی به CDN خارجی.
-- **قابلیت ویرایش کامل:** تمامی بخش‌های صفحه اصلی، هدر، فوتر مجله‌ای ۴ ستونه، برگه‌ها (سازمان، گرایش‌ها، درباره ما، تماس با ما) و سایدبار از طریق **ویرایشگر سایت (Site Editor)** و **بلوک‌های گوتنبرگ** قابل ویرایش و جابه‌جایی دستی هستند.
+این سند مرجع کامل فنی، معماری و دستورالعمل‌های اجرایی برای **پوسته وردپرسی سورمگ (`surmag`)** است. هدف این فایل آن است که توسعه‌دهندگان و ایجنت‌های هوش مصنوعی در جلسات و چت‌های آینده بدون نیاز به توضیح مجدد پیش‌زمینه، بلافاصله پس از دریافت هر تسک بتوانند با شناخت کامل ساختار، تصمیم‌های طراحی، محدودیت‌ها و قوانین پروژه کار را دقیق و بدون خطا انجام دهند.
 
 ---
 
-## ۲. ساختار پوشه‌ها و فایل‌های پروژه
+## ۱. معرفی، تاریخچه و هدف پروژه
+
+**سورمگ (`SurMag`)** یک پوسته تمام‌ویرایش (**Full Site Editing / Block Theme**) برای وردپرس ۶.۴+ است که بر پایه نسخه استاتیک اولیه (HTML/CSS/JS) طراحی و به یک پوسته مجله‌ای پیشرفته، عملیاتی و آماده میزبانی روی هاست اشتراکی **cPanel** تبدیل شده است.
+
+- **هویت و دامنه موضوعی:** مجله تخصصی خبری، آموزشی و معرفی مهندسی نقشه‌برداری و علوم مکانی (ژئودزی، هیدروگرافی، فتوگرامتری، سنجش از دور، GIS و سازمان نقشه‌برداری کشور).
+- **دامنه تولید:** `surmag.ir` — مستقر روی هاست cPanel با استقرار خودکار از شاخه `master` از طریق GitHub Actions ([deploy-theme.yml](.github/workflows/deploy-theme.yml)).
+- **جهت و زبان:** تماماً راست‌به‌چپ (`RTL`)، فارسی‌سازی‌شده با مبدل داخلی تاریخ شمسی، ارقام فارسی و فونت محلی `Vazir` (`400`, `500`, `700`, `800`) بدون هیچ‌گونه وابستگی به CDN خارجی.
+- **طراحی و چیدمان کلیدی:**
+  - تمرکز صفحه اصلی روی مطالب منتشرشده (الهام‌گرفته از `zoomit.ir`): نوار سرخط خبرها + ویترین سردبیری بنتو (۱ مطلب شاخص + ۳ مطلب کناری) + جریان مطالب مجله با فیلتر AJAX دسته‌بندی + ستون کناری چسبنده (Sticky Sidebar).
+  - نسبت ستون‌ها در تمام صفحات دوستونه **۷۰٪ محتوای اصلی به ۳۰٪ سایدبار** است.
+  - پاورقی مجله‌ای ۴ ستونه شامل خبرنامه، معرفی و شبکه‌های اجتماعی، ۳ منوی مجله، کپی‌رایت پویا و لینک طراح (`طراحی و توسعه : پویا بهروش` با لینک به `https://github.com/pooyabe`).
+
+---
+
+## ۲. خلاصه کارهای انجام‌شده و تصمیم‌های معماری
+
+موارد زیر تا این لحظه طراحی و پیاده‌سازی شده‌اند و باید در تمام تغییرات آینده حفظ شوند:
+
+1. **تبدیل کامل به Block Theme (FSE) بدون نیاز به Build Step:**
+   - تمام ۱۹ بلوک اختصاصی (`blocks/*/`) با جاوااسکریپت استاندارد وردپرس بدون Webpack/Vite (`assets/js/blocks-editor.js` به سبک ES5 + `wp.serverSideRender`) پیاده‌سازی شده‌اند تا روی cPanel بدون نیاز به بیلد Node اجرا شوند.
+2. **اتصال هم‌زمان به گوتنبرگ و «نمایش ← فهرست‌ها» (Classic Menus):**
+   - به دلیل اینکه بلوک هسته `core/navigation` از جایگاه‌های کلاسیک `register_nav_menus` پشتیبانی مستقیم نمی‌کند، بلوک `surmag/nav-menu` ساخته شده است تا ۴ جایگاه `primary`، `footer-sections`، `footer-fields` و `footer-editorial` از پیشخوان وردپرس («نمایش ← فهرست‌ها») کاملاً قابل تغییر و جایگزینی باشند و هم‌زمان در Site Editor قابل جابه‌جایی بمانند.
+3. **ایجاد خودکار برگه‌های واقعی وردپرس (`post_type = page`):**
+   - برگه‌های `organization`، `fields` (همراه با ۵ زیربرگه تخصصی گرایش‌ها)، `about`، `submit-article`، `contact` و `magazine` به‌صورت واقعی با محتوای بلوکی گوتنبرگ در دیتابیس ساخته می‌شوند تا کاربر بتواند از پیشخوان وردپرس متن و تصاویر آن‌ها را مستقیم ویرایش کند.
+4. **مدیریت رسانه، لوگو و برندینگ:**
+   - نام سایت با `core/site-title` و لوگو با `core/site-logo` مدیریت می‌شود (با فال‌بک خودکار به `assets/images/logo/logo.svg` در صورت نبود لوگوی آپلودشده). تصاویر پیش‌فرض در `assets/images/` هنگام فعال‌سازی وارد Media Library می‌شوند.
+5. **نسبت ستون‌های دوستونه ۷۰/۳۰:**
+   - برای جلوگیری از ۵۰/۵۰ شدن ستون‌ها توسط استایل هسته وردپرس (`.wp-block-columns.is-layout-flex`)، در `assets/css/main.css` از سلکتور با اولویت بالا (`.wp-block-columns.surmag-magazine-columns`) با `grid-template-columns: minmax(0, 7fr) minmax(0, 3fr)` و در قالب‌های `templates/*.html` از `width: "70%"` / `"30%"` استفاده شده است.
+6. **زمان مطالعه و آمار بازدید واقعی با `WP Statistics`:**
+   - تابع `surmag_get_reading_time()` ارقام فارسی/عربی را پیش از `is_numeric()` به لاتین نرمال‌سازی کرده و همیشه خروجی `زمان مطالعه: n دقیقه` تولید می‌کند (در `tutorial-meta` پیشوند تکراری حذف می‌شود).
+   - شمارنده‌های مصنوعی حذف شده‌اند؛ `surmag_get_post_views()` فقط در صورت فعال بودن افزونه **WP Statistics** (`function_exists( 'wp_statistics_pages' )`) تعداد بازدید واقعی را برمی‌گرداند و در غیر این صورت `null` داده و بخش بازدید نمایش داده نمی‌شود.
+7. **قالب خبر و منبع نوشته بهینه برای سئو:**
+   - خلاصه (`post-excerpt`) از زیر عنوان قالب `single-news.html` حذف شده است.
+   - باکس تحریریه علاوه بر عنوان منبع (`_surmag_source`) دارای لینک منبع اختیاری (`_surmag_source_url`) است و بلوک `surmag/post-source` آن را به شکل `منبع نوشته : ...` (با `rel="nofollow noopener noreferrer"` در صورت داشتن لینک معتبر) در **انتهای نوشته** نمایش می‌دهد تا لینک خروجی بالای صفحه باعث کاهش زمان ماندگاری کاربر نشود.
+
+---
+
+## ۳. ساختار کامل پوشه‌ها و فایل‌ها
 
 ```text
 surmag/
-├── style.css                       # هدر رسمی پوسته وردپرس (Theme Name: SurMag (سورمگ), Text Domain: surmag)
-├── rtl.css                         # اصلاحات تکمیلی RTL برای بلوک‌های هسته وردپرس
-├── theme.json                      # تنظیمات طراحی FSE: پالت رنگ، فونت محلی وزیر، سایزها،Template Parts و Custom Templates
-├── functions.php                   # نقطه‌ورود PHP؛ بارگذاری ماژول‌های پوشه inc/ و تعریف ثابت‌های SURMAG_VERSION/DIR/URI
-├── index.php                       # فال‌بک حداقلی وردپرس (رندر اصلی از طریق templates/*.html)
-├── screenshot.png                  # تصویر پیش‌نمایش پوسته در پیشخوان وردپرس (1200x900)
-├── AGENTS.md                       # مستندات معماری و راهنمای توسعه آینده (این فایل)
-├── README.md                       # راهنمای نصب روی cPanel و معرفی امکانات پوسته
+├── .github/workflows/
+│   └── deploy-theme.yml            # استقرار خودکار شاخه master روی هاست cPanel با FTPS (حذف .git, dist, AGENTS.md, README.md)
+├── .gitignore                      # نادیده‌گرفتن dist/, *.zip, .DS_Store
+├── style.css                       # هدر رسمی پوسته (Theme Name: SurMag (سورمگ), Text Domain: surmag)
+├── rtl.css                         # اصلاحات RTL برای بلوک‌های هسته وردپرس
+├── theme.json                      # تنظیمات FSE: پالت رنگ، فونت محلی وزیر، سایزها، Template Parts و Custom Templates
+├── functions.php                   # نقطه‌ورود PHP؛ تعریف SURMAG_VERSION/DIR/URI و بارگذاری inc/*.php
+├── index.php                       # فال‌بک حداقلی وردپرس
+├── screenshot.png                  # تصویر پیش‌نمایش پوسته در پیشخوان (1200x900)
+├── AGENTS.md                       # سند راهنمای پروژه و ایجنت‌ها (این فایل)
+├── README.md                       # راهنمای نصب و استفاده روی cPanel
 │
 ├── assets/
-│   ├── fonts/                      # فایل‌های محلی فونت وزیر (Vazir.ttf, Vazir-Medium.ttf, Vazir-Bold.ttf)
-│   ├── icons/                      # آیکون‌های SVG اختصاصی گرایش‌ها و ارتباطات
-│   ├── images/                     # تصاویر پیش‌فرض پوسته (logo/, hero/, fields/, articles/, organization/, general/)
+│   ├── fonts/                      # Vazir.ttf, Vazir-Medium.ttf, Vazir-Bold.ttf
+│   ├── icons/                      # آیکون‌های SVG اختصاصی (geodesy, hydrography, photogrammetry, remote-sensing, gis, organization, clock, email, phone, location)
+│   ├── images/                     # تصاویر پیش‌فرض (logo/, hero/, fields/, articles/, organization/, general/)
 │   ├── css/
-│   │   ├── fonts.css               # تعریف @font-face برای فونت وزیر
-│   │   ├── main.css                # سیستم طراحی کامل مجله، چیدمان دوستونه، کارت‌ها، فرم‌ها، فوتر و ریسپانسیو
-│   │   └── editor.css              # همسان‌سازی ظاهر ویرایشگر گوتنبرگ و Site Editor با فرانت‌اند
+│   │   ├── fonts.css               # تعریف @font-face محلی وزیر
+│   │   ├── main.css                # سیستم طراحی کامل فرانت‌اند (متغیرها، بنتو، ۷۰/۳۰، سایدبار، کارت‌ها، فرم‌ها، فوتر، ریسپانسیو)
+│   │   └── editor.css              # استایل‌های محیط ویرایشگر گوتنبرگ و Site Editor
 │   └── js/
-│       ├── main.js                 # اسکریپت فرانت‌اند: انیمیشن اسکرول، فیلتر AJAX دسته‌بندی، فرم تماس، خبرنامه، اسکرول بالا
-│       └── blocks-editor.js        # ثبت و کنترل‌های ادیتور برای ۱۹ بلوک اختصاصی گوتنبرگ (Zero-Build ES5)
+│       ├── main.js                 # انیمیشن اسکرول، فیلتر AJAX تب دسته‌بندی‌ها، فرم تماس و خبرنامه AJAX، منوی موبایل، اسکرول بالا
+│       └── blocks-editor.js        # ثبت ادیتور و InspectorControls برای تمام ۱۹ بلوک اختصاصی (Zero-Build ES5)
 │
 ├── inc/
-│   ├── helpers.php                 # تبدیل ارقام فارسی، مبدل تاریخ شمسی، زمان مطالعه، اتصال به WP Statistics، و Breadcrumbs
-│   ├── setup.php                   # ثبت قابلیت‌های پوسته، فهرست‌ها، متای نوشته‌ها (REST)، متاباکس تحریریه و فال‌بک SVG برای core/site-logo
-│   ├── enqueue.php                 # بارگذاری CSS/JS در فرانت‌اند و ادیتور و تزریق آبجکت surmagData برای AJAX
-│   ├── blocks.php                  # ثبت دسته‌بندی بلوک «بلوک‌های مجله سورمگ»، اسکریپت ادیتور و اسکن خودکار blocks/*/block.json
-│   ├── patterns.php                # ثبت دسته‌بندی الگوهای آماده (surmag-magazine, surmag-pages, surmag-articles)
-│   ├── forms-handler.php           # CPTهای خصوصی (surmag_message, surmag_subscriber) و هندلرهای AJAX تماس، خبرنامه و فیلتر مطالب
-│   ├── setup-content.php           # ایمپورتر Idempotent در فعال‌سازی پوسته: رسانه پیش‌فرض، نام سایت، دسته‌ها، نوشته‌های نمونه، برگه‌های وردپرس و منو
-│   └── admin-page.php              # صفحه «مجله سورمگ» در پیشخوان برای مدیریت تنظیمات، بازیابی برگه‌های پیش‌فرض و مشاهده پیام‌ها/خبرنامه
+│   ├── helpers.php                 # surmag_fa_digits, surmag_en_digits, مبدل تاریخ شمسی، surmag_get_reading_time, اتصال WP Statistics، فال‌بک تصویر و Breadcrumbs
+│   ├── setup.php                   # پشتیبانی‌های پوسته، ثبت ۴ جایگاه منو، متای REST نوشته‌ها، متاباکس تحریریه، فال‌بک SVG لوگو
+│   ├── enqueue.php                 # بارگذاری CSS/JS فرانت‌اند/ادیتور و تزریق surmagData (ajaxUrl, nonce, homeUrl)
+│   ├── blocks.php                  # ثبت دسته «بلوک‌های مجله سورمگ»، اسکریپت blocks-editor و اسکن خودکار blocks/*/block.json
+│   ├── patterns.php                # ثبت دسته‌بندی الگوها (surmag-magazine, surmag-pages, surmag-articles)
+│   ├── forms-handler.php           # CPTهای خصوصی surmag_message و surmag_subscriber + هندلرهای AJAX تماس، خبرنامه و فیلتر مطالب
+│   ├── setup-content.php           # ایمپورتر غیرمخرب نام سایت، رسانه، دسته‌ها، ۸ پست نمونه، برگه‌های وردپرس، منوهای کلاسیک و FSE
+│   └── admin-page.php              # صفحه پیشخوان «مجله سورمگ»: تنظیمات، لینک سریع، آمار، بازیابی موارد پیش‌فرض، پیام‌ها و خبرنامه
 │
-├── blocks/                         # ۱۹ بلوک اختصاصی گوتنبرگ (هرکدام دارای block.json و render.php)
+├── blocks/                         # ۱۹ بلوک اختصاصی گوتنبرگ (block.json + render.php)
 │   ├── news-ticker/                # surmag/news-ticker
 │   ├── featured-bento/             # surmag/featured-bento
 │   ├── magazine-feed/              # surmag/magazine-feed
@@ -67,33 +96,33 @@ surmag/
 │   ├── contact-form/               # surmag/contact-form
 │   ├── newsletter-box/             # surmag/newsletter-box
 │   ├── single-meta/                # surmag/single-meta
-│   ├── post-source/                # surmag/post-source (نمایش عنوان و لینک منبع در انتهای نوشته)
-│   ├── nav-menu/                   # surmag/nav-menu (اتصال به فهرست‌های کلاسیک وردپرس در نمایش -> فهرست‌ها)
+│   ├── post-source/                # surmag/post-source
+│   ├── nav-menu/                   # surmag/nav-menu
 │   └── related-posts/              # surmag/related-posts
 │
-├── templates/                      # قالب‌های FSE وردپرس (HTML خالص بلوکی - بدون PHP)
-│   ├── front-page.html             # صفحه اصلی مجله (تیکر + بنتو + جریان دوستونه + آموزش‌ها + گرایش‌ها + بنر سازمان)
-│   ├── home.html                   # صفحه آرشیو وبلاگ / همه مطالب
+├── templates/                      # ۱۵ قالب FSE وردپرس (HTML خالص بلوکی — مطلقاً بدون PHP)
+│   ├── front-page.html             # صفحه اصلی مجله (تیکر + بنتو + جریان ۷۰/۳۰ + آموزش‌ها + گرایش‌ها + بنر سازمان)
+│   ├── home.html                   # آرشیو وبلاگ / صفحه نوشته‌ها
 │   ├── index.html                  # فال‌بک عمومی
-│   ├── single.html                 # مقاله استاندارد
-│   ├── single-tutorial.html        # آموزش و راهنمای فنی
-│   ├── single-news.html            # خبر و گزارش خبری
+│   ├── single.html                 # مقاله استاندارد (۷۰/۳۰ + منبع + نویسنده + مرتبط + دیدگاه)
+│   ├── single-tutorial.html        # آموزش و راهنمای فنی (۷۰/۳۰ + هدر تیره + منبع + مرتبط + دیدگاه)
+│   ├── single-news.html            # خبر و گزارش خبری (بدون خلاصه زیر تیتر + تیکر + ۷۰/۳۰ + منبع + مرتبط + دیدگاه)
 │   ├── single-editorial-longform.html # پرونده ویژه و مقاله تحلیلی تمام‌ستون
-│   ├── archive.html                # آرشیو عمومی
-│   ├── category.html               # آرشیو دسته‌بندی با هدر اختصاصی
-│   ├── author.html                 # صفحه پروفایل نویسنده
-│   ├── search.html                 # صفحه نتایج جستجو
+│   ├── archive.html                # آرشیو عمومی (۷۰/۳۰)
+│   ├── category.html               # آرشیو دسته‌بندی (۷۰/۳۰)
+│   ├── author.html                 # پروفایل نویسنده (۷۰/۳۰)
+│   ├── search.html                 # نتایج جستجو (۷۰/۳۰)
 │   ├── page.html                   # برگه استاندارد
-│   ├── page-full-hero.html         # برگه تمام‌عرض با هدر ویژه (پیش‌فرض برگه‌های سازمان، گرایش‌ها، درباره ما، تماس)
-│   ├── page-sidebar.html           # برگه دوستونه با سایدبار مجله
+│   ├── page-full-hero.html         # برگه تمام‌عرض ویژه برگه‌های سازمان، گرایش‌ها، درباره ما و تماس
+│   ├── page-sidebar.html           # برگه دوستونه (۷۰/۳۰) با سایدبار مجله
 │   └── 404.html                    # صفحه ۴۰۴ اختصاصی («مختصات خارج از شبکه»)
 │
-├── parts/                          # بخش‌های قابل استفاده مجدد FSE
+├── parts/                          # بخش‌های قابل استفاده مجدد FSE (HTML خالص بلوکی)
 │   ├── header.html                 # ارجاع به الگوی surmag/header-magazine
 │   ├── footer.html                 # ارجاع به الگوی surmag/footer-magazine
 │   └── sidebar.html                # ستون کناری مجله (جستجو، پربازدیدها، فهرست گرایش‌ها، خبرنامه)
 │
-└── patterns/                       # الگوهای PHP گوتنبرگ (دارای دسترسی به توابع PHP وردپرس در زمان درج/رندر)
+└── patterns/                       # ۶ الگوی PHP گوتنبرگ
     ├── header-magazine.php
     ├── footer-magazine.php
     ├── home-fields-section.php
@@ -104,9 +133,8 @@ surmag/
 
 ---
 
-## ۳. سیستم طراحی و متغیرهای `theme.json`
+## ۴. سیستم طراحی (`theme.json` و `assets/css/main.css`)
 
-### پالت رنگ (`theme.json` و `assets/css/main.css`)
 | Slug در `theme.json` | متغیر CSS | مقدار Hex | کاربرد |
 | :--- | :--- | :--- | :--- |
 | `primary` | `--color-primary` | `#172c35` | رنگ برند، هدر برگه‌ها، فوتر و دکمه‌های اصلی |
@@ -114,7 +142,7 @@ surmag/
 | `primary-dark` | `--color-primary-dark` | `#102129` | نوار تیکر خبر، نوار خبرنامه فوتر |
 | `accent` | `--color-accent` | `#c5a46d` | طلایی برند، خطوط تأکید، بج‌ها |
 | `accent-light` | `--color-accent-light` | `#dfc79e` | متن‌های برجسته روی پس‌زمینه تیره |
-| `accent-dark` | `--color-accent-dark` | `#9c7842` | برچسب دسته‌بندی روی کارت‌های روشن |
+| `accent-dark` | `--color-accent-dark` | `#9c7842` | برچسب دسته‌بندی و لینک‌های روی پس‌زمینه روشن |
 | `background` | `--color-background` | `#f3f0e9` | پس‌زمینه اصلی صفحات |
 | `surface` | `--color-surface` | `#ffffff` | کارت مقالات، فرم‌ها، باکس‌های سایدبار |
 | `surface-alt` | `--color-surface-alt` | `#eae7df` | باکس نکته، برچسب‌ها، خطوط جداکننده ظریف |
@@ -122,83 +150,71 @@ surmag/
 | `muted` | `--color-text-light` | `#66716e` | متادیتا، خلاصه‌ها، تاریخ |
 | `border` | `--color-border` | `#dedbd2` | حاشیه کارت‌ها و ورودی‌ها |
 
-### تایپوگرافی و اندازه عرض
-- خانواده فونت پیش‌فرض: `Vazir` (`assets/fonts/Vazir*.ttf`)، ثبت‌شده هم در `theme.json` و هم در `assets/css/fonts.css`.
-- `contentSize`: `840px`
-- `wideSize`: `1260px`
+- عرض محتوا: `contentSize: 840px`، عرض عریض (`wideSize` / `.container`): `1260px`.
+- فونت: `Vazir` ثبت‌شده هم در `theme.json` و هم در `assets/css/fonts.css`.
 
 ---
 
-## ۴. معماری بلوک‌های اختصاصی گوتنبرگ
+## ۵. راهنمای توسعه آینده برای ایجنت‌ها و توسعه‌دهندگان
 
-تمامی بلوک‌های اختصاصی با پیشوند `surmag/` در پوشه `blocks/<name>/` قرار دارند و **بدون نیاز به ابزارهای بیلد (Node/Webpack)** کار می‌کنند:
+### الف) افزودن بلوک اختصاصی جدید (`surmag/<slug>`)
+1. پوشه `blocks/<slug>/` بسازید و دو فایل ایجاد کنید:
+   - `block.json` با `"apiVersion": 3`، `"name": "surmag/<slug>"`، `"category": "surmag"`، `"editorScript": "surmag-blocks-editor"` و `"render": "file:./render.php"`.
+   - `render.php` با استفاده از `get_block_wrapper_attributes()` و ایمن‌سازی کامل خروجی (`esc_html`, `esc_url`, `esc_attr`). اگر بلوک در لوپ نوشته یا قالب `single` استفاده می‌شود، `"usesContext": [ "postId", "postType" ]` را در `block.json` اضافه کنید.
+2. ثبت ادیتور را در انتهای `assets/js/blocks-editor.js` (با `ssrEdit(...)` یا کنترل‌های `InspectorControls`) اضافه کنید. **هیچ ابزار بیلدی اضافه نکنید**؛ کد JS باید ES5 سازگار با مرورگر و globals وردپرس (`window.wp`) باشد.
+3. در `inc/blocks.php` نیازی به تغییر نیست چون تمام `blocks/*/block.json` خودکار اسکن می‌شوند.
 
-1. **ثبت در PHP (`inc/blocks.php`):** هر پوشه داخل `blocks/*` که `block.json` داشته باشد به‌طور خودکار با `register_block_type()` ثبت می‌شود.
-2. **رندر سمت سرور (`render.php`):** تمامی بلوک‌های پویا (به جز `surmag/callout-box` که از `InnerBlocks` استفاده می‌کند) خروجی HTML خود را از طریق `render.php` تولید می‌کنند و از `get_block_wrapper_attributes()` پشتیبانی می‌کنند.
-3. **رابط کاربری ادیتور (`assets/js/blocks-editor.js`):**
-   - از `wp.serverSideRender` برای نمایش زنده دقیق ظاهر فرانت‌اند درون ویرایشگر گوتنبرگ استفاده می‌کند.
-   - کنترل‌های `InspectorControls` برای ویرایش متون، انتخاب دسته‌بندی، تعداد ستون‌ها، ترتیب نمایش، تکرارگرها (Repeater) و انتخاب تصویر از کتابخانه رسانه (`MediaUpload`) تعبیه شده است.
+### ب) تغییر قالب‌ها (`templates/*.html`) یا الگوها (`patterns/*.php`)
+- **قانون اکید:** در `templates/*.html` و `parts/*.html` **مطلقاً کد PHP ننویسید**. اگر بخشی به لینک پویا یا توابع PHP نیاز دارد، آن را در یک بلوک پویا یا یک الگوی PHP در `patterns/*.php` قرار دهید و با `<!-- wp:pattern {"slug":"surmag/..."} /-->` فراخوانی کنید.
+- **برچسب‌های بلوک متوازن:** در `templates/*.html` هر بلوک غیرخودبسته باید تگ باز و بسته متناظر و دقیق داشته باشد.
+- **حفظ نسبت ۷۰/۳۰ در قالب‌های دوستونه:** هر قالب دوستونه جدید باید از `<!-- wp:columns {"className":"surmag-magazine-columns"} -->` به همراه ستون‌های `"width":"70%"` (`.surmag-main-column`) و `"width":"30%"` (`.surmag-sidebar-column`) استفاده کند.
 
-### نکته مهم برای توسعه بلوک جدید:
-برای افزودن یک بلوک جدید:
-1. پوشه `blocks/my-block/` بسازید و `block.json` (`apiVersion: 3`, `"category": "surmag"`, `"editorScript": "surmag-blocks-editor"`, `"render": "file:./render.php"`) و `render.php` را اضافه کنید.
-2. بلوک را در `assets/js/blocks-editor.js` با `registerBlockType('surmag/my-block', ...)` ثبت کنید.
-3. استایل‌های اختصاصی را در `assets/css/main.css` اضافه کنید.
+### پ) افزودن متادیتای جدید به نوشته‌ها
+1. متا را در `surmag_register_post_meta()` داخل `inc/setup.php` ثبت کنید (با `show_in_rest => true` و `sanitize_callback` مناسب).
+2. فیلد متاباکس آن را در `surmag_render_editorial_metabox()` و ذخیره‌سازی‌اش را در `surmag_save_editorial_metabox()` در `inc/setup.php` اضافه کنید.
 
----
+### ت) افزودن محتوای پیش‌فرض جدید برای سایت‌های از پیش فعال‌شده
+- سایت تولیدی از طریق GitHub Actions آپدیت می‌شود و ممکن است `after_switch_theme` دوباره اجرا نشود.
+- اگر برگه، منو یا تنظیم اولیه‌ای اضافه می‌کنید که باید روی سایت‌های فعلی هم ایجاد شود، در `inc/setup-content.php` یک بررسی یک‌بارمصرف با `get_option( 'surmag_<feature>_v1' )` روی هوک `init` اضافه کنید (مشابه `surmag_maybe_seed_classic_menus()`). **هرگز** داده‌های ویرایش‌شده کاربر را بازنویسی نکنید.
 
-## ۵. مدیریت هویت برند، لوگو و تصاویر پیش‌فرض
-
-- **نام و شعار سایت:** قالب در هدر (`patterns/header-magazine.php`) و فوتر (`patterns/footer-magazine.php`) از بلوک‌های هسته `wp:site-title` و `wp:site-tagline` استفاده می‌کند. هنگام فعال‌سازی پوسته (`inc/setup-content.php`) اگر نام سایت خالی یا پیش‌فرض (`My Blog`, `WordPress`, `نقشه‌نگار`) باشد به «سورمگ» تغییر می‌یابد، اما پس از آن از طریق Site Editor یا `تنظیمات -> عمومی` کاملاً قابل تغییر است.
-- **لوگو:** از بلوک `core/site-logo` استفاده می‌شود. فیلتر `surmag_fallback_site_logo` در `inc/setup.php` تضمین می‌کند که در صورت حذف یا نداشتن لوگوی آپلودشده، لوگوی برداری پیش‌فرض (`assets/images/logo/logo.svg`) نمایش داده شود. همچنین هنگام فعال‌سازی، `logo.png` در کتابخانه رسانه ایمپورت و روی `custom_logo` ست می‌شود تا در ویرایشگر مستقیماً قابل جایگزینی باشد.
-- **تصاویر پیش‌فرض:** تابع `surmag_import_starter_media()` تمام تصاویر موجود در `assets/images/` را به‌صورت یک‌بارمصرف (Idempotent) وارد Media Library می‌کند. همچنین تابع `surmag_get_post_image_url()` برای نوشته‌های بدون تصویر شاخص، بر اساس دسته‌بندی نوشته تصویر متناسب پیش‌فرض برمی‌گرداند.
-
----
-
-## ۶. برگه‌های وردپرس، قالب‌ها و راه‌اندازی خودکار
-
-هنگام فعال‌سازی پوسته (`after_switch_theme`) یا کلیک روی دکمه بازیابی در صفحه **پیشخوان -> مجله سورمگ (`inc/admin-page.php`)**، تابع `surmag_run_starter_setup()` موارد زیر را به‌صورت غیرمخرب (بدون بازنویسی موارد موجود) ایجاد می‌کند:
-
-- **دسته‌بندی‌ها:** `news`, `tutorials`, `geodesy`, `hydrography`, `photogrammetry`, `remote-sensing`, `gis`, `special-report`
-- **نوشته‌های نمونه:** ۸ نوشته تخصصی شامل خبر، آموزش فنی و گزارش تحلیلی با متادیتای کامل (`_surmag_featured`, `_surmag_reading_time`, `_surmag_difficulty`, `_surmag_tools`) و آمار بازدید متصل به افزونه `WP Statistics` (`wp_statistics_pages`)
-- **برگه‌های واقعی وردپرس (`post_type = page`):**
-  - `organization` (معرفی سازمان نقشه‌برداری)
-  - `fields` (صفحه جامع گرایش‌ها + جدول مقایسه) و ۵ زیربرگه فرزند: `hydrography`, `geodesy`, `photogrammetry`, `remote-sensing`, `gis`
-  - `about` (درباره سورمگ)
-  - `submit-article` (ارسال مقاله)
-  - `contact` (ارتباط با ما)
-  - `magazine` (آرشیو کامل مطالب مجله)
-- **فهرست‌های ناوبری:** ۴ فهرست کلاسیک وردپرس (`primary`, `footer-sections`, `footer-fields`, `footer-editorial`) قابل ویرایش از «نمایش ← فهرست‌ها» و رندرشده از طریق بلوک `surmag/nav-menu`.
-
-### قانون حیاتی قالب‌های FSE (`templates/*.html` و `parts/*.html`)
-در فایل‌های `.html` داخل `templates/` و `parts/` **هرگز کد PHP قرار ندهید**. هر بخش نیازمند منطق PHP یا لینک پویا باید در یک بلوک داینامیک (`blocks/*/render.php`) یا یک الگوی PHP (`patterns/*.php`) پیاده‌سازی و سپس با `<!-- wp:pattern {"slug":"..."} /-->` یا بلوک مربوطه در قالب فراخوانی شود.
+### ث) نکات فنی حساس و تله‌های شناخته‌شده در این کدبیس
+1. **`get_permalink( 0 )`:** وقتی در وردپرس `show_on_front === 'posts'` باشد، `get_option('page_for_posts')` برابر `0` است و `get_permalink( 0 )` لینک اولین نوشته حلقه را برمی‌گرداند! همیشه پیش از `get_permalink()` از بزرگ‌تر بودن از صفر و وجود برگه مطمئن شوید (یا از `surmag_get_page_url()` استفاده کنید).
+2. **`is_numeric()` روی اعداد فارسی:** `is_numeric( '۶' )` در PHP مقدار `false` برمی‌گرداند. برای پردازش اعداد ورودی کاربر یا متا حتماً ابتدا با `surmag_en_digits()` به ارقام لاتین تبدیل کنید و برای نمایش با `surmag_fa_digits()` فارسی کنید.
+3. **اولویت CSS بر بلوک‌های هسته وردپرس:** استایل‌های `.is-layout-flex` وردپرس اولویت بالاتری نسبت به یک کلاس تکی دارند. برای غلبه بر آن از ترکیب کلاس هسته + کلاس سفارشی (مثل `.wp-block-columns.surmag-magazine-columns`) استفاده کنید.
+4. **امنیت AJAX و فرم‌ها:** تمام هندلرهای AJAX در `inc/forms-handler.php` باید از `check_ajax_referer( 'surmag_ajax_nonce', 'nonce' )` و توابع `sanitize_*` استفاده کنند.
 
 ---
 
-## ۷. فرم‌ها، AJAX، امنیت و متادیتا
+## ۶. دستورالعمل گیت، تست پیش از کامیت و استقرار (بسیار مهم برای ایجنت‌ها)
 
-- **Nonce امنیتی:** تمام درخواست‌های AJAX (`surmag_submit_contact`, `surmag_subscribe_newsletter`, `surmag_filter_posts`) از `surmagData.nonce` (ایجادشده با `surmag_ajax_nonce`) استفاده و با `check_ajax_referer()` اعتبارسنجی می‌شوند.
-- **ذخیره‌سازی امن روی هاست اشتراکی cPanel:** پیام‌های فرم تماس در CPT غیرعمومی `surmag_message` (به علاوه ارسال ایمیل با `wp_mail()`) و ایمیل‌های خبرنامه در `surmag_subscriber` ذخیره می‌شوند تا حتی در صورت محدودیت سرویس `mail()` هاست، هیچ پیامی از دست نرود.
-- **تاریخ شمسی و ارقام فارسی:** توابع `surmag_gregorian_to_jalali()` و `surmag_format_jalali_date()` در `inc/helpers.php` بدون نیاز به افزونه جانبی تاریخ شمسی تولید می‌کنند.
-
----
-
-## ۸. چک‌لیست تست و استقرار پیش از انتشار
-
-پیش از بسته‌بندی یا ارسال تغییرات روی هاست cPanel:
-1. بررسی خطای نحوی PHP روی تمام فایل‌ها:
+1. **بررسی اجباری پیش از هر کامیت:**
    ```bash
    find . -name "*.php" -print0 | xargs -0 -n1 php -l
+   python3 -c '
+   import glob, json, re
+   for p in ["theme.json"] + sorted(glob.glob("blocks/*/block.json")):
+       json.load(open(p))
+   for p in sorted(glob.glob("templates/*.html") + glob.glob("parts/*.html")):
+       txt = open(p).read()
+       assert "<?php" not in txt
+       assert len(re.findall(r"<!-- wp:([a-z0-9/-]+)(?:\s+\{.*?\})?\s+-->", txt)) == len(re.findall(r"<!-- /wp:([a-z0-9/-]+)\s+-->", txt))
+   '
+   node --check assets/js/main.js && node --check assets/js/blocks-editor.js
    ```
-2. اعتبارسنجی `theme.json` و `blocks/*/block.json` و توازن تگ‌های بلوک در `templates/*.html` و `parts/*.html`.
-3. بررسی اسکریپت‌های JS (`node --check assets/js/main.js assets/js/blocks-editor.js`).
-4. ساخت فایل زیپ آماده نصب برای وردپرس (بدون `.git` و `dist`):
+2. **ساخت بسته‌ی نصبی (در صورت نیاز به تست یا ارائه فایل زیپ):**
    ```bash
-   mkdir -p dist && cd .. && zip -r surmag/dist/surmag.zip surmag -x "surmag/.git/*" "surmag/dist/*" "surmag/*.zip"
+   rm -f dist/surmag.zip && mkdir -p dist && (cd .. && zip -rq surmag/dist/surmag.zip surmag -x "surmag/.git/*" "surmag/.git" "surmag/dist/*" "surmag/dist" "surmag/*.zip")
    ```
+3. **قانون کامیت گیت (`git commit -S`):**
+   - پس از انجام و تست هر بخش یا تغییر، تغییرات را با **امضای GPG** کامیت کنید:
+     ```bash
+     git add -A && git commit -S -m "توضیح کوتاه و دقیق تغییر به انگلیسی یا فارسی"
+     ```
+   - **ممنوعیت مطلق در پیام کامیت:** در متن بعد از `-m` یا بدنه کامیت **به‌هیچ‌وجه** عباراتی مانند `AI generated`، `Generated by ...`، `Co-authored-by` مربوط به هوش مصنوعی یا مشابه آن قرار ندهید؛ پیام کامیت فقط باید شامل عنوان یا توضیح فنی تغییرات انجام‌شده باشد.
+4. **توجه به CI/CD:** پوش کردن روی `master` تغییرات را مستقیماً توسط `.github/workflows/deploy-theme.yml` روی سرور اصلی `surmag.ir` منتشر می‌کند (فایل‌های `AGENTS.md`، `README.md` و `dist/` روی سرور آپلود نمی‌شوند).
 
 ---
 
-## ۹. قوانین اختصاصی پروژه (محل افزودن قوانین توسط مالک پروژه)
+## ۷. قوانین اختصاصی پروژه (محل افزودن قوانین توسط مالک پروژه)
 
 <!-- قوانین و دستورالعمل‌های اختصاصی خود را در این بخش اضافه کنید -->
