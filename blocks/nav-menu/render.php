@@ -102,7 +102,14 @@ if ( 'primary' === $location ) :
 				</ul>
 				<?php
 			}
+
+			$submit_url = function_exists( 'surmag_get_page_url' )
+				? surmag_get_page_url( 'submit-article', home_url( '/submit-article/' ) )
+				: home_url( '/submit-article/' );
 			?>
+			<div class="surmag-drawer-cta">
+				<a class="surmag-drawer-cta-link" href="<?php echo esc_url( $submit_url ); ?>">ارسال مقاله</a>
+			</div>
 		</div>
 	</nav>
 	<?php

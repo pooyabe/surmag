@@ -83,6 +83,7 @@ body {
 	line-height: 1.85;
 	direction: rtl;
 	text-align: right;
+	overflow-x: clip;
 	-webkit-font-smoothing: antialiased;
 }
 
@@ -479,6 +480,10 @@ button {
 }
 
 .surmag-drawer-search {
+	display: none;
+}
+
+.surmag-drawer-cta {
 	display: none;
 }
 
@@ -2052,13 +2057,16 @@ textarea.form-control {
 		padding: 30px;
 	}
 
+	.site-header .wp-block-group.surmag-header-actions,
+	.site-header .wp-block-buttons.surmag-header-cta,
 	.surmag-header-actions,
 	.surmag-header-cta {
-		display: none;
+		display: none !important;
 	}
 
 	.surmag-header-nav {
 		justify-content: flex-end;
+		min-width: 0;
 	}
 
 	.menu-toggle {
@@ -2068,6 +2076,33 @@ textarea.form-control {
 	.surmag-drawer-search {
 		display: block;
 		margin-bottom: 14px;
+	}
+
+	.surmag-drawer-cta {
+		display: block;
+		margin-top: 14px;
+		padding-top: 14px;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.surmag-drawer-cta-link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		padding: 11px 18px;
+		border-radius: var(--radius-full);
+		background: var(--color-primary);
+		color: #ffffff;
+		font-size: var(--font-size-sm);
+		font-weight: 700;
+		text-align: center;
+		transition: background-color var(--transition-fast), color var(--transition-fast);
+	}
+
+	.surmag-drawer-cta-link:hover {
+		background: var(--color-accent);
+		color: var(--color-primary);
 	}
 
 	.surmag-nav-drawer {
@@ -2126,6 +2161,15 @@ textarea.form-control {
 
 	.header-inner {
 		gap: 12px;
+	}
+
+	.surmag-header-brand {
+		flex-shrink: 1;
+		min-width: 0;
+	}
+
+	.surmag-brand-titles {
+		min-width: 0;
 	}
 
 	.surmag-feed-item {
