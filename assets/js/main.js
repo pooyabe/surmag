@@ -164,32 +164,70 @@ document.addEventListener("DOMContentLoaded", () => {
 		});
 	});
 
-	// 6. Classic WordPress Header Menu Mobile Toggle
+	// 6. Classic WordPress Header Menu & Search Mobile Toggles
 	document.querySelectorAll(".surmag-classic-nav").forEach((nav) => {
 		const toggle = nav.querySelector(".menu-toggle");
 		const drawer = nav.querySelector(".surmag-nav-drawer");
-		if (!toggle || !drawer) return;
+		const searchToggle = nav.querySelector(".surmag-mobile-search-toggle");
+		const searchBar = nav.querySelector(".surmag-mobile-search-bar");
+		const searchInput = searchBar ? searchBar.querySelector(".surmag-mobile-search-input") : null;
 
 		function closeDrawer() {
+			if (!toggle || !drawer) return;
 			drawer.classList.remove("is-open");
 			toggle.setAttribute("aria-expanded", "false");
 		}
 
-		toggle.addEventListener("click", () => {
-			const isOpen = toggle.getAttribute("aria-expanded") === "true";
-			toggle.setAttribute("aria-expanded", String(!isOpen));
-			drawer.classList.toggle("is-open", !isOpen);
+		function closeSearchBar() {
+			if (!searchToggle || !searchBar) return;
+			searchBar.classList.remove("is-open");
+			searchToggle.setAttribute("aria-expanded", "false");
+		}
+
+		if (toggle && drawer) {
+			toggle.addEventListener("click", () => {
+				const isOpen = toggle.getAttribute("aria-expanded") === "true";
+				if (!isOpen) {
+					closeSearchBar();
+				}
+				toggle.setAttribute("aria-expanded", String(!isOpen));
+				drawer.classList.toggle("is-open", !isOpen);
+			});
+		}
+
+		if (searchToggle && searchBar) {
+			searchToggle.addEventListener("click", () => {
+				const isOpen = searchToggle.getAttribute("aria-expanded") === "true";
+				if (!isOpen) {
+					closeDrawer();
+				}
+				searchToggle.setAttribute("aria-expanded", String(!isOpen));
+				searchBar.classList.toggle("is-open", !isOpen);
+				if (!isOpen && searchInput) {
+					setTimeout(() => searchInput.focus(), 50);
+				}
+			});
+		}
+
+		document.addEventListener("click", (event) => {
+			if (!nav.contains(event.target)) {
+				closeSearchBar();
+			}
 		});
 
 		document.addEventListener("keydown", (event) => {
 			if (event.key === "Escape") {
 				closeDrawer();
+				closeSearchBar();
 			}
 		});
 
 		window.addEventListener("resize", () => {
 			if (window.innerWidth > 900) {
 				closeDrawer();
+			}
+			if (window.innerWidth > 1080) {
+				closeSearchBar();
 			}
 		});
 	});

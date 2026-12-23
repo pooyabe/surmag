@@ -435,6 +435,90 @@ button {
 	color: var(--color-primary);
 }
 
+.surmag-nav-controls {
+	display: none;
+	align-items: center;
+	gap: 8px;
+}
+
+.surmag-mobile-search-toggle {
+	display: none;
+	width: 42px;
+	height: 42px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	background: var(--color-surface);
+	color: var(--color-primary);
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.surmag-mobile-search-toggle[aria-expanded="true"],
+.surmag-mobile-search-toggle:hover {
+	border-color: var(--color-accent);
+	color: var(--color-accent-dark);
+}
+
+.surmag-mobile-search-bar {
+	display: none;
+	position: absolute;
+	top: 100%;
+	right: 0;
+	left: 0;
+	background: var(--color-background);
+	border-bottom: 1px solid var(--color-border);
+	box-shadow: var(--shadow-md);
+	padding-block: 12px;
+	z-index: 255;
+}
+
+.surmag-mobile-search-bar.is-open {
+	display: block;
+}
+
+.surmag-drawer-search {
+	display: none;
+}
+
+.surmag-mobile-search-inner {
+	display: flex;
+	align-items: center;
+	border: 1px solid var(--color-border);
+	background: var(--color-surface);
+	border-radius: var(--radius-full);
+	padding: 3px 12px 3px 4px;
+	gap: 6px;
+}
+
+.surmag-mobile-search-input {
+	border: 0;
+	background: transparent;
+	font-size: 0.86rem;
+	padding: 6px;
+	width: 100%;
+	min-width: 0;
+	flex: 1 1 auto;
+	color: var(--color-text);
+}
+
+.surmag-mobile-search-input:focus {
+	outline: none;
+}
+
+.surmag-mobile-search-submit {
+	background: var(--color-primary);
+	color: #fff;
+	border: 0;
+	border-radius: var(--radius-full);
+	padding: 7px 14px;
+	font-size: 0.78rem;
+	font-weight: 700;
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
 .menu-toggle {
 	display: none;
 	width: 42px;
@@ -477,12 +561,18 @@ button {
 	flex-shrink: 0;
 }
 
+.surmag-header-search {
+	max-width: 100%;
+}
+
 .surmag-header-search .wp-block-search__inside-wrapper {
+	display: flex;
 	border: 1px solid var(--color-border);
 	background: var(--color-surface);
 	border-radius: var(--radius-full);
 	padding: 2px 12px 2px 4px;
 	align-items: center;
+	max-width: 100%;
 }
 
 .surmag-header-search .wp-block-search__input {
@@ -490,8 +580,14 @@ button {
 	background: transparent;
 	font-size: 0.8rem;
 	padding: 5px 6px;
-	width: 155px;
+	width: 100%;
+	min-width: 0;
+	flex: 1 1 auto;
 	color: var(--color-text);
+}
+
+.surmag-header-actions .surmag-header-search .wp-block-search__input {
+	width: 155px;
 }
 
 .surmag-header-search .wp-block-search__input:focus {
@@ -506,6 +602,17 @@ button {
 	padding: 6px 12px;
 	font-size: 0.75rem;
 	font-weight: 700;
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+.page-hero .surmag-header-search {
+	max-width: 480px;
+	margin-top: 18px;
+}
+
+.surmag-page-container .surmag-header-search {
+	max-width: 520px;
 }
 
 .surmag-header-cta .wp-block-button__link {
@@ -1738,6 +1845,25 @@ textarea.form-control {
 	margin-bottom: 14px;
 }
 
+.surmag-footer-brand .wp-block-site-logo {
+	flex-shrink: 0;
+}
+
+.surmag-footer-brand .wp-block-site-logo a {
+	display: block;
+}
+
+.surmag-footer-brand .wp-block-site-logo img {
+	width: 44px;
+	height: 44px;
+	object-fit: contain;
+	display: block;
+	background-color: #F3F0E9;
+	border-radius: 100px;
+	padding: 1px;
+	border: 3px solid white;
+}
+
 .surmag-footer-brand .wp-block-site-title {
 	color: #ffffff;
 	font-size: 1.35rem;
@@ -1878,7 +2004,23 @@ textarea.form-control {
 		gap: 22px;
 	}
 
-	.surmag-header-search {
+	.surmag-classic-nav {
+		position: static;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.surmag-nav-controls {
+		display: inline-flex;
+		order: 2;
+	}
+
+	.surmag-mobile-search-toggle {
+		display: inline-flex;
+	}
+
+	.surmag-header-actions .surmag-header-search {
 		display: none;
 	}
 
@@ -1910,6 +2052,7 @@ textarea.form-control {
 		padding: 30px;
 	}
 
+	.surmag-header-actions,
 	.surmag-header-cta {
 		display: none;
 	}
@@ -1920,6 +2063,11 @@ textarea.form-control {
 
 	.menu-toggle {
 		display: inline-flex;
+	}
+
+	.surmag-drawer-search {
+		display: block;
+		margin-bottom: 14px;
 	}
 
 	.surmag-nav-drawer {
@@ -1974,6 +2122,10 @@ textarea.form-control {
 @media (max-width: 640px) {
 	:root {
 		--container-padding: 16px;
+	}
+
+	.header-inner {
+		gap: 12px;
 	}
 
 	.surmag-feed-item {
