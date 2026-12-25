@@ -444,3 +444,260 @@ function surmag_get_options() {
 
 	return wp_parse_args( $saved, $defaults );
 }
+
+/**
+ * Sanitize an array of scientific/editorial reference entries.
+ *
+ * @param mixed $raw Raw references array.
+ * @return array<int, array{title:string, url:string, note:string}>
+ */
+function surmag_sanitize_references( $raw ) {
+	if ( ! is_array( $raw ) ) {
+		return array();
+	}
+
+	$clean = array();
+	foreach ( $raw as $item ) {
+		if ( ! is_array( $item ) ) {
+			continue;
+		}
+
+		$title = isset( $item['title'] ) ? trim( sanitize_textarea_field( (string) $item['title'] ) ) : '';
+		$url   = isset( $item['url'] ) ? trim( esc_url_raw( (string) $item['url'] ) ) : '';
+		$note  = isset( $item['note'] ) ? trim( sanitize_text_field( (string) $item['note'] ) ) : '';
+
+		if ( '' === $title && '' === $url && '' === $note ) {
+			continue;
+		}
+
+		$clean[] = array(
+			'title' => $title,
+			'url'   => $url,
+			'note'  => $note,
+		);
+	}
+
+	return array_values( $clean );
+}
+
+/**
+ * Retrieve normalized reference entries for a post.
+ *
+ * @param int|null $post_id Post ID.
+ * @return array<int, array{title:string, url:string, note:string}>
+ */
+function surmag_get_post_references( $post_id = null ) {
+	$post_id = $post_id ? absint( $post_id ) : absint( get_the_ID() );
+	if ( ! $post_id ) {
+		return array();
+	}
+
+	return surmag_sanitize_references( get_post_meta( $post_id, '_surmag_references', true ) );
+}
+
+/**
+ * Manage per-post inline citation backlinks across the_content and post-source block.
+ *
+ * @param string   $action  'reset', 'record', or 'get'.
+ * @param int      $post_id Post ID.
+ * @param int|null $ref_num 1-based reference index (only for 'record').
+ * @return mixed
+ */
+function surmag_citation_backlinks_store( $action, $post_id, $ref_num = null ) {
+	static $store = array();
+
+	$post_id = absint( $post_id );
+	if ( ! $post_id ) {
+		return 'get' === $action ? array() : '';
+	}
+
+	if ( 'reset' === $action ) {
+		$store[ $post_id ] = array();
+		return array();
+	}
+
+	if ( 'record' === $action && $ref_num ) {
+		$ref_num = absint( $ref_num );
+		if ( ! isset( $store[ $post_id ][ $ref_num ] ) ) {
+			$store[ $post_id ][ $ref_num ] = array();
+		}
+		$occ     = count( $store[ $post_id ][ $ref_num ] ) + 1;
+		$cite_id = 'surmag-cite-' . $ref_num . '-' . $occ;
+
+		$store[ $post_id ][ $ref_num ][] = $cite_id;
+		return $cite_id;
+	}
+
+	return isset( $store[ $post_id ] ) ? $store[ $post_id ] : array();
+}
+
+/**
+ * Parse a citation specification (e.g. "1", "۱، ۲", "1-3", "id=\"1\"") into 1-based indices.
+ *
+ * @param string $spec      Raw citation specification string.
+ * @param int    $max_index Maximum valid reference index.
+ * @return array<int, int>
+ */
+function surmag_parse_citation_numbers( $spec, $max_index ) {
+	$max_index = (int) $max_index;
+	if ( $max_index < 1 ) {
+		return array();
+	}
+
+	$normalized = surmag_en_digits( (string) $spec );
+	$normalized = preg_replace( '/\b(?:id|ids|n)\s*=\s*/i', '', $normalized );
+	$normalized = preg_replace( '/(\d)\s*[-–—]\s*(\d)/u', '$1-$2', $normalized );
+	$normalized = str_replace( array( '"', "'", '،', ';', '؛', '|' ), ',', $normalized );
+
+	$parts  = preg_split( '/[\s,]+/', trim( $normalized ), -1, PREG_SPLIT_NO_EMPTY );
+	$result = array();
+
+	foreach ( $parts as $part ) {
+		if ( preg_match( '/^(\d+)-(\d+)$/', $part, $range ) ) {
+			$start = (int) $range[1];
+			$end   = (int) $range[2];
+			if ( $start > 0 && $end >= $start && ( $end - $start ) <= 25 ) {
+				for ( $n = $start; $n <= $end; $n++ ) {
+					if ( $n >= 1 && $n <= $max_index && ! in_array( $n, $result, true ) ) {
+						$result[] = $n;
+					}
+				}
+			}
+		} elseif ( preg_match( '/^\d+$/', $part ) ) {
+			$n = (int) $part;
+			if ( $n >= 1 && $n <= $max_index && ! in_array( $n, $result, true ) ) {
+				$result[] = $n;
+			}
+		}
+	}
+
+	return $result;
+}
+
+/**
+ * Render HTML superscript citation link(s) for valid 1-based reference indices.
+ *
+ * @param int   $post_id    Post ID.
+ * @param array $nums       Valid 1-based reference indices.
+ * @param array $references Post references list.
+ * @return string
+ */
+function surmag_render_citation_sup( $post_id, $nums, $references ) {
+	if ( empty( $nums ) ) {
+		return '';
+	}
+
+	$links = array();
+	foreach ( $nums as $num ) {
+		$ref = isset( $references[ $num - 1 ] ) ? $references[ $num - 1 ] : null;
+		if ( ! $ref ) {
+			continue;
+		}
+
+		$cite_id   = surmag_citation_backlinks_store( 'record', $post_id, $num );
+		$ref_title = '' !== $ref['title'] ? $ref['title'] : ( '' !== $ref['url'] ? $ref['url'] : $ref['note'] );
+		$tooltip   = trim( wp_strip_all_tags( $ref_title ) );
+
+		if ( function_exists( 'mb_strlen' ) && mb_strlen( $tooltip, 'UTF-8' ) > 140 ) {
+			$tooltip = mb_substr( $tooltip, 0, 137, 'UTF-8' ) . '…';
+		}
+
+		$num_fa     = surmag_fa_digits( $num );
+		$aria_label = '' !== $tooltip
+			? sprintf( 'ارجاع به منبع %s: %s', $num_fa, $tooltip )
+			: sprintf( 'ارجاع به منبع %s', $num_fa );
+
+		$links[] = sprintf(
+			'<a href="#surmag-ref-%1$d" id="%2$s" class="surmag-citation-link" title="%3$s" aria-label="%4$s">%5$s</a>',
+			$num,
+			esc_attr( $cite_id ),
+			esc_attr( $tooltip ),
+			esc_attr( $aria_label ),
+			esc_html( $num_fa )
+		);
+	}
+
+	if ( empty( $links ) ) {
+		return '';
+	}
+
+	return '<sup class="surmag-citation">[' . implode( '، ', $links ) . ']</sup>';
+}
+
+/**
+ * Replace inline [ref ...] markers inside post content with anchored citation links.
+ *
+ * @param string $content Post content HTML.
+ * @return string
+ */
+function surmag_replace_inline_citations( $content ) {
+	if ( is_admin() || '' === trim( (string) $content ) || false === stripos( $content, '[ref' ) ) {
+		return $content;
+	}
+
+	$post_id = get_the_ID();
+	if ( ! $post_id ) {
+		return $content;
+	}
+
+	surmag_citation_backlinks_store( 'reset', $post_id );
+
+	$references = surmag_get_post_references( $post_id );
+	if ( empty( $references ) ) {
+		return $content;
+	}
+
+	$max_index  = count( $references );
+	$tokens     = wp_html_split( $content );
+	$skip_depth = 0;
+
+	foreach ( $tokens as $i => $token ) {
+		if ( 1 === $i % 2 ) {
+			if ( preg_match( '/^<(pre|code|script|style|textarea)\b/i', $token ) && ! preg_match( '/\/>$/', $token ) ) {
+				++$skip_depth;
+			} elseif ( preg_match( '/^<\/(pre|code|script|style|textarea)\b/i', $token ) ) {
+				$skip_depth = max( 0, $skip_depth - 1 );
+			}
+			continue;
+		}
+
+		if ( 0 !== $skip_depth || false === stripos( $token, '[ref' ) ) {
+			continue;
+		}
+
+		$tokens[ $i ] = preg_replace_callback(
+			'/\[ref\s+([^\]]+)\]/iu',
+			function ( $matches ) use ( $post_id, $references, $max_index ) {
+				$nums = surmag_parse_citation_numbers( $matches[1], $max_index );
+				if ( empty( $nums ) ) {
+					return $matches[0];
+				}
+				return surmag_render_citation_sup( $post_id, $nums, $references );
+			},
+			$token
+		);
+	}
+
+	return implode( '', $tokens );
+}
+add_filter( 'the_content', 'surmag_replace_inline_citations', 10 );
+
+/**
+ * Fallback shortcode for [ref ...] and automatic stripping in wp_trim_excerpt().
+ *
+ * @param array|string $atts Shortcode attributes.
+ * @return string
+ */
+function surmag_ref_shortcode( $atts ) {
+	$post_id    = get_the_ID();
+	$references = surmag_get_post_references( $post_id );
+	if ( ! $post_id || empty( $references ) ) {
+		return '';
+	}
+
+	$spec = is_array( $atts ) ? implode( ' ', array_map( 'strval', $atts ) ) : (string) $atts;
+	$nums = surmag_parse_citation_numbers( $spec, count( $references ) );
+
+	return surmag_render_citation_sup( $post_id, $nums, $references );
+}
+add_shortcode( 'ref', 'surmag_ref_shortcode' );

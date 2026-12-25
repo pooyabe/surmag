@@ -1,0 +1,146 @@
+/* ========================================
+   SURMAG EDITORIAL METABOX & REFERENCES
+   ======================================== */
+
+.surmag-meta-divider {
+	border-top: 1px solid #dcdcde;
+	margin: 14px 0;
+}
+
+.surmag-references-metabox-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 6px;
+}
+
+.surmag-references-count-badge {
+	background: #172c35;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 999px;
+}
+
+.surmag-references-help {
+	font-size: 12px;
+	line-height: 1.65;
+	margin: 0 0 10px !important;
+	color: #50575e;
+}
+
+.surmag-references-help code {
+	font-size: 11px;
+	padding: 1px 4px;
+	border-radius: 3px;
+}
+
+.surmag-references-list-admin {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+.surmag-ref-card {
+	border: 1px solid #dcdcde;
+	border-right: 3px solid #c5a46d;
+	border-radius: 6px;
+	background: #f9f9f9;
+	padding: 8px 10px;
+}
+
+.surmag-ref-card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	margin-bottom: 8px;
+	padding-bottom: 6px;
+	border-bottom: 1px solid #e5e5e5;
+}
+
+.surmag-ref-number-badge {
+	font-weight: 700;
+	font-size: 12px;
+	color: #172c35;
+}
+
+.surmag-ref-card-actions {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.surmag-copy-ref-btn {
+	font-size: 11px !important;
+	line-height: 1.4 !important;
+	padding: 2px 6px !important;
+	min-height: 24px !important;
+	height: auto !important;
+}
+
+.surmag-copy-ref-btn code {
+	background: transparent;
+	padding: 0;
+	font-size: 11px;
+}
+
+.surmag-copy-ref-btn.is-copied {
+	border-color: #2e7d32 !important;
+	color: #2e7d32 !important;
+}
+
+.surmag-ref-move-up,
+.surmag-ref-move-down,
+.surmag-ref-remove {
+	text-decoration: none !important;
+	padding: 0 4px !important;
+	font-size: 14px !important;
+	line-height: 1.2 !important;
+	color: #50575e !important;
+	cursor: pointer;
+}
+
+.surmag-ref-move-up:hover,
+.surmag-ref-move-down:hover {
+	color: #172c35 !important;
+}
+
+.surmag-ref-move-up:disabled,
+.surmag-ref-move-down:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+.surmag-ref-remove {
+	color: #b32d2e !important;
+	font-weight: 700;
+}
+
+.surmag-ref-remove:hover {
+	color: #8a1f1f !important;
+}
+
+.surmag-ref-card-fields .surmag-ref-field {
+	margin: 0 0 7px;
+}
+
+.surmag-ref-card-fields .surmag-ref-field:last-child {
+	margin-bottom: 0;
+}
+
+.surmag-ref-card-fields label {
+	display: block;
+	font-size: 11.5px;
+	font-weight: 600;
+	margin-bottom: 3px;
+	color: #2c3338;
+}
+
+.surmag-add-reference-btn {
+	width: 100%;
+	justify-content: center;
+}

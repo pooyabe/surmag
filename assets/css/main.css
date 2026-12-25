@@ -1771,6 +1771,180 @@ textarea.form-control {
 	font-weight: 600;
 }
 
+/* Inline Scientific Citations & End-of-Article References */
+.surmag-citation {
+	font-size: 0.74em;
+	line-height: 0;
+	vertical-align: super;
+	margin-inline-start: 2px;
+	color: var(--color-accent-dark);
+	font-weight: 700;
+}
+
+.surmag-citation-link {
+	color: var(--color-accent-dark);
+	text-decoration: none;
+	padding: 0 2px;
+	border-radius: 3px;
+	scroll-margin-top: 110px;
+	transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.surmag-citation-link:hover,
+.surmag-citation-link:focus-visible {
+	color: var(--color-primary);
+	background: rgba(197, 164, 109, 0.22);
+	text-decoration: underline;
+}
+
+.surmag-citation-link:target {
+	background: rgba(197, 164, 109, 0.35);
+	color: var(--color-primary);
+}
+
+.surmag-post-attribution {
+	margin-top: 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.surmag-post-attribution .surmag-post-source {
+	margin-top: 0;
+}
+
+.surmag-references-box {
+	background: var(--color-background);
+	border: 1px solid var(--color-border);
+	border-right: 4px solid var(--color-primary);
+	border-radius: var(--radius-lg);
+	padding: 20px 22px;
+}
+
+.surmag-references-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-bottom: 12px;
+	margin-bottom: 14px;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.surmag-references-title {
+	margin: 0 !important;
+	font-size: 1.02rem;
+	font-weight: 800;
+	color: var(--color-primary);
+}
+
+.surmag-references-count {
+	font-size: 0.78rem;
+	font-weight: 700;
+	color: var(--color-primary);
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: 999px;
+	padding: 2px 10px;
+}
+
+.surmag-references-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.surmag-reference-item {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 8px 10px;
+	border-radius: var(--radius-md);
+	background: var(--color-surface);
+	border: 1px solid transparent;
+	font-size: var(--font-size-sm);
+	line-height: 1.8;
+	scroll-margin-top: 110px;
+	transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.surmag-reference-item:target {
+	background: rgba(197, 164, 109, 0.16);
+	border-color: var(--color-accent);
+}
+
+.surmag-ref-index {
+	font-weight: 800;
+	color: var(--color-primary);
+	flex-shrink: 0;
+}
+
+.surmag-ref-backlink,
+.surmag-ref-backlinks {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	font-size: 0.78rem;
+	font-weight: 700;
+	color: var(--color-accent-dark);
+	flex-shrink: 0;
+}
+
+.surmag-ref-backlink {
+	padding: 0 5px;
+	border-radius: 4px;
+	background: var(--color-surface-alt);
+	text-decoration: none;
+}
+
+.surmag-ref-backlink:hover,
+.surmag-ref-backlink-occ:hover {
+	color: var(--color-primary);
+	text-decoration: underline;
+}
+
+.surmag-ref-backlinks {
+	padding: 0 6px;
+	border-radius: 4px;
+	background: var(--color-surface-alt);
+}
+
+.surmag-ref-backlink-occ {
+	color: var(--color-accent-dark);
+	text-decoration: none;
+}
+
+.surmag-reference-body {
+	flex: 1 1 240px;
+	min-width: 0;
+}
+
+.surmag-reference-link {
+	color: var(--color-accent-dark);
+	font-weight: 700;
+	transition: color var(--transition-fast);
+	word-break: break-word;
+}
+
+.surmag-reference-link:hover {
+	color: var(--color-primary);
+	text-decoration: underline;
+}
+
+.surmag-reference-text {
+	color: var(--color-text);
+	font-weight: 600;
+}
+
+.surmag-reference-note {
+	color: var(--color-text-light);
+	font-size: 0.84em;
+}
+
 .surmag-author-card {
 	background: var(--color-surface);
 	border: 1px solid var(--color-border);

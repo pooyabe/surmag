@@ -41,6 +41,7 @@ function surmag_register_custom_blocks() {
 			'wp-element',
 			'wp-block-editor',
 			'wp-components',
+			'wp-rich-text',
 			'wp-server-side-render',
 			'wp-data',
 			'wp-i18n',

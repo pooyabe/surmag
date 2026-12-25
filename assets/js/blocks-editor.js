@@ -738,4 +738,143 @@
 			);
 		}),
 	});
+
+	// 19. Gutenberg RichText citation inserter for post editorial references
+	if (
+		wp.richText &&
+		wp.richText.registerFormatType &&
+		wp.richText.insert &&
+		wp.blockEditor.RichTextToolbarButton &&
+		wp.element.useState &&
+		wp.components.Popover
+	) {
+		var RichTextToolbarButton = wp.blockEditor.RichTextToolbarButton;
+		var Popover = wp.components.Popover;
+		var useState = wp.element.useState;
+		var persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+
+		function toFaDigits(val) {
+			return String(val).replace(/\d/g, function (d) {
+				return persianDigits[parseInt(d, 10)] || d;
+			});
+		}
+
+		function readMetaboxReferences() {
+			var listEl = document.getElementById("surmag-references-list");
+			if (!listEl) {
+				return null;
+			}
+			var cards = listEl.querySelectorAll(".surmag-ref-card");
+			var refs = [];
+			for (var i = 0; i < cards.length; i++) {
+				var card = cards[i];
+				var titleInput = card.querySelector(".surmag-ref-title-input");
+				var urlInput = card.querySelector(".surmag-ref-url-input");
+				var noteInput = card.querySelector(".surmag-ref-note-input");
+				var title = titleInput ? titleInput.value.trim() : "";
+				var url = urlInput ? urlInput.value.trim() : "";
+				var note = noteInput ? noteInput.value.trim() : "";
+				refs.push({
+					num: i + 1,
+					label: title || url || note || "منبع بدون عنوان",
+					note: note,
+				});
+			}
+			return refs;
+		}
+
+		wp.richText.registerFormatType("surmag/citation-insert", {
+			title: "ارجاع به منبع علمی",
+			tagName: "span",
+			className: "surmag-editor-cite-marker",
+			edit: function (props) {
+				var state = useState(false);
+				var isOpen = state[0];
+				var setIsOpen = state[1];
+
+				var refs = readMetaboxReferences();
+				if (refs === null) {
+					return null;
+				}
+
+				return el(
+					Fragment,
+					null,
+					el(RichTextToolbarButton, {
+						icon: "book",
+						title: "درج ارجاع به منبع علمی",
+						onClick: function () {
+							setIsOpen(!isOpen);
+						},
+						isActive: isOpen,
+					}),
+					isOpen
+						? el(
+							Popover,
+							{
+								placement: "bottom-start",
+								onClose: function () { setIsOpen(false); },
+								className: "surmag-citation-popover",
+							},
+							el(
+								"div",
+								{ style: { padding: "10px 12px", minWidth: "250px", maxWidth: "340px", direction: "rtl" } },
+								el(
+									"div",
+									{ style: { fontWeight: 700, fontSize: "12.5px", marginBottom: "8px", color: "#172c35" } },
+									"انتخاب منبع برای درج ارجاع:"
+								),
+								refs.length === 0
+									? el(
+										"div",
+										null,
+										el(
+											"p",
+											{ style: { fontSize: "12px", margin: "0 0 8px", color: "#50575e" } },
+											"هنوز منبعی در متاباکس «مشخصات تحریریه سورمگ» ثبت نشده است."
+										),
+										el(
+											Button,
+											{
+												variant: "secondary",
+												isSmall: true,
+												onClick: function () {
+													setIsOpen(false);
+													var sec = document.getElementById("surmag-references-section");
+													if (sec && sec.scrollIntoView) {
+														sec.scrollIntoView({ behavior: "smooth", block: "center" });
+													}
+												},
+											},
+											"رفتن به بخش منابع"
+										)
+									)
+									: el(
+										"div",
+										{ style: { display: "flex", flexDirection: "column", gap: "5px", maxHeight: "240px", overflowY: "auto" } },
+										refs.map(function (ref) {
+											var shortLabel = ref.label.length > 52 ? ref.label.slice(0, 49) + "…" : ref.label;
+											return el(
+												Button,
+												{
+													key: ref.num,
+													variant: "secondary",
+													isSmall: true,
+													style: { justifyContent: "flex-start", textAlign: "right", height: "auto", padding: "5px 8px", whiteSpace: "normal" },
+													onClick: function () {
+														props.onChange(wp.richText.insert(props.value, "[ref " + ref.num + "]"));
+														setIsOpen(false);
+													},
+												},
+												"[" + toFaDigits(ref.num) + "] " + shortLabel + (ref.note ? " (" + ref.note + ")" : "")
+											);
+										})
+									)
+							)
+						)
+						: null
+				);
+			},
+		});
+	}
 })(window.wp);

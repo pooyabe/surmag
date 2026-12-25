@@ -112,6 +112,39 @@ function surmag_register_post_meta() {
 			)
 		);
 	}
+
+	register_post_meta(
+		'post',
+		'_surmag_references',
+		array(
+			'type'              => 'array',
+			'single'            => true,
+			'default'           => array(),
+			'show_in_rest'      => array(
+				'schema' => array(
+					'type'  => 'array',
+					'items' => array(
+						'type'       => 'object',
+						'properties' => array(
+							'title' => array(
+								'type' => 'string',
+							),
+							'url'   => array(
+								'type' => 'string',
+							),
+							'note'  => array(
+								'type' => 'string',
+							),
+						),
+					),
+				),
+			),
+			'sanitize_callback' => 'surmag_sanitize_references',
+			'auth_callback'     => function () {
+				return current_user_can( 'edit_posts' );
+			},
+		)
+	);
 }
 add_action( 'init', 'surmag_register_post_meta' );
 
@@ -175,6 +208,74 @@ function surmag_add_editorial_metabox() {
 add_action( 'add_meta_boxes', 'surmag_add_editorial_metabox' );
 
 /**
+ * Render a single reference item card inside the Editorial Meta Box.
+ *
+ * @param int|string $index Array index or '__INDEX__' template placeholder.
+ * @param array      $ref   Reference values ('title', 'url', 'note').
+ */
+function surmag_render_reference_row( $index, $ref = array() ) {
+	$is_template = ( '__INDEX__' === $index );
+	$num         = $is_template ? 1 : ( (int) $index + 1 );
+	$num_fa      = surmag_fa_digits( $num );
+	$title       = isset( $ref['title'] ) ? $ref['title'] : '';
+	$url         = isset( $ref['url'] ) ? $ref['url'] : '';
+	$note        = isset( $ref['note'] ) ? $ref['note'] : '';
+	$name_prefix = 'surmag_references[' . $index . ']';
+	?>
+	<div class="surmag-ref-card" data-ref-index="<?php echo esc_attr( (string) $num ); ?>">
+		<div class="surmag-ref-card-header">
+			<span class="surmag-ref-number-badge">منبع [<?php echo esc_html( $num_fa ); ?>]</span>
+			<div class="surmag-ref-card-actions">
+				<button
+					type="button"
+					class="button button-small surmag-copy-ref-btn"
+					data-ref-code="[ref <?php echo esc_attr( (string) $num ); ?>]"
+					title="کپی کد ارجاع برای درج در متن"
+				>
+					کپی <code dir="ltr">[ref <?php echo esc_html( (string) $num ); ?>]</code>
+				</button>
+				<button type="button" class="button-link surmag-ref-move-up" title="انتقال به بالا" aria-label="انتقال منبع به بالا">↑</button>
+				<button type="button" class="button-link surmag-ref-move-down" title="انتقال به پایین" aria-label="انتقال منبع به پایین">↓</button>
+				<button type="button" class="button-link surmag-ref-remove" title="حذف این منبع" aria-label="حذف این منبع">×</button>
+			</div>
+		</div>
+		<div class="surmag-ref-card-fields">
+			<p class="surmag-ref-field">
+				<label>عنوان / مشخصات منبع:</label>
+				<textarea
+					name="<?php echo esc_attr( $name_prefix ); ?>[title]"
+					rows="2"
+					class="widefat surmag-ref-title-input"
+					placeholder="مثال: سازمان نقشه‌برداری کشور، دستورالعمل ژئودزی، ۱۴۰۲"
+				><?php echo esc_textarea( $title ); ?></textarea>
+			</p>
+			<p class="surmag-ref-field">
+				<label>لینک منبع (اختیاری):</label>
+				<input
+					type="url"
+					name="<?php echo esc_attr( $name_prefix ); ?>[url]"
+					class="widefat surmag-ref-url-input"
+					dir="ltr"
+					value="<?php echo esc_attr( $url ); ?>"
+					placeholder="https://example.com/reference"
+				/>
+			</p>
+			<p class="surmag-ref-field">
+				<label>بخش، فصل یا شماره صفحه (اختیاری):</label>
+				<input
+					type="text"
+					name="<?php echo esc_attr( $name_prefix ); ?>[note]"
+					class="widefat surmag-ref-note-input"
+					value="<?php echo esc_attr( $note ); ?>"
+					placeholder="مثال: فصل دوم، ص ۲۴"
+				/>
+			</p>
+		</div>
+	</div>
+	<?php
+}
+
+/**
  * Render Editorial Meta Box fields.
  *
  * @param WP_Post $post Current post object.
@@ -188,6 +289,7 @@ function surmag_render_editorial_metabox( $post ) {
 	$source       = get_post_meta( $post->ID, '_surmag_source', true );
 	$source_url   = get_post_meta( $post->ID, '_surmag_source_url', true );
 	$featured     = (bool) get_post_meta( $post->ID, '_surmag_featured', true );
+	$references   = surmag_get_post_references( $post->ID );
 	?>
 	<p>
 		<label style="display:flex;align-items:center;gap:6px;font-weight:600;">
@@ -221,6 +323,36 @@ function surmag_render_editorial_metabox( $post ) {
 		<label for="surmag_source_url"><strong>لینک منبع (اختیاری):</strong></label>
 		<input type="url" id="surmag_source_url" name="surmag_source_url" class="widefat" dir="ltr" value="<?php echo esc_attr( $source_url ); ?>" placeholder="https://example.com/article" />
 	</p>
+
+	<div class="surmag-meta-divider"></div>
+
+	<div id="surmag-references-section" class="surmag-references-metabox">
+		<div class="surmag-references-metabox-header">
+			<strong>منابع و ارجاعات علمی مقاله</strong>
+			<span class="surmag-references-count-badge" id="surmag-references-count">
+				<?php echo esc_html( surmag_fa_digits( count( $references ) ) ); ?> مورد
+			</span>
+		</div>
+		<p class="description surmag-references-help">
+			برای ارجاع هر بخش یا پاراگراف به فهرست منابع انتهای مطلب، منابع را اضافه کرده و کد <code dir="ltr">[ref 1]</code> (یا <code dir="ltr">[ref 1,2]</code>) را در متن قرار دهید یا از دکمه «ارجاع به منبع» در نوار ابزار بلوک استفاده کنید.
+		</p>
+
+		<div id="surmag-references-list" class="surmag-references-list-admin">
+			<?php
+			foreach ( $references as $index => $ref ) {
+				surmag_render_reference_row( $index, $ref );
+			}
+			?>
+		</div>
+
+		<button type="button" class="button button-secondary surmag-add-reference-btn" id="surmag-add-reference">
+			+ افزودن منبع جدید
+		</button>
+
+		<template id="surmag-reference-template">
+			<?php surmag_render_reference_row( '__INDEX__' ); ?>
+		</template>
+	</div>
 	<?php
 }
 
@@ -259,6 +391,11 @@ function surmag_save_editorial_metabox( $post_id ) {
 
 	$featured = ! empty( $_POST['surmag_featured'] );
 	update_post_meta( $post_id, '_surmag_featured', $featured );
+
+	$raw_references = ( isset( $_POST['surmag_references'] ) && is_array( $_POST['surmag_references'] ) )
+		? wp_unslash( $_POST['surmag_references'] )
+		: array();
+	update_post_meta( $post_id, '_surmag_references', surmag_sanitize_references( $raw_references ) );
 }
 add_action( 'save_post_post', 'surmag_save_editorial_metabox' );
 

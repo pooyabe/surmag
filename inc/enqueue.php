@@ -75,3 +75,35 @@ function surmag_enqueue_editor_assets() {
 	);
 }
 add_action( 'enqueue_block_editor_assets', 'surmag_enqueue_editor_assets' );
+
+/**
+ * Enqueue editorial metabox assets on post edit screens.
+ *
+ * @param string $hook Current admin page hook suffix.
+ */
+function surmag_enqueue_admin_assets( $hook ) {
+	if ( 'post.php' !== $hook && 'post-new.php' !== $hook ) {
+		return;
+	}
+
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || 'post' !== $screen->post_type ) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'surmag-admin-metabox',
+		SURMAG_URI . '/assets/css/admin-metabox.css',
+		array(),
+		SURMAG_VERSION
+	);
+
+	wp_enqueue_script(
+		'surmag-admin-metabox',
+		SURMAG_URI . '/assets/js/admin-metabox.js',
+		array(),
+		SURMAG_VERSION,
+		true
+	);
+}
+add_action( 'admin_enqueue_scripts', 'surmag_enqueue_admin_assets' );
