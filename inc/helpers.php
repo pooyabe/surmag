@@ -427,14 +427,17 @@ function surmag_get_breadcrumb_items() {
  */
 function surmag_get_options() {
 	$defaults = array(
-		'contact_email' => get_option( 'admin_email' ),
-		'telegram_url'  => '#',
-		'linkedin_url'  => '#',
-		'instagram_url' => '#',
-		'aparat_url'    => '#',
-		'address_text'  => 'تهران، میدان آزادی، بزرگراه شهید لشگری، خیابان معراج، ساختمان مرکزی',
-		'phone_text'    => '+98 21 6607 1000 — داخلی تحریریه: ۲۴۵',
-		'hours_text'    => 'شنبه تا چهارشنبه، ساعت ۰۸:۰۰ الی ۱۶:۰۰',
+		'contact_email'    => get_option( 'admin_email' ),
+		'reply_from_email' => '',
+		'reply_from_name'  => '',
+		'reply_bcc_admin'  => false,
+		'telegram_url'     => '#',
+		'linkedin_url'     => '#',
+		'instagram_url'    => '#',
+		'aparat_url'       => '#',
+		'address_text'     => 'تهران، میدان آزادی، بزرگراه شهید لشگری، خیابان معراج، ساختمان مرکزی',
+		'phone_text'       => '+98 21 6607 1000 — داخلی تحریریه: ۲۴۵',
+		'hours_text'       => 'شنبه تا چهارشنبه، ساعت ۰۸:۰۰ الی ۱۶:۰۰',
 	);
 
 	$saved = get_option( 'surmag_options', array() );
@@ -443,6 +446,213 @@ function surmag_get_options() {
 	}
 
 	return wp_parse_args( $saved, $defaults );
+}
+
+/**
+ * Format a Unix timestamp in Jalali date & time (local WordPress timezone) with Persian digits.
+ *
+ * @param int $timestamp Unix timestamp.
+ * @return string
+ */
+function surmag_format_jalali_datetime( $timestamp ) {
+	$timestamp = $timestamp ? (int) $timestamp : time();
+
+	$g_y  = (int) wp_date( 'Y', $timestamp );
+	$g_m  = (int) wp_date( 'm', $timestamp );
+	$g_d  = (int) wp_date( 'd', $timestamp );
+	$time = wp_date( 'H:i', $timestamp );
+
+	list( $j_y, $j_m, $j_d ) = surmag_gregorian_to_jalali( $g_y, $g_m, $g_d );
+
+	$months = array(
+		1  => 'فروردین',
+		2  => 'اردیبهشت',
+		3  => 'خرداد',
+		4  => 'تیر',
+		5  => 'مرداد',
+		6  => 'شهریور',
+		7  => 'مهر',
+		8  => 'آبان',
+		9  => 'آذر',
+		10 => 'دی',
+		11 => 'بهمن',
+		12 => 'اسفند',
+	);
+
+	$month_name = isset( $months[ $j_m ] ) ? $months[ $j_m ] : '';
+	return surmag_fa_digits( $j_d ) . ' ' . $month_name . ' ' . surmag_fa_digits( $j_y ) . ' — ' . surmag_fa_digits( $time );
+}
+
+/**
+ * Resolve sender configuration for admin replies (auto-detecting WP Mail SMTP if configured).
+ *
+ * @return array{from_email:string, from_name:string, bcc_admin:bool, admin_notify_email:string, smtp_detected:bool, smtp_from_email:string}
+ */
+function surmag_get_reply_sender_config() {
+	$opts            = surmag_get_options();
+	$smtp_opts       = get_option( 'wp_mail_smtp', array() );
+	$smtp_from_email = '';
+	$smtp_from_name  = '';
+
+	if ( is_array( $smtp_opts ) && isset( $smtp_opts['mail'] ) && is_array( $smtp_opts['mail'] ) ) {
+		if ( ! empty( $smtp_opts['mail']['from_email'] ) && is_email( $smtp_opts['mail']['from_email'] ) ) {
+			$smtp_from_email = sanitize_email( $smtp_opts['mail']['from_email'] );
+		}
+		if ( ! empty( $smtp_opts['mail']['from_name'] ) ) {
+			$smtp_from_name = sanitize_text_field( (string) $smtp_opts['mail']['from_name'] );
+		}
+	}
+
+	$from_email = '';
+	if ( ! empty( $opts['reply_from_email'] ) && is_email( $opts['reply_from_email'] ) ) {
+		$from_email = sanitize_email( $opts['reply_from_email'] );
+	} elseif ( '' !== $smtp_from_email ) {
+		$from_email = $smtp_from_email;
+	} else {
+		$host = wp_parse_url( home_url(), PHP_URL_HOST );
+		if ( $host ) {
+			$host      = preg_replace( '/^www\./i', '', $host );
+			$candidate = 'admin@' . $host;
+			if ( is_email( $candidate ) ) {
+				$from_email = $candidate;
+			}
+		}
+	}
+
+	if ( '' === $from_email ) {
+		$from_email = sanitize_email( get_option( 'admin_email' ) );
+	}
+
+	$from_name = '';
+	if ( ! empty( $opts['reply_from_name'] ) ) {
+		$from_name = sanitize_text_field( (string) $opts['reply_from_name'] );
+	} elseif ( '' !== $smtp_from_name ) {
+		$from_name = $smtp_from_name;
+	} else {
+		$from_name = get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'تحریریه سورمگ';
+	}
+
+	$admin_notify = is_email( $opts['contact_email'] ) ? sanitize_email( $opts['contact_email'] ) : sanitize_email( get_option( 'admin_email' ) );
+
+	return array(
+		'from_email'         => $from_email,
+		'from_name'          => $from_name,
+		'bcc_admin'          => ! empty( $opts['reply_bcc_admin'] ),
+		'admin_notify_email' => $admin_notify,
+		'smtp_detected'      => '' !== $smtp_from_email,
+		'smtp_from_email'    => $smtp_from_email,
+	);
+}
+
+/**
+ * Parse legacy plain-text post_content of a surmag_message post into structured fields.
+ *
+ * @param string $content Raw post content.
+ * @return array{name:string, email:string, subject:string, body:string}
+ */
+function surmag_parse_legacy_message_content( $content ) {
+	$result = array(
+		'name'    => '',
+		'email'   => '',
+		'subject' => '',
+		'body'    => trim( (string) $content ),
+	);
+
+	$normalized = str_replace( array( "\r\n", "\r" ), "\n", (string) $content );
+
+	if ( preg_match( '/^فرستنده:\s*(.+)$/mu', $normalized, $m ) ) {
+		$result['name'] = trim( $m[1] );
+	}
+	if ( preg_match( '/^ایمیل:\s*(.+)$/mu', $normalized, $m ) ) {
+		$result['email'] = sanitize_email( trim( $m[1] ) );
+	}
+	if ( preg_match( '/^موضوع:\s*(.+)$/mu', $normalized, $m ) ) {
+		$result['subject'] = trim( $m[1] );
+	}
+	if ( preg_match( '/متن پیام:\n([\s\S]+)$/u', $normalized, $m ) ) {
+		$result['body'] = trim( $m[1] );
+	}
+
+	return $result;
+}
+
+/**
+ * Retrieve normalized structured data for a surmag_message post (including legacy fallback).
+ *
+ * @param int $post_id Message post ID.
+ * @return array|null
+ */
+function surmag_get_message_data( $post_id ) {
+	$post = get_post( absint( $post_id ) );
+	if ( ! $post || 'surmag_message' !== $post->post_type || 'publish' !== $post->post_status ) {
+		return null;
+	}
+
+	$name         = (string) get_post_meta( $post->ID, '_surmag_msg_name', true );
+	$email        = (string) get_post_meta( $post->ID, '_surmag_msg_email', true );
+	$subject      = (string) get_post_meta( $post->ID, '_surmag_msg_subject', true );
+	$body         = (string) get_post_meta( $post->ID, '_surmag_msg_body', true );
+	$source_title = (string) get_post_meta( $post->ID, '_surmag_msg_source_title', true );
+	$source_url   = (string) get_post_meta( $post->ID, '_surmag_msg_source_url', true );
+	$recipient    = (string) get_post_meta( $post->ID, '_surmag_msg_recipient', true );
+	$status       = (string) get_post_meta( $post->ID, '_surmag_msg_status', true );
+	$direction    = (string) get_post_meta( $post->ID, '_surmag_msg_direction', true );
+	$replies      = get_post_meta( $post->ID, '_surmag_msg_replies', true );
+
+	if ( '' === $email || '' === $body || '' === $name ) {
+		$parsed = surmag_parse_legacy_message_content( $post->post_content );
+		if ( '' === $name && '' !== $parsed['name'] ) {
+			$name = $parsed['name'];
+		}
+		if ( '' === $email && '' !== $parsed['email'] ) {
+			$email = $parsed['email'];
+		}
+		if ( '' === $subject && '' !== $parsed['subject'] ) {
+			$subject = $parsed['subject'];
+		}
+		if ( '' === $body && '' !== $parsed['body'] ) {
+			$body = $parsed['body'];
+		}
+	}
+
+	if ( '' === $subject ) {
+		$subject = (string) $post->post_title;
+	}
+
+	if ( ! is_array( $replies ) ) {
+		$replies = array();
+	}
+
+	$allowed_statuses = array( 'new', 'read', 'replied', 'archived' );
+	if ( ! in_array( $status, $allowed_statuses, true ) ) {
+		$status = ! empty( $replies ) ? 'replied' : 'read';
+	}
+
+	if ( 'outbound' !== $direction ) {
+		$direction = 'inbound';
+	}
+
+	$created_ts = (int) get_post_timestamp( $post->ID );
+	if ( ! $created_ts ) {
+		$created_ts = time();
+	}
+
+	return array(
+		'id'            => (int) $post->ID,
+		'title'         => (string) $post->post_title,
+		'name'          => '' !== $name ? $name : 'کاربر سایت',
+		'email'         => sanitize_email( $email ),
+		'subject'       => $subject,
+		'body'          => $body,
+		'source_title'  => $source_title,
+		'source_url'    => $source_url,
+		'recipient'     => sanitize_email( $recipient ),
+		'status'        => $status,
+		'direction'     => $direction,
+		'replies'       => array_values( $replies ),
+		'created_ts'    => $created_ts,
+		'last_reply_ts' => (int) get_post_meta( $post->ID, '_surmag_msg_last_reply_at', true ),
+	);
 }
 
 /**

@@ -82,6 +82,41 @@ add_action( 'enqueue_block_editor_assets', 'surmag_enqueue_editor_assets' );
  * @param string $hook Current admin page hook suffix.
  */
 function surmag_enqueue_admin_assets( $hook ) {
+	if ( false !== strpos( (string) $hook, 'surmag-inbox' ) ) {
+		wp_enqueue_style(
+			'surmag-fonts-admin',
+			SURMAG_URI . '/assets/css/fonts.css',
+			array(),
+			SURMAG_VERSION
+		);
+
+		wp_enqueue_style(
+			'surmag-admin-inbox',
+			SURMAG_URI . '/assets/css/admin-inbox.css',
+			array( 'surmag-fonts-admin' ),
+			SURMAG_VERSION
+		);
+
+		wp_enqueue_script(
+			'surmag-admin-inbox',
+			SURMAG_URI . '/assets/js/admin-inbox.js',
+			array(),
+			SURMAG_VERSION,
+			true
+		);
+
+		wp_localize_script(
+			'surmag-admin-inbox',
+			'surmagInboxData',
+			array(
+				'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
+				'nonce'      => wp_create_nonce( 'surmag_inbox_nonce' ),
+				'inboxUrl'   => admin_url( 'admin.php?page=surmag-inbox' ),
+			)
+		);
+		return;
+	}
+
 	if ( 'post.php' !== $hook && 'post-new.php' !== $hook ) {
 		return;
 	}

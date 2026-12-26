@@ -49,11 +49,27 @@ add_action( 'init', 'surmag_register_storage_cpts' );
 function surmag_handle_contact_submission() {
 	check_ajax_referer( 'surmag_ajax_nonce', 'nonce' );
 
-	$fullname  = isset( $_POST['fullname'] ) ? sanitize_text_field( wp_unslash( $_POST['fullname'] ) ) : '';
-	$email     = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
-	$subject   = isset( $_POST['subject'] ) ? sanitize_text_field( wp_unslash( $_POST['subject'] ) ) : '';
-	$message   = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
-	$recipient = isset( $_POST['recipient'] ) ? sanitize_email( wp_unslash( $_POST['recipient'] ) ) : '';
+	$fullname     = isset( $_POST['fullname'] ) ? sanitize_text_field( wp_unslash( $_POST['fullname'] ) ) : '';
+	$email        = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$subject      = isset( $_POST['subject'] ) ? sanitize_text_field( wp_unslash( $_POST['subject'] ) ) : '';
+	$message      = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
+	$recipient    = isset( $_POST['recipient'] ) ? sanitize_email( wp_unslash( $_POST['recipient'] ) ) : '';
+	$source_title = isset( $_POST['source_title'] ) ? sanitize_text_field( wp_unslash( $_POST['source_title'] ) ) : '';
+	$source_url   = isset( $_POST['source_url'] ) ? esc_url_raw( wp_unslash( $_POST['source_url'] ) ) : '';
+
+	if ( '' === $source_url ) {
+		$referer = wp_get_referer();
+		if ( $referer ) {
+			$source_url = esc_url_raw( $referer );
+		}
+	}
+
+	if ( '' === $source_title && '' !== $source_url ) {
+		$source_post_id = url_to_postid( $source_url );
+		if ( $source_post_id ) {
+			$source_title = get_the_title( $source_post_id );
+		}
+	}
 
 	if ( empty( $fullname ) || empty( $email ) || empty( $subject ) || empty( $message ) ) {
 		wp_send_json_error(
@@ -69,6 +85,9 @@ function surmag_handle_contact_submission() {
 		);
 	}
 
+	$options = surmag_get_options();
+	$to      = is_email( $recipient ) ? $recipient : ( is_email( $options['contact_email'] ) ? $options['contact_email'] : get_option( 'admin_email' ) );
+
 	$post_content = sprintf(
 		"فرستنده: %s\nایمیل: %s\nموضوع: %s\n\nمتن پیام:\n%s",
 		$fullname,
@@ -77,7 +96,7 @@ function surmag_handle_contact_submission() {
 		$message
 	);
 
-	wp_insert_post(
+	$message_id = wp_insert_post(
 		array(
 			'post_type'    => 'surmag_message',
 			'post_status'  => 'publish',
@@ -86,16 +105,38 @@ function surmag_handle_contact_submission() {
 		)
 	);
 
-	$options = surmag_get_options();
-	$to      = is_email( $recipient ) ? $recipient : ( is_email( $options['contact_email'] ) ? $options['contact_email'] : get_option( 'admin_email' ) );
+	if ( $message_id && ! is_wp_error( $message_id ) ) {
+		update_post_meta( $message_id, '_surmag_msg_name', $fullname );
+		update_post_meta( $message_id, '_surmag_msg_email', $email );
+		update_post_meta( $message_id, '_surmag_msg_subject', $subject );
+		update_post_meta( $message_id, '_surmag_msg_body', $message );
+		update_post_meta( $message_id, '_surmag_msg_recipient', $to );
+		update_post_meta( $message_id, '_surmag_msg_source_title', $source_title );
+		update_post_meta( $message_id, '_surmag_msg_source_url', $source_url );
+		update_post_meta( $message_id, '_surmag_msg_status', 'new' );
+		update_post_meta( $message_id, '_surmag_msg_direction', 'inbound' );
+		update_post_meta( $message_id, '_surmag_msg_replies', array() );
+	}
 
 	if ( is_email( $to ) ) {
 		$mail_subject = sprintf( '[%s] پیام جدید: %s', get_bloginfo( 'name' ) ?: 'سورمگ', $subject );
+		$clean_name   = str_replace( array( "\r", "\n" ), '', $fullname );
+		$clean_email  = str_replace( array( "\r", "\n" ), '', $email );
 		$headers      = array(
 			'Content-Type: text/plain; charset=UTF-8',
-			sprintf( 'Reply-To: %s <%s>', $fullname, $email ),
+			sprintf( 'Reply-To: %s <%s>', $clean_name, $clean_email ),
 		);
-		wp_mail( $to, $mail_subject, $post_content, $headers );
+
+		$mail_body = $post_content;
+		if ( '' !== $source_title || '' !== $source_url ) {
+			$mail_body .= "\n\nصفحه مبدأ: " . trim( $source_title . ( $source_url ? ' (' . $source_url . ')' : '' ) );
+		}
+		if ( $message_id && ! is_wp_error( $message_id ) ) {
+			$inbox_link = admin_url( 'admin.php?page=surmag-inbox&message_id=' . (int) $message_id );
+			$mail_body .= "\n\n---\nبرای مدیریت و ارسال پاسخ مستقیم از طرف ایمیل سایت وارد لینک زیر شوید:\n" . $inbox_link;
+		}
+
+		wp_mail( $to, $mail_subject, $mail_body, $headers );
 	}
 
 	wp_send_json_success(

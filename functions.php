@@ -21,4 +21,5 @@ require_once SURMAG_DIR . '/inc/blocks.php';
 require_once SURMAG_DIR . '/inc/patterns.php';
 require_once SURMAG_DIR . '/inc/forms-handler.php';
 require_once SURMAG_DIR . '/inc/setup-content.php';
+require_once SURMAG_DIR . '/inc/admin-inbox.php';
 require_once SURMAG_DIR . '/inc/admin-page.php';

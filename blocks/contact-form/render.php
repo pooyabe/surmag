@@ -9,11 +9,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$eyebrow     = isset( $attributes['eyebrow'] ) ? $attributes['eyebrow'] : 'ارسال پیام';
-$heading     = isset( $attributes['heading'] ) ? $attributes['heading'] : 'فرم ارتباط مستقیم';
-$description = isset( $attributes['description'] ) ? $attributes['description'] : '';
-$recipient   = isset( $attributes['recipientEmail'] ) ? sanitize_email( $attributes['recipientEmail'] ) : '';
-$uid         = wp_unique_id( 'surmag-cf-' );
+$eyebrow      = isset( $attributes['eyebrow'] ) ? $attributes['eyebrow'] : 'ارسال پیام';
+$heading      = isset( $attributes['heading'] ) ? $attributes['heading'] : 'فرم ارتباط مستقیم';
+$description  = isset( $attributes['description'] ) ? $attributes['description'] : '';
+$recipient    = isset( $attributes['recipientEmail'] ) ? sanitize_email( $attributes['recipientEmail'] ) : '';
+$source_title = is_singular() ? get_the_title() : '';
+$source_url   = is_singular() ? get_permalink() : '';
+$uid          = wp_unique_id( 'surmag-cf-' );
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'contact-form-box' ) ); ?>>
 	<?php if ( $eyebrow ) : ?>
@@ -29,6 +31,12 @@ $uid         = wp_unique_id( 'surmag-cf-' );
 	<form class="surmag-contact-form" novalidate>
 		<?php if ( $recipient ) : ?>
 			<input type="hidden" name="recipient" value="<?php echo esc_attr( $recipient ); ?>" />
+		<?php endif; ?>
+		<?php if ( $source_title ) : ?>
+			<input type="hidden" name="source_title" value="<?php echo esc_attr( $source_title ); ?>" />
+		<?php endif; ?>
+		<?php if ( $source_url ) : ?>
+			<input type="hidden" name="source_url" value="<?php echo esc_url( $source_url ); ?>" />
 		<?php endif; ?>
 
 		<div class="form-grid">
