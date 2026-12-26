@@ -1957,8 +1957,626 @@ textarea.form-control {
 	background: var(--color-surface);
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius-xl);
+	margin-top: 32px;
+	box-shadow: var(--shadow-sm);
+	overflow: hidden;
+}
+
+.surmag-comments-box > .wp-block-comments {
 	padding: 28px;
-	margin-top: 28px;
+}
+
+.surmag-comments-box:not(:has(.surmag-comments-hero)) {
+	border-top: 4px solid var(--color-primary);
+}
+
+/* Topographic & Coordinate Banner Header */
+.surmag-comments-hero {
+	position: relative;
+	padding: 26px 28px;
+	background-color: var(--color-primary);
+	background-image:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='150' viewBox='0 0 240 150' fill='none'%3E%3Cpath d='M-10 38 C 36 12, 82 62, 134 32 C 176 8, 208 46, 250 26' stroke='%23c5a46d' stroke-opacity='0.2' stroke-width='1.15'/%3E%3Cpath d='M-10 74 C 42 48, 90 96, 144 64 C 184 42, 212 78, 250 60' stroke='%23c5a46d' stroke-opacity='0.14' stroke-width='1'/%3E%3Cpath d='M-10 112 C 48 88, 98 128, 154 98 C 190 80, 216 112, 250 96' stroke='%23c5a46d' stroke-opacity='0.1' stroke-width='1'/%3E%3Cpath d='M58 20 v10 M53 25 h10 M176 88 v10 M171 93 h10' stroke='%23dfc79e' stroke-opacity='0.24' stroke-width='1'/%3E%3C/svg%3E"),
+		linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 58%, var(--color-primary-light) 100%);
+	background-size: 240px 150px, cover;
+	border-bottom: 3px solid rgba(197, 164, 109, 0.52);
+	color: #ffffff;
+}
+
+.surmag-comments-hero::after {
+	content: "";
+	position: absolute;
+	left: 28px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 58px;
+	height: 58px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ccircle cx='32' cy='32' r='26' stroke='%23c5a46d' stroke-opacity='0.45' stroke-width='1.5' stroke-dasharray='4 4'/%3E%3Ccircle cx='32' cy='32' r='16' stroke='%23dfc79e' stroke-opacity='0.65' stroke-width='1.5'/%3E%3Cpath d='M32 4 v12 M32 48 v12 M4 32 h12 M48 32 h12' stroke='%23c5a46d' stroke-opacity='0.75' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23c5a46d'/%3E%3C/svg%3E") center / contain no-repeat;
+	pointer-events: none;
+	opacity: 0.9;
+}
+
+.surmag-comments-hero-content {
+	max-width: calc(100% - 76px);
+}
+
+.surmag-comments-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 12px;
+	border-radius: var(--radius-full);
+	background: rgba(197, 164, 109, 0.14);
+	border: 1px solid rgba(197, 164, 109, 0.36);
+	color: var(--color-accent-light);
+	font-size: var(--font-size-xs);
+	font-weight: 700;
+	margin: 0 0 10px;
+}
+
+.surmag-comments-eyebrow::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dfc79e' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3Cpath d='M12 2v4M12 18v4M2 12h4M18 12h4'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%23dfc79e'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.surmag-comments-box .surmag-comments-hero .surmag-comments-hero-title {
+	color: #ffffff;
+	font-size: clamp(1.2rem, 2.2vw, 1.48rem);
+	font-weight: 800;
+	line-height: 1.45;
+	margin: 0 0 6px;
+}
+
+.surmag-comments-hero-desc {
+	color: rgba(243, 240, 233, 0.8);
+	font-size: var(--font-size-sm);
+	line-height: 1.75;
+	margin: 0;
+	max-width: 640px;
+}
+
+/* Comments Count Heading */
+.surmag-comments-box .wp-block-comments-title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 1.02rem;
+	font-weight: 800;
+	color: var(--color-primary);
+	margin: 0 0 20px;
+	padding: 12px 16px;
+	background: var(--color-background);
+	border: 1px solid var(--color-border);
+	border-right: 4px solid var(--color-accent);
+	border-radius: var(--radius-md);
+}
+
+.surmag-comments-box .wp-block-comments-title::before {
+	content: "";
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239c7842' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Comment List & Individual Station Cards */
+.surmag-comments-box .wp-block-comment-template {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.surmag-comments-box .wp-block-comment-template li {
+	margin: 0;
+	padding: 0;
+}
+
+.surmag-comments-box .surmag-comment-card,
+.surmag-comments-box .wp-block-comment-template li > .wp-block-columns {
+	position: relative;
+	background: #fcfbf8;
+	border: 1px solid var(--color-border);
+	border-right: 3px solid var(--color-primary-light);
+	border-radius: var(--radius-lg);
+	padding: 18px 20px;
+	margin: 0;
+	transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.surmag-comments-box .surmag-comment-card:hover,
+.surmag-comments-box .wp-block-comment-template li > .wp-block-columns:hover {
+	border-color: var(--color-accent);
+	border-right-color: var(--color-accent);
+	box-shadow: var(--shadow-sm);
+}
+
+/* Post Author / Editorial Highlight */
+.surmag-comments-box .wp-block-comment-template li.bypostauthor > .surmag-comment-card,
+.surmag-comments-box .wp-block-comment-template li.bypostauthor > .wp-block-columns {
+	background: linear-gradient(135deg, rgba(197, 164, 109, 0.1) 0%, #ffffff 58%);
+	border-color: rgba(197, 164, 109, 0.65);
+	border-right: 4px solid var(--color-accent);
+}
+
+.surmag-comments-box .wp-block-comment-template li.bypostauthor > .surmag-comment-card .wp-block-comment-author-name::after,
+.surmag-comments-box .wp-block-comment-template li.bypostauthor > .wp-block-columns .wp-block-comment-author-name::after {
+	content: "نویسنده / تحریریه";
+	display: inline-flex;
+	align-items: center;
+	margin-inline-start: 8px;
+	padding: 2px 9px;
+	border-radius: var(--radius-full);
+	background: var(--color-primary);
+	color: var(--color-accent-light);
+	font-size: 0.68rem;
+	font-weight: 700;
+	vertical-align: middle;
+}
+
+.surmag-comments-box .surmag-comment-header {
+	gap: 12px;
+	margin-bottom: 12px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--color-surface-alt);
+}
+
+.surmag-comments-box .surmag-comment-author-wrap {
+	gap: 12px;
+}
+
+.surmag-comments-box .wp-block-avatar {
+	flex-shrink: 0;
+}
+
+.surmag-comments-box .wp-block-avatar img {
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	object-fit: cover;
+	display: block;
+	border: 2px solid rgba(197, 164, 109, 0.6);
+	padding: 2px;
+	background: var(--color-surface);
+	box-shadow: var(--shadow-sm);
+}
+
+.surmag-comments-box .surmag-comment-author-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.surmag-comments-box .wp-block-comment-author-name {
+	font-size: 0.94rem;
+	font-weight: 800;
+	color: var(--color-primary);
+	line-height: 1.45;
+	margin: 0;
+}
+
+.surmag-comments-box .wp-block-comment-author-name a {
+	transition: color var(--transition-fast);
+}
+
+.surmag-comments-box .wp-block-comment-author-name a:hover {
+	color: var(--color-accent-dark);
+}
+
+.surmag-comments-box .wp-block-comment-date {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 0.75rem;
+	color: var(--color-text-light);
+	line-height: 1.45;
+	margin: 0;
+}
+
+.surmag-comments-box .wp-block-comment-date::before {
+	content: "";
+	width: 13px;
+	height: 13px;
+	flex-shrink: 0;
+	opacity: 0.75;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366716e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpolyline points='12 7 12 12 15.5 14'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.surmag-comments-box .wp-block-comment-date a {
+	color: inherit;
+	transition: color var(--transition-fast);
+}
+
+.surmag-comments-box .wp-block-comment-date a:hover {
+	color: var(--color-accent-dark);
+}
+
+.surmag-comments-box .surmag-comment-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.surmag-comments-box .wp-block-comment-reply-link,
+.surmag-comments-box .wp-block-comment-edit-link {
+	margin: 0;
+}
+
+.surmag-comments-box .wp-block-comment-reply-link a {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 5px 13px;
+	border-radius: var(--radius-full);
+	background: var(--color-surface-alt);
+	border: 1px solid var(--color-border);
+	color: var(--color-primary);
+	font-size: 0.75rem;
+	font-weight: 700;
+	transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.surmag-comments-box .wp-block-comment-reply-link a:hover {
+	background: var(--color-primary);
+	border-color: var(--color-primary);
+	color: #ffffff;
+}
+
+.surmag-comments-box .wp-block-comment-edit-link a {
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 11px;
+	border-radius: var(--radius-full);
+	background: transparent;
+	border: 1px solid var(--color-border);
+	color: var(--color-text-light);
+	font-size: 0.73rem;
+	font-weight: 600;
+	transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.surmag-comments-box .wp-block-comment-edit-link a:hover {
+	border-color: var(--color-accent);
+	color: var(--color-primary);
+}
+
+.surmag-comments-box .wp-block-comment-content {
+	font-size: 0.93rem;
+	line-height: 1.9;
+	color: var(--color-text);
+	word-wrap: break-word;
+}
+
+.surmag-comments-box .wp-block-comment-content p {
+	margin: 0 0 10px;
+}
+
+.surmag-comments-box .wp-block-comment-content p:last-child {
+	margin-bottom: 0;
+}
+
+.surmag-comments-box .wp-block-comment-content a {
+	color: var(--color-accent-dark);
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+.surmag-comments-box .wp-block-comment-content a:hover {
+	color: var(--color-primary);
+}
+
+.surmag-comments-box .wp-block-comment-content blockquote {
+	margin: 10px 0;
+	padding: 10px 14px;
+	background: var(--color-surface-alt);
+	border-right: 3px solid var(--color-accent);
+	border-radius: var(--radius-sm);
+	font-size: 0.88rem;
+}
+
+.surmag-comments-box .wp-block-comment-content code {
+	background: var(--color-surface-alt);
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-size: 0.85em;
+}
+
+.surmag-comments-box .comment-awaiting-moderation {
+	display: block;
+	margin: 0 0 10px;
+	padding: 8px 12px;
+	border-radius: var(--radius-sm);
+	background: rgba(197, 164, 109, 0.14);
+	border-right: 3px solid var(--color-accent-dark);
+	color: var(--color-primary);
+	font-size: 0.8rem;
+	font-style: normal;
+	font-weight: 600;
+}
+
+/* Threaded Nested Replies (Traverse Elevation Lines) */
+.surmag-comments-box .wp-block-comment-template ol.children {
+	list-style: none;
+	margin: 14px 0 0;
+	padding: 0 26px 0 0;
+	border-right: 2px dashed rgba(197, 164, 109, 0.65);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.surmag-comments-box .wp-block-comment-template ol.children > li {
+	position: relative;
+}
+
+.surmag-comments-box .wp-block-comment-template ol.children > li::before {
+	content: "";
+	position: absolute;
+	top: 28px;
+	right: -26px;
+	width: 18px;
+	height: 2px;
+	background: rgba(197, 164, 109, 0.65);
+}
+
+.surmag-comments-box .wp-block-comment-template ol.children > li > .surmag-comment-card,
+.surmag-comments-box .wp-block-comment-template ol.children > li > .wp-block-columns {
+	background: var(--color-background);
+	border-right-color: var(--color-accent-dark);
+}
+
+/* Comments Pagination */
+.surmag-comments-box .wp-block-comments-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 22px;
+	padding-top: 18px;
+	border-top: 1px solid var(--color-border);
+}
+
+.surmag-comments-box .wp-block-comments-pagination-numbers {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.surmag-comments-box .wp-block-comments-pagination a,
+.surmag-comments-box .wp-block-comments-pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 34px;
+	padding: 6px 13px;
+	border-radius: var(--radius-full);
+	border: 1px solid var(--color-border);
+	background: var(--color-background);
+	color: var(--color-primary);
+	font-size: 0.8rem;
+	font-weight: 700;
+	transition: all var(--transition-fast);
+}
+
+.surmag-comments-box .wp-block-comments-pagination a:hover {
+	border-color: var(--color-accent);
+	background: var(--color-surface);
+	color: var(--color-accent-dark);
+}
+
+.surmag-comments-box .wp-block-comments-pagination .page-numbers.current {
+	background: var(--color-primary);
+	border-color: var(--color-primary);
+	color: #ffffff;
+}
+
+/* Comment Form (Topographic Coordinate Sheet) */
+.surmag-comments-box .wp-block-post-comments-form {
+	margin-top: 26px;
+	padding: 24px;
+	background-color: var(--color-background);
+	background-image: radial-gradient(rgba(23, 44, 53, 0.065) 1px, transparent 1px);
+	background-size: 18px 18px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+}
+
+.surmag-comments-box .wp-block-post-comments-form:first-child {
+	margin-top: 0;
+}
+
+.surmag-comments-box .wp-block-comment-template li .comment-respond {
+	margin-top: 14px;
+	background-color: var(--color-surface);
+	border-color: var(--color-accent);
+	box-shadow: var(--shadow-sm);
+}
+
+.surmag-comments-box .comment-reply-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	font-size: 1.08rem;
+	font-weight: 800;
+	color: var(--color-primary);
+	margin: 0 0 8px;
+	padding-right: 12px;
+	border-right: 4px solid var(--color-accent);
+}
+
+.surmag-comments-box #cancel-comment-reply-link {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 12px;
+	border-radius: var(--radius-full);
+	background: rgba(180, 60, 60, 0.09);
+	border: 1px solid rgba(180, 60, 60, 0.25);
+	color: #8b2626;
+	font-size: 0.75rem;
+	font-weight: 700;
+	transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.surmag-comments-box #cancel-comment-reply-link:hover {
+	background: #8b2626;
+	color: #ffffff;
+}
+
+.surmag-comments-box .comment-notes,
+.surmag-comments-box .logged-in-as,
+.surmag-comments-box .must-log-in {
+	font-size: 0.82rem;
+	color: var(--color-text-light);
+	line-height: 1.75;
+	margin: 0 0 4px;
+}
+
+.surmag-comments-box .logged-in-as a,
+.surmag-comments-box .must-log-in a {
+	color: var(--color-primary);
+	font-weight: 700;
+}
+
+.surmag-comments-box .logged-in-as a:hover,
+.surmag-comments-box .must-log-in a:hover {
+	color: var(--color-accent-dark);
+	text-decoration: underline;
+}
+
+.surmag-comments-box .required {
+	color: #b43c3c;
+	font-weight: 800;
+}
+
+.surmag-comments-box .comment-form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 16px;
+	margin-top: 14px;
+}
+
+.surmag-comments-box .comment-notes,
+.surmag-comments-box .logged-in-as,
+.surmag-comments-box .comment-form-comment,
+.surmag-comments-box .comment-form-url,
+.surmag-comments-box .comment-form-cookies-consent,
+.surmag-comments-box .form-submit {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+.surmag-comments-box .comment-form-author,
+.surmag-comments-box .comment-form-email {
+	margin: 0;
+}
+
+.surmag-comments-box .comment-form label {
+	display: block;
+	font-size: var(--font-size-sm);
+	font-weight: 700;
+	color: var(--color-primary);
+	margin-bottom: 6px;
+}
+
+.surmag-comments-box .comment-form input[type="text"],
+.surmag-comments-box .comment-form input[type="email"],
+.surmag-comments-box .comment-form input[type="url"],
+.surmag-comments-box .comment-form textarea {
+	width: 100%;
+	padding: 11px 15px;
+	border-radius: var(--radius-md);
+	border: 1px solid var(--color-border);
+	background: var(--color-surface);
+	color: var(--color-text);
+	font-family: var(--font-main);
+	font-size: var(--font-size-sm);
+	line-height: 1.75;
+	transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.surmag-comments-box .comment-form input[type="email"],
+.surmag-comments-box .comment-form input[type="url"] {
+	direction: ltr;
+	text-align: left;
+}
+
+.surmag-comments-box .comment-form textarea {
+	min-height: 132px;
+	resize: vertical;
+}
+
+.surmag-comments-box .comment-form input[type="text"]:focus,
+.surmag-comments-box .comment-form input[type="email"]:focus,
+.surmag-comments-box .comment-form input[type="url"]:focus,
+.surmag-comments-box .comment-form textarea:focus {
+	outline: none;
+	border-color: var(--color-accent);
+	box-shadow: 0 0 0 3px rgba(197, 164, 109, 0.18);
+}
+
+.surmag-comments-box .comment-form-cookies-consent {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.surmag-comments-box .comment-form-cookies-consent input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	margin: 4px 0 0;
+	accent-color: var(--color-primary);
+	flex-shrink: 0;
+	cursor: pointer;
+}
+
+.surmag-comments-box .comment-form-cookies-consent label {
+	display: inline;
+	font-size: 0.82rem;
+	font-weight: 500;
+	color: var(--color-text-light);
+	margin: 0;
+	cursor: pointer;
+}
+
+.surmag-comments-box .form-submit {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	margin-top: 4px;
+}
+
+.surmag-comments-box .form-submit .submit,
+.surmag-comments-box .form-submit .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 11px 28px;
+	border-radius: var(--radius-full);
+	background: var(--color-primary);
+	border: 1px solid var(--color-primary);
+	color: #ffffff;
+	font-family: var(--font-main);
+	font-size: var(--font-size-sm);
+	font-weight: 700;
+	cursor: pointer;
+	transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.surmag-comments-box .form-submit .submit:hover,
+.surmag-comments-box .form-submit .wp-block-button__link:hover {
+	background: var(--color-accent);
+	border-color: var(--color-accent);
+	color: var(--color-primary-dark);
+	transform: translateY(-2px);
 }
 
 /* ========================================
@@ -2388,5 +3006,48 @@ textarea.form-control {
 	.surmag-article-prose,
 	.contact-form-box {
 		padding: 20px;
+	}
+
+	.surmag-comments-hero {
+		padding: 20px;
+	}
+
+	.surmag-comments-hero::after {
+		display: none;
+	}
+
+	.surmag-comments-hero-content {
+		max-width: 100%;
+	}
+
+	.surmag-comments-box > .wp-block-comments {
+		padding: 18px;
+	}
+
+	.surmag-comments-box .surmag-comment-card,
+	.surmag-comments-box .wp-block-comment-template li > .wp-block-columns {
+		padding: 15px;
+	}
+
+	.surmag-comments-box .wp-block-comment-template ol.children {
+		padding-right: 14px;
+	}
+
+	.surmag-comments-box .wp-block-comment-template ol.children > li::before {
+		right: -14px;
+		width: 10px;
+	}
+
+	.surmag-comments-box .wp-block-post-comments-form {
+		padding: 18px;
+	}
+
+	.surmag-comments-box .comment-form {
+		grid-template-columns: 1fr;
+	}
+
+	.surmag-comments-box .form-submit .submit,
+	.surmag-comments-box .form-submit .wp-block-button__link {
+		width: 100%;
 	}
 }

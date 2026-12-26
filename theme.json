@@ -306,6 +306,11 @@
 			"name": "sidebar",
 			"title": "ستون کناری مجله",
 			"area": "uncategorized"
+		},
+		{
+			"name": "comments",
+			"title": "بخش نظرات و گفتگو",
+			"area": "uncategorized"
 		}
 	],
 	"customTemplates": [

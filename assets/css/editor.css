@@ -28,6 +28,10 @@
 	position: static;
 }
 
+.editor-styles-wrapper .surmag-comments-hero .surmag-comments-hero-title {
+	color: #ffffff;
+}
+
 .surmag-editor-repeater-card {
 	border: 1px solid #dedbd2;
 	border-radius: 8px;

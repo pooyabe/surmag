@@ -400,6 +400,83 @@ function surmag_save_editorial_metabox( $post_id ) {
 add_action( 'save_post_post', 'surmag_save_editorial_metabox' );
 
 /**
+ * Convert visible HTML text-node digits to Persian without modifying tag attributes.
+ *
+ * @param string $html Rendered HTML fragment.
+ * @return string
+ */
+function surmag_convert_html_text_digits( $html ) {
+	if ( '' === (string) $html || ! function_exists( 'surmag_fa_digits' ) ) {
+		return $html;
+	}
+
+	$converted = preg_replace_callback(
+		'/>([^<]+)</',
+		function ( $matches ) {
+			return '>' . surmag_fa_digits( $matches[1] ) . '<';
+		},
+		$html
+	);
+
+	return null !== $converted ? $converted : $html;
+}
+
+/**
+ * Format comment dates in Jalali (Shamsi) with Persian numerals when not already localized.
+ *
+ * @param string        $block_content Rendered block HTML.
+ * @param array         $block         Parsed block array.
+ * @param WP_Block|null $instance      Block instance with context.
+ * @return string
+ */
+function surmag_format_comment_date_block( $block_content, $block, $instance = null ) {
+	if ( '' === trim( (string) $block_content ) ) {
+		return $block_content;
+	}
+
+	$plain_text = surmag_en_digits( wp_strip_all_tags( $block_content ) );
+	if (
+		preg_match( '/\b(19|20)\d{2}\b/', $plain_text )
+		&& $instance instanceof WP_Block
+		&& ! empty( $instance->context['commentId'] )
+	) {
+		$comment = get_comment( absint( $instance->context['commentId'] ) );
+		if ( $comment ) {
+			$timestamp = strtotime( $comment->comment_date_gmt . ' +0000' );
+			if ( ! $timestamp ) {
+				$timestamp = strtotime( $comment->comment_date );
+			}
+			if ( $timestamp ) {
+				$jalali = surmag_format_jalali_datetime( $timestamp );
+				if ( preg_match( '/(<time\b[^>]*>\s*(?:<a\b[^>]*>)?)(.*?)((?:<\/a>\s*)?<\/time>)/is', $block_content ) ) {
+					return preg_replace(
+						'/(<time\b[^>]*>\s*(?:<a\b[^>]*>)?)(.*?)((?:<\/a>\s*)?<\/time>)/is',
+						'$1' . esc_html( $jalali ) . '$3',
+						$block_content,
+						1
+					);
+				}
+			}
+		}
+	}
+
+	return surmag_convert_html_text_digits( $block_content );
+}
+add_filter( 'render_block_core/comment-date', 'surmag_format_comment_date_block', 10, 3 );
+
+/**
+ * Ensure comment counts and pagination numbers render with Persian digits.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @return string
+ */
+function surmag_format_comment_numeric_blocks( $block_content ) {
+	return surmag_convert_html_text_digits( $block_content );
+}
+add_filter( 'render_block_core/comments-title', 'surmag_format_comment_numeric_blocks', 10, 1 );
+add_filter( 'render_block_core/comments-pagination-numbers', 'surmag_format_comment_numeric_blocks', 10, 1 );
+
+/**
  * Add body classes for RTL and template context.
  *
  * @param array $classes Existing body classes.
