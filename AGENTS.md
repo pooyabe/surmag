@@ -38,6 +38,10 @@
 7. **قالب خبر و منبع نوشته بهینه برای سئو:**
    - خلاصه (`post-excerpt`) از زیر عنوان قالب `single-news.html` حذف شده است.
    - باکس تحریریه علاوه بر عنوان منبع (`_surmag_source`) دارای لینک منبع اختیاری (`_surmag_source_url`) است و بلوک `surmag/post-source` آن را به شکل `منبع نوشته : ...` (با `rel="nofollow noopener noreferrer"` در صورت داشتن لینک معتبر) در **انتهای نوشته** نمایش می‌دهد تا لینک خروجی بالای صفحه باعث کاهش زمان ماندگاری کاربر نشود.
+8. **صندوق پیام‌ها و پاسخ ایمیلی مستقیم از پیشخوان (`surmag-inbox`):**
+   - فرم‌های `surmag/contact-form` در برگه‌های «ارتباط با ما» و «ارسال مقاله» علاوه بر ارسال ایمیل اعلان به مدیریت (`contact_email`)، اطلاعات کامل پیام (نام، ایمیل، موضوع، متن، صفحه مبدأ، وضعیت و تاریخچه پاسخ‌ها) را به‌صورت متادیتای ساختاریافته در `surmag_message` ذخیره می‌کنند (با پشتیبانی کامل و خودکار از پیام‌های قدیمی ثبت‌شده پیش از این قابلیت).
+   - صفحه اختصاصی **«صندوق پیام‌ها و ایمیل»** در `inc/admin-inbox.php` امکان فیلتر وضعیت (`new`, `read`, `replied`, `outbound`, `archived`)، جستجو، بایگانی، حذف، ارسال ایمیل جدید و **پاسخ‌گویی مستقیم از طریق `wp_mail()` و افزونه `WP Mail SMTP`** با ایمیل رسمی دامنه (`admin@surmag.ir`) را به‌صورت AJAX و قالب HTML راست‌به‌چپ فراهم می‌کند.
+   - فرستنده پاسخ‌ها در `surmag_get_reply_sender_config()` ابتدا از تنظیمات `reply_from_email` / `reply_from_name` در `surmag_options` و در صورت خالی بودن، به‌صورت خودکار از تنظیمات `wp_mail_smtp` خوانده می‌شود.
 
 ---
 
@@ -64,20 +68,25 @@ surmag/
 │   ├── css/
 │   │   ├── fonts.css               # تعریف @font-face محلی وزیر
 │   │   ├── main.css                # سیستم طراحی کامل فرانت‌اند (متغیرها، بنتو، ۷۰/۳۰، سایدبار، کارت‌ها، فرم‌ها، فوتر، ریسپانسیو)
-│   │   └── editor.css              # استایل‌های محیط ویرایشگر گوتنبرگ و Site Editor
+│   │   ├── editor.css              # استایل‌های محیط ویرایشگر گوتنبرگ و Site Editor
+│   │   ├── admin-metabox.css       # استایل‌های متاباکس تحریریه و منابع علمی در ویرایشگر نوشته
+│   │   └── admin-inbox.css         # استایل‌های صفحه «صندوق پیام‌ها و پاسخ ایمیلی» در پیشخوان
 │   └── js/
 │       ├── main.js                 # انیمیشن اسکرول، فیلتر AJAX تب دسته‌بندی‌ها، فرم تماس و خبرنامه AJAX، منوی موبایل، اسکرول بالا
-│       └── blocks-editor.js        # ثبت ادیتور و InspectorControls برای تمام ۱۹ بلوک اختصاصی (Zero-Build ES5)
+│       ├── blocks-editor.js        # ثبت ادیتور و InspectorControls برای تمام ۱۹ بلوک اختصاصی (Zero-Build ES5)
+│       ├── admin-metabox.js        # مدیریت منابع علمی تکرارشونده در متاباکس تحریریه
+│       └── admin-inbox.js          # تعاملات AJAX پاسخ ایمیلی، ایمیل جدید، وضعیت پیام و قالب‌های آماده در پیشخوان
 │
 ├── inc/
-│   ├── helpers.php                 # surmag_fa_digits, surmag_en_digits, مبدل تاریخ شمسی، surmag_get_reading_time, اتصال WP Statistics، فال‌بک تصویر و Breadcrumbs
+│   ├── helpers.php                 # ارقام فارسی/لاتین، تاریخ/ساعت شمسی، زمان مطالعه، WP Statistics، پیکربندی فرستنده و نرمال‌سازی پیام‌ها و منابع علمی
 │   ├── setup.php                   # پشتیبانی‌های پوسته، ثبت ۴ جایگاه منو، متای REST نوشته‌ها، متاباکس تحریریه، فال‌بک SVG لوگو
-│   ├── enqueue.php                 # بارگذاری CSS/JS فرانت‌اند/ادیتور و تزریق surmagData (ajaxUrl, nonce, homeUrl)
+│   ├── enqueue.php                 # بارگذاری CSS/JS فرانت‌اند، ویرایشگر و صفحات اختصاصی پیشخوان (متاباکس و صندوق پیام)
 │   ├── blocks.php                  # ثبت دسته «بلوک‌های مجله سورمگ»، اسکریپت blocks-editor و اسکن خودکار blocks/*/block.json
 │   ├── patterns.php                # ثبت دسته‌بندی الگوها (surmag-magazine, surmag-pages, surmag-articles)
 │   ├── forms-handler.php           # CPTهای خصوصی surmag_message و surmag_subscriber + هندلرهای AJAX تماس، خبرنامه و فیلتر مطالب
 │   ├── setup-content.php           # ایمپورتر غیرمخرب نام سایت، رسانه، دسته‌ها، ۸ پست نمونه، برگه‌های وردپرس، منوهای کلاسیک و FSE
-│   └── admin-page.php              # صفحه پیشخوان «مجله سورمگ»: تنظیمات، لینک سریع، آمار، بازیابی موارد پیش‌فرض، پیام‌ها و خبرنامه
+│   ├── admin-inbox.php             # صفحه «صندوق پیام‌ها و ایمیل» در پیشخوان، ارسال HTML ایمیل از طریق WP Mail SMTP و هندلرهای AJAX صندوق
+│   └── admin-page.php              # صفحه پیشخوان «مجله سورمگ»: تنظیمات ارتباطی/ایمیل، نشانگر پیام‌های جدید، لینک سریع، آمار و بازیابی موارد پیش‌فرض
 │
 ├── blocks/                         # ۱۹ بلوک اختصاصی گوتنبرگ (block.json + render.php)
 │   ├── news-ticker/                # surmag/news-ticker
@@ -181,7 +190,8 @@ surmag/
 1. **`get_permalink( 0 )`:** وقتی در وردپرس `show_on_front === 'posts'` باشد، `get_option('page_for_posts')` برابر `0` است و `get_permalink( 0 )` لینک اولین نوشته حلقه را برمی‌گرداند! همیشه پیش از `get_permalink()` از بزرگ‌تر بودن از صفر و وجود برگه مطمئن شوید (یا از `surmag_get_page_url()` استفاده کنید).
 2. **`is_numeric()` روی اعداد فارسی:** `is_numeric( '۶' )` در PHP مقدار `false` برمی‌گرداند. برای پردازش اعداد ورودی کاربر یا متا حتماً ابتدا با `surmag_en_digits()` به ارقام لاتین تبدیل کنید و برای نمایش با `surmag_fa_digits()` فارسی کنید.
 3. **اولویت CSS بر بلوک‌های هسته وردپرس:** استایل‌های `.is-layout-flex` وردپرس اولویت بالاتری نسبت به یک کلاس تکی دارند. برای غلبه بر آن از ترکیب کلاس هسته + کلاس سفارشی (مثل `.wp-block-columns.surmag-magazine-columns`) استفاده کنید.
-4. **امنیت AJAX و فرم‌ها:** تمام هندلرهای AJAX در `inc/forms-handler.php` باید از `check_ajax_referer( 'surmag_ajax_nonce', 'nonce' )` و توابع `sanitize_*` استفاده کنند.
+4. **امنیت AJAX، فرم‌ها و ایمیل:** تمام هندلرهای AJAX فرانت‌اند در `inc/forms-handler.php` باید از `check_ajax_referer( 'surmag_ajax_nonce', 'nonce' )` و توابع `sanitize_*` استفاده کنند؛ هندلرهای پیشخوان در `inc/admin-inbox.php` نیز باید هم‌زمان `current_user_can( 'manage_options' )` و `check_ajax_referer( 'surmag_inbox_nonce', 'nonce' )` را بررسی کنند و مقادیر هدر ایمیل را با `surmag_sanitize_mail_header_value()` از کاراکترهای `\r` و `\n` پاک‌سازی کنند.
+5. **نام‌گذاری `$hook` در صفحات زیرمنوی پیشخوان فارسی:** به دلیل فارسی بودن عنوان منوی والد («مجله سورمگ»)، پیشوند `$hook` در `admin_enqueue_scripts` به‌صورت URL-encoded ساخته می‌شود؛ بنابراین برای تشخیص صفحه صندوق پیام در `inc/enqueue.php` از `false !== strpos( (string) $hook, 'surmag-inbox' )` استفاده کنید.
 
 ---
 
